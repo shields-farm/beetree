@@ -46,7 +46,7 @@ flowchart TD
   subgraph GL["Mentra Live glasses (no display)"]
     MIC["Mic · 16 kHz"]
     CAM["Camera · 12 MP / 1080p"]
-    BTN["Buttons · short = record, long = ask"]
+    BTN["Buttons · long press = ask (manual fallback)"]
     SPK["Open-ear speakers"]
   end
 
@@ -55,7 +55,7 @@ flowchart TD
   end
 
   subgraph MAC["Mac Studio (LAN)"]
-    RX["Receiver :18791<br/>bearer token · launchd"]
+    RX["Receiver :18791<br/>VAD · whisper.cpp · bearer · launchd"]
     STT["whisper.cpp (local STT)"]
     CHAT["/api/chat<br/>buzz tools + seasonal context"]
     TTS["local TTS"]
@@ -83,10 +83,7 @@ flowchart TD
   PHOTO -.->|evidence| INSP
 ```
 
-**Phase 1 — Ask BeeTree at the hive.** Glasses button records an utterance;
-whisper transcribes it on the Mac Studio; receiver posts the transcript to
-`/api/chat` (`stream: true`); the text reply is spoken through the glasses via
-the Mentra app's speaker API. Hive identity is by spoken tag ("Hive 7") in Phase 1;
+**Phase 1 — Ask BeeTree at the hive.** A wake phrase (working candidate: “hey Buzz”) opens an ~8 s utterance window; the receiver segments speech with VAD, transcribes it with whisper.cpp on the Mac Studio, posts it to `/api/chat` (`stream: true`), and the text reply is spoken through the glasses via the Mentra app's speaker API. A glasses-button long-press remains as a manual fallback. Hive identity is by spoken tag ("Hive 7") in Phase 1;
 QR/NFC scan via camera is Phase 2. The Slack bridge mirrors the Q&A when enabled,
 so the interaction is searchable later.
 
@@ -111,11 +108,12 @@ BeeTree and will get its own ADR revisiting this one.
 | A | Transport stays LAN HTTP + bearer token from glasses to receiver | Glasses have no Tailscale client and are useless off the LAN today; the receiver already exists, is token-gated, launchd-managed, and proven. No new trust boundary. |
 | B | STT local (whisper.cpp), never a hosted STT API | Beekeeping audio is ambient and continuous; hive speech is casual and may enumerate proprietary detail. Local removes a processor, keeps apiary offline-capable, and costs $0 marginal. |
 | C | LLM access only through `/api/chat`, never a model endpoint directly | The assistant owns safety framing, seasonal context, advice-claim recording, and the tool belt. A side-channel would bypass all of it and fork the safety model. |
-| D | Push-to-talk only; no hot-mic mode in Phase 1–2 | APIary is a shared acoustic space; also kills false wake-word fires and BLE bandwidth abuse. Continuous capture is a product decision for Phase 3, not a default. |
+| D | Wake-word activation, not push-to-talk — and no unfiltered hot mic | The beekeeper wears a veil and gloves; reaching the temple button mid-inspection is not a real interaction model. The receiver keeps a rolling in-memory buffer, VAD-segments speech, and only transcribes VAD-positive segments. Audio that does not match the wake phrase (“hey Buzz” / synonym) is discarded in memory and never persisted; only wake-triggered utterances reach disk. The button stays as a manual fallback, not the primary path. |
 | E | Photos via existing `/api/mentra/photo` path; "photo" questions fetch Mentra's signed URL inside its ~30 min TTL; video via direct upload (`stopVideoRecording(..., { uploadUrl })`) | Two camera paths, two upload semantics. Mixing them up is the obvious bug. Direct upload is the only path that never touches Mentra cloud for bulk inspection media. |
 | F | Slack is a mirror, not a channel | A question asked at the hive is answered by BeeTree at the hive; Slack receives the log after the fact. Routing voice *through* Slack adds tens of seconds of latency and leaks half-finished thoughts. |
 | G | iOS + Mentra app is the only supported client | The glasses' SDK ships iOS/Android/RN only; BeeTree Bridge is written against the iOS Mentra host. Android parity is a QA question, not an architecture question. |
 | H | TTS is local/on-device, short utterances | The open-ear speaker is for one-sentence answers. Long readbacks are useless with gloves in the apiary; Phase 3 must design for listen-do-confirm, not prose. |
+| J | Wake-word false-accepts are a correctness bug, not a UX nuisance | Every false trigger writes an interaction into the Slack mirror and (potentially) a beekeeper's attention. Target ≤ 1 false activation per inspection hour, measured on apiary-ambient recordings; if VAD+wake can't hold that, fall back to button press rather than lower the bar. |
 | I | Hive identity = spoken tag now; visual tag in Phase 2; track-level automation rejected | "Hive 7" said aloud is reliable enough for a solo operation. QR adds a context switch that breaks flow mid-smoke. GPS cannot resolve to a colony. |
 
 ## Alternatives considered
@@ -124,7 +122,7 @@ BeeTree and will get its own ADR revisiting this one.
 |---|---|
 | Audio-only (skip camera) | Leaves the existing, working photo→ontology pipeline unused; the glasses' whole value proposition to BeeTree is frame-level evidence. |
 | Voice via Slack app only (BeeTree in `#bee-ai-research` as the "glasses brain") | 10s+ latency; Slack marks every utterance as public noise; requires a phone-side Slack round trip anyway; loses tool streaming. Slack keeps its current, correct role: the log. |
-| Streaming continuous audio to `/api/chat` | Standing privacy liability; melts the 45-min battery budget; the burst-transcript model matches how inspections actually go. |
+| Streaming continuous audio to `/api/chat` or unfiltered hot mic | No gate between ambient apiary audio and the pipeline: storage cost, privacy, and wasted STT. VAD-segment + wake-phrase discard keeps the same convenience with none of the raw-audio persistence. |
 | Hosted STT (OpenAI/Google/Deepgram) for speed | Removes the offline property, adds per-minute cost at 24/7 sideline risk, moves hive audio to a third party for zero gain at 16 kHz mono short clips. |
 | Fork the glasses firmware (BSP/`asg_client`) | Loses OTA updates, brick risk, and the Mentra app ecosystem for zero capability Phase 1 needs. |
 | Pi-as-BLE-central capture node (the original eyewear plan) | Still valid as a fallback for fixed-position in-yard capture, but wrong as the Phase 1 driver: adds hardware, and the phone is already in the loop by necessity. |
@@ -161,7 +159,8 @@ BeeTree and will get its own ADR revisiting this one.
 
 Numbered, falsifiable, time-boxed to four weeks of real inspections after Phase 1 lands:
 
-1. **Button-to-voice ≥ 95% of the time under 4 s** on LAN, measured, not estimated. Fail ⇒ loop is unusable; stop and fix transport before Phase 2.
+1. **Wake-phrase to first spoken word under 4 s ≥ 95% of the time** on LAN, measured from VAD release to TTS onset on captured field audio, not synthesized tests. Fail ⇒ loop is unusable; stop and fix before Phase 2.
+1b. **≤ 1 false wake activation per inspection hour** across ≥ 3 hives' worth of ambient recordings, or wake mode ships behind the button.
 2. **≥ 90% word accuracy** on whisper transcripts of hive-specific utterances (queens, cells, varroa counts, supplier names) against hand transcription. Fail ⇒ bias the STT vocabulary (custom vocab / prompt) or switch model size.
 3. **≥ 80% of saved inspections in Phase 2 require zero edits** to the spoken fields, measured across ≥ 10 inspections. Fail ⇒ the dictation schema is wrong, not the audio.
 4. **Zero medication recommendations issued without explicit confirmation.** Audit the Slack mirror; one violation fails this ADR's Phase 3 gate permanently until the prompt/tool layer is fixed and re-audited.
