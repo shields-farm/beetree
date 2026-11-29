@@ -5,6 +5,26 @@
 - Deciders: Mark Shields
 - Repo: `shields-farm/beetree`
 
+> **Status amendment, 2026-11-29 (Phase 1 bring-up, this PR):** the pipeline is
+> implemented and proven end to end — glasses → miniapp → LAN receiver → whisper.cpp
+> → `/api/chat` → phone TTS → glasses speaker — with two deliberate deviations
+> from the text below:
+>
+> 1. **Trigger is the glasses button, not a wake word.** “hey buzz” needs a trained
+>    openWakeWord model (Piper-synthesized positives + phoneme-adversarial
+>    negatives + site-recorded ambience). KWS is a follow-up; the button is the
+>    honest interim. Everything downstream of the trigger is identical.
+> 2. **Measured latency is worse than the 2–4 s target.** whisper STT is ~0.3 s;
+>    `/api/chat` (including its tool loop) took 15–170 s across the first live
+>    round trips. The button flow is usable for record-then-review; it is not yet
+>    conversational. Fix directions: stream the reply into TTS, or route routine
+>    hive questions to a lower-latency model tier. This is the gating risk for
+>    Phase 1 feeling alive.
+>
+> Code snapshot: `ops/glasses-bridge/` (receiver + miniapp source). The live
+> deployment is a launchd service on the Mac Studio; the miniapp is installed
+> on the phone from `~/Sites/beetree-glasses`.
+
 ## Context
 
 BeeTree today is a dashboard-first system: the beekeeper goes to the hive, then goes
