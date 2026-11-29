@@ -45,6 +45,15 @@ let utteranceTimer: ReturnType<typeof setTimeout> | null = null
 let lastAnswer: string | null = null
 let utteranceInFlight = false
 
+// Stow detection: the charging case has no lid sensor and the vendor exposes no
+// "sleep when cased" setting, so the glasses stay awake with Bluetooth audio
+// routed into a closed case. Charging state is the closest honest proxy: once
+// the glasses have reported charging for CHARGE_PAUSE_MS, stop queueing the
+// always-on spool. Explicit asks still work: the button outranks the heuristic.
+const CHARGE_PAUSE_MS = 60_000
+let chargingSince: number | null = null
+let pausedForCharging = false
+
 /** Base64 inflates by 4/3; approximate decoded size for the buffer cap. */
 function decodedBytes(b64: string): number {
   return Math.floor((b64.length * 3) / 4)
@@ -62,6 +71,7 @@ function status(): Record<string, unknown> {
     capturing,
     utteranceChunks: utterance.length,
     utteranceInFlight,
+    pausedForCharging,
     lastAnswer,
     at: Date.now(),
   }
@@ -200,8 +210,12 @@ registerMiniapp(async (session) => {
       sampleRate: chunk.sampleRate,
       format: chunk.format,
     }
-    queue.push(item)
-    queuedBytes += decodedBytes(chunk.data)
+    if (!pausedForCharging) {
+      queue.push(item)
+      queuedBytes += decodedBytes(chunk.data)
+    }
+    // Utterance capture stays live while charging: pressing is an explicit
+    // request, so it outranks the stow heuristic.
     if (capturing) utterance.push(item)
   })
 
@@ -209,6 +223,32 @@ registerMiniapp(async (session) => {
     // VAD only opportunistically drains the store-and-forward queue; the
     // utterance trigger is the button (wake word arrives with the KWS).
     if (!speaking) void flush()
+  })
+
+  // --- stow detection --------------------------------------------------------
+  // Charging for a minute ⇒ the glasses are almost certainly cased: stop the
+  // always-on spool and dump the backlog they accumulated while awake in there.
+  session.glasses.onBattery(({charging}: {level: number; charging: boolean}) => {
+    if (!charging) {
+      chargingSince = null
+      if (pausedForCharging) {
+        pausedForCharging = false
+        void session.led.blink("green", 80, 80, 1)
+        session.ui.send("status", status())
+      }
+      return
+    }
+    if (chargingSince == null) {
+      chargingSince = Date.now()
+      return
+    }
+    if (!pausedForCharging && Date.now() - chargingSince >= CHARGE_PAUSE_MS) {
+      pausedForCharging = true
+      dropped += queue.length
+      queue = []
+      queuedBytes = 0
+      session.ui.send("status", status())
+    }
   })
 
   // --- flush loop ------------------------------------------------------------

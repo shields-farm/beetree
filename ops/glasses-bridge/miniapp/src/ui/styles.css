@@ -66,3 +66,15 @@ button:active {
   text-align: left;
   line-height: 1.35;
 }
+
+.paused {
+  margin: 10px auto;
+  max-width: 34ch;
+  padding: 10px 12px;
+  background: #2a2412;
+  border: 1px solid #5c4a1f;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 1;
+}

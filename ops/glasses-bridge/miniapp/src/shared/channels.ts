@@ -17,6 +17,7 @@ export interface BridgeStatus {
   capturing: boolean
   utteranceChunks: number
   utteranceInFlight: boolean
+  pausedForCharging: boolean
   lastAnswer: string | null
   at: number
 }

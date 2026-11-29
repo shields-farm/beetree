@@ -30,6 +30,10 @@ export function App() {
         {capturing ? "Listening… tap to send" : "Ask BeeTree"}
       </button>
 
+      {status?.pausedForCharging ? (
+        <p className="paused">Paused — glasses are charging (likely in the case). Capture resumes when they come off the charger.</p>
+      ) : null}
+
       {status?.lastAnswer ? <p className="answer">{status.lastAnswer}</p> : null}
 
       {status == null ? (
