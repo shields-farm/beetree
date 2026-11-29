@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/@mentra/miniapp-cli/schema/miniapp.schema.json",
+  "packageName": "com.mentra.beetree-glasses",
+  "version": "1.0.0",
+  "name": "BeeTree Bridge",
+  "description": "Forwards raw glasses microphone audio to a self-hosted receiver.",
+  "icon": "icon.png",
+  "type": "standard",
+  "sdkVersion": "0.3.0",
+  "minHostVersion": "1.42.0",
+  "entry": {
+    "background": "background/index.js",
+    "ui": "ui/index.html"
+  },
+  "permissions": [
+    {
+      "type": "MICROPHONE",
+      "description": "Capture glasses microphone audio to forward to your self-hosted BeeTree receiver."
+    }
+  ],
+  "hardwareRequirements": [
+    {
+      "type": "MICROPHONE",
+      "level": "REQUIRED"
+    }
+  ]
+}
