@@ -41,30 +41,46 @@ for this decision except as the direction it must not foreclose.
 Build one field loop with three ordered phases. Each phase is useful alone and ships
 or dies on its own merits.
 
-```
+```mermaid
+flowchart TD
+  subgraph GL["Mentra Live glasses (no display)"]
+    MIC["Mic · 16 kHz"]
+    CAM["Camera · 12 MP / 1080p"]
+    BTN["Buttons · short = record, long = ask"]
+    SPK["Open-ear speakers"]
+  end
 
-                    push-to-talk (glasses button)
-                              │
-                              ▼
- glasses mic ──BLE──► Mentra app (iOS) ──HTTPS/LAN──► receiver :18791
-                                                           │
-                                        ┌───────────────────┼────────────────────┐
-                                        ▼                   ▼                    ▼
-                                  whisper.cpp          /api/mentra/photo    /api/mentra/photo
-                                  (local STT)          (photo → ontology)   (video → uploadUrl,
-                                        │                   │                direct POST)
-                                        ▼                   │                    │
-                                  /api/chat ◄───────────────┘                    │
-                                  (buzz tools,                                /api/media
-                                  seasonal context,                            (evidence)
-                                  inspection draft)
-                                        │
-                                        ▼
-                          TTS (local) → glasses speaker
-                          Slack mirror (optional, #bee-ai-research)
-                                        │
-                                        ▼
-                          inspection draft → human confirm → /api/inspections
+  subgraph PH["Mentra app (iOS)"]
+    MP["BeeTree Bridge miniapp<br/>queue + store-and-forward"]
+  end
+
+  subgraph MAC["Mac Studio (LAN)"]
+    RX["Receiver :18791<br/>bearer token · launchd"]
+    STT["whisper.cpp (local STT)"]
+    CHAT["/api/chat<br/>buzz tools + seasonal context"]
+    TTS["local TTS"]
+  end
+
+  subgraph BT["BeeTree server :3001"]
+    PHOTO["/api/mentra/photo<br/>vision → ontology"]
+    INSP["/api/inspections"]
+    MEDIA["/api/media"]
+  end
+
+  SLACK["Slack #bee-ai-research<br/>mirror only"]
+
+  MIC -->|BLE| MP
+  CAM -->|BLE| MP
+  BTN -->|BLE| MP
+  MP -->|HTTPS LAN| RX
+  RX --> STT --> CHAT
+  RX -->|"JPEG multipart"| PHOTO
+  RX -->|"finished video"| MEDIA
+  CHAT --> TTS -->|text| MP
+  MP -->|speaker| SPK
+  CHAT -.->|inspection draft| INSP
+  CHAT -.->|question + answer log| SLACK
+  PHOTO -.->|evidence| INSP
 ```
 
 **Phase 1 — Ask BeeTree at the hive.** Glasses button records an utterance;
