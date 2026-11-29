@@ -101,6 +101,21 @@ the branch logic, and the escalation rule: anything touching medication dosing o
 queen manipulation is handed to a human, always. This phase is the product case for
 BeeTree and will get its own ADR revisiting this one.
 
+### Wake-word training plan ("hey buzz")
+
+Not a config value — a small training job, and the plan is the upstream-standard one:
+
+| Step | What | Notes |
+|------|------|-------|
+| 1 | Synthetic positives via **Piper TTS** | `target_phrase: ["hey buzz"]`; ≥ 20k samples, 100k better; many voices × speaking rates |
+| 2 | Adversarial negatives by **phoneme overlap** | auto-generated near-misses ("hey bus", "hey buds", "a buzz"); this is what buys rejection of almost-words |
+| 3 | Augmentation | room impulse responses, EQ/pitch, background noise at random SNR, resample to 16 kHz |
+| 4 | **Site negatives recorded with the glasses themselves** | 10 min of real apiary ambience per yard (bee hum, smoker, wind through veil, road noise) as background audio — nobody else tuning a bee-yard wake word has this |
+| 5 | Train on **Linux** | openWakeWord automated training requires Linux (Piper dependency); run in a container / the k8s cluster, not on the Mac |
+| 6 | Validate on **real veil-muffled utterances** | 30–100 held-out recordings of the operator saying it at the hives; target ≤ 0.2 false accepts/hour, tighter than the 0.2 default if achievable |
+
+Known domain gap: TTS positives are clean, the field signal is low-passed by veil fabric at arm's length in wind. Steps 4 and 6 exist to close it; if validation fails, the honest fallback is the button (see J).
+
 ### Sub-decisions
 
 | # | Decision | Why it is load-bearing |
