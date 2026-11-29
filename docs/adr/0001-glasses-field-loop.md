@@ -83,7 +83,7 @@ flowchart TD
   PHOTO -.->|evidence| INSP
 ```
 
-**Phase 1 — Ask BeeTree at the hive.** A wake phrase (working candidate: “hey Buzz”) opens an ~8 s utterance window; the receiver segments speech with VAD, transcribes it with whisper.cpp on the Mac Studio, posts it to `/api/chat` (`stream: true`), and the text reply is spoken through the glasses via the Mentra app's speaker API. A glasses-button long-press remains as a manual fallback. Hive identity is by spoken tag ("Hive 7") in Phase 1;
+**Phase 1 — Ask BeeTree at the hive.** The wake word is **“hey buzz”** (decided; the operator picks one, we do not ship a menu). It opens an ~8 s utterance window; the receiver segments speech with VAD, transcribes it with whisper.cpp on the Mac Studio, posts it to `/api/chat` (`stream: true`), and the text reply is spoken through the glasses via the Mentra app's speaker API. A glasses-button long-press remains as a manual fallback. Hive identity is by spoken tag ("Hive 7") in Phase 1;
 QR/NFC scan via camera is Phase 2. The Slack bridge mirrors the Q&A when enabled,
 so the interaction is searchable later.
 
