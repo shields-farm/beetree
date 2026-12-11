@@ -270,7 +270,7 @@ export function getTreatmentRecommendation(hiveId: string): TreatmentRecommendat
     };
   }
 
-  const concerns = getConcernsFor(latest.id);
+  const concerns = getConcernsFor(latest.entity_id);
 
   if (concerns.length === 0) {
     return {

@@ -165,7 +165,7 @@ export function getOutlierReport(apiaryId: string): OutlierReport | null {
       honeyStores = insp.honeyStores;
       lastInspectionDays = daysSince(insp.date);
       healthStatus = insp.healthStatus;
-      const concerns = db.prepare('SELECT * FROM concerns WHERE inspectionId = ? AND superseded_by IS NULL').all(insp.id) as ConcernRow[];
+      const concerns = db.prepare('SELECT * FROM concerns WHERE inspectionId = ? AND superseded_by IS NULL').all(insp.entity_id) as ConcernRow[];
       concernsCount = concerns.length;
     }
 

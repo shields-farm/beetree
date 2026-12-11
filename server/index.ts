@@ -111,9 +111,6 @@ app.use(cors({
   },
   credentials: true,
 }));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
-
 // Request logger
 //
 // Logs on completion, not on entry: a line that only says a request arrived
@@ -150,16 +147,37 @@ const rateMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT = Number(process.env.BEETREE_RATE_LIMIT ?? 100);
 const RATE_WINDOW = 60_000; // 1 minute
 
+// Behind Tailscale serve / a reverse proxy, every client shares 127.0.0.1, so an
+// IP-only bucket would throttle the whole tailnet as one peer. Key on a hash of
+// the bearer token when present; fall back to IP for unauthenticated routes.
+function rateLimitKey(req: express.Request): string {
+  const auth = req.headers.authorization || '';
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  if (!auth) return ip;
+  let h = 0;
+  for (let i = 0; i < auth.length; i++) h = (h * 31 + auth.charCodeAt(i)) | 0;
+  return `${ip}:${h}`;
+}
+
+// Prune expired entries periodically so the map can't grow without bound on a
+// busy instance.
+setInterval(() => {
+  const nowTs = Date.now();
+  for (const [k, v] of rateMap) {
+    if (nowTs > v.resetAt) rateMap.delete(k);
+  }
+}, RATE_WINDOW).unref();
+
 app.use((req, _res, next) => {
   // Skip rate limit for health check
   if (req.path === '/api/health') return next();
 
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const key = rateLimitKey(req);
   const nowTs = Date.now();
-  const entry = rateMap.get(ip);
+  const entry = rateMap.get(key);
 
   if (!entry || nowTs > entry.resetAt) {
-    rateMap.set(ip, { count: 1, resetAt: nowTs + RATE_WINDOW });
+    rateMap.set(key, { count: 1, resetAt: nowTs + RATE_WINDOW });
   } else {
     entry.count++;
     if (entry.count > RATE_LIMIT) {
@@ -198,6 +216,11 @@ app.use('/api', (req, res, next) => {
   }
   return authMiddleware(req, res, next);
 });
+
+// Body parsing happens AFTER auth so an unauthenticated client cannot make us
+// parse 50 MB of JSON before rejecting the request.
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Security headers
 app.use((req, res, next) => {
@@ -569,15 +592,35 @@ app.put('/api/hives/:id', (req, res) => {
 });
 
 app.delete('/api/hives/:id', (req, res) => {
-  // Delete all versions of this hive + associated data
-  // Disable FK checks during delete because feeding_events FK references
-  // hives(entity_id) which isn't UNIQUE (cowSupersede creates multiple versions)
-  db.pragma('foreign_keys = OFF');
-  db.prepare('DELETE FROM frame_slots WHERE boxId IN (SELECT entity_id FROM boxes WHERE hiveId = ?)').run(req.params.id);
-  db.prepare('DELETE FROM boxes WHERE hiveId = ?').run(req.params.id);
-  db.prepare('DELETE FROM feeding_events WHERE hiveId = ?').run(req.params.id);
-  db.prepare('DELETE FROM hives WHERE entity_id = ?').run(req.params.id);
-  db.pragma('foreign_keys = ON');
+  // Delete all versions of this hive + associated data, in ONE transaction.
+  // feeding_events and queen_records no longer carry FKs (migration 013), so the old
+  // `foreign_keys = OFF` toggle (which silently persisted process-wide if the
+  // handler threw) is gone. Associated inspections, concerns, media, sensors
+  // and tasks are removed too — otherwise they resurrect as "Unknown hive"
+  // rows on the next syncFromServer.
+  const id = req.params.id;
+  const tx = db.transaction(() => {
+    const inspectionEntityIds = (
+      db.prepare('SELECT DISTINCT entity_id FROM inspections WHERE hiveId = ?').all(id) as { entity_id: string }[]
+    ).map((r) => r.entity_id);
+    const inspClause = inspectionEntityIds.length
+      ? `IN (${inspectionEntityIds.map(() => '?').join(',')})`
+      : null;
+    if (inspClause) {
+      db.prepare(`DELETE FROM concerns WHERE inspectionId ${inspClause}`).run(...inspectionEntityIds);
+      db.prepare(`DELETE FROM media_items WHERE inspectionId ${inspClause}`).run(...inspectionEntityIds);
+    }
+    db.prepare('DELETE FROM media_items WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM inspections WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM frame_slots WHERE boxId IN (SELECT entity_id FROM boxes WHERE hiveId = ?)').run(id);
+    db.prepare('DELETE FROM boxes WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM feeding_events WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM queen_records WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM sensors WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM tasks WHERE hiveId = ?').run(id);
+    db.prepare('DELETE FROM hives WHERE entity_id = ?').run(id);
+  });
+  tx();
   res.json({ ok: true });
 });
 
@@ -1066,7 +1109,8 @@ app.get('/api/sensors/discover', async (_req, res) => {
 // /api/sensors/timeseries — must be BEFORE /api/sensors/:id
 app.get('/api/sensors/timeseries', async (_req, res) => {
   try {
-    const range = (_req.query.range as string) || '-24h';
+    const range = String(_req.query.range || '-24h');
+    if (!/^-\d+[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
     const all = await getAllSensorTimeSeries(range);
     res.json(all);
   } catch (e) {
@@ -1134,7 +1178,8 @@ app.get('/api/sensors/:id/history', (req, res) => {
 // InfluxDB time-series for a specific sensor
 app.get('/api/sensors/:id/timeseries', async (req, res) => {
   try {
-    const range = (req.query.range as string) || '-7d';
+    const range = String(req.query.range || '-7d');
+    if (!/^-\d+[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
     const sensor = db.prepare('SELECT deviceId FROM sensors WHERE entity_id = ? AND superseded_by IS NULL').get(req.params.id) as { deviceId: string } | undefined;
     const ts = await getSensorTimeSeries(req.params.id, range, sensor?.deviceId);
     res.json(ts);
@@ -2952,20 +2997,25 @@ app.post('/api/chat', async (req, res) => {
       try {
         const sensorsRaw = db.prepare('SELECT * FROM sensors WHERE superseded_by IS NULL').all() as any[];
         const hivesRaw = db.prepare('SELECT * FROM hives WHERE superseded_by IS NULL').all() as any[];
-        
-        // Parse hive boxes to find box number for each sensor
+        // Boxes live in their own table keyed by the hive's entity_id.
+        const boxesRaw = db.prepare('SELECT entity_id, hiveId, "index" FROM boxes WHERE superseded_by IS NULL').all() as any[];
+        const boxesByHive = new Map<string, any[]>();
+        for (const b of boxesRaw) {
+          const arr = boxesByHive.get(b.hiveId) || [];
+          arr.push(b);
+          boxesByHive.set(b.hiveId, arr);
+        }
+
         sensorCards = sensorsRaw.map(s => {
-          const hive = hivesRaw.find((h: any) => h.id === s.hiveId);
+          const hive = hivesRaw.find((h: any) => h.entity_id === s.hiveId);
           const latest = s.latestReading ? JSON.parse(s.latestReading) : null;
-          
-          // Find box number from hive's boxes array
+
+          // Find box number from the boxes table (ordered by position)
           let boxNumber: number | undefined;
-          if (hive && s.boxId) {
-            try {
-              const boxes = JSON.parse(hive.boxes || '[]');
-              const boxIdx = boxes.findIndex((b: any) => b.id === s.boxId);
-              if (boxIdx >= 0) boxNumber = boxIdx + 1;
-            } catch {}
+          if (s.boxId) {
+            const boxes = boxesByHive.get(s.hiveId) || [];
+            const idx = boxes.findIndex((b: any) => b.entity_id === s.boxId);
+            if (idx >= 0) boxNumber = (boxes[idx].index ?? idx) + 1;
           }
           
           return {
@@ -3000,19 +3050,20 @@ app.post('/api/chat', async (req, res) => {
         const sensorsRaw = db.prepare('SELECT * FROM sensors WHERE superseded_by IS NULL').all() as any[];
         const inspectionsRaw = db.prepare('SELECT * FROM inspections ORDER BY date DESC LIMIT 20').all() as any[];
         
+        const boxesRaw = db.prepare('SELECT hiveId FROM boxes WHERE superseded_by IS NULL').all() as any[];
+        const boxCountByHive = new Map<string, number>();
+        for (const b of boxesRaw) boxCountByHive.set(b.hiveId, (boxCountByHive.get(b.hiveId) || 0) + 1);
         hiveCards = hivesRaw.map(h => {
-          const apiary = apiariesRaw.find((a: any) => a.id === h.apiaryId);
-          const hiveSensors = sensorsRaw.filter((s: any) => s.hiveId === h.id);
-          const lastInspection = inspectionsRaw.find((i: any) => i.hiveId === h.id);
-          let boxes: any[] = [];
-          try { boxes = JSON.parse(h.boxes || '[]'); } catch {}
+          const apiary = apiariesRaw.find((a: any) => a.entity_id === h.apiaryId);
+          const hiveSensors = sensorsRaw.filter((s: any) => s.hiveId === h.entity_id);
+          const lastInspection = inspectionsRaw.find((i: any) => i.hiveId === h.entity_id);
           return {
-            id: h.id,
+            id: h.entity_id,
             name: h.name,
             apiaryName: apiary?.name,
             type: h.type || 'langstroth-10',
             healthStatus: h.healthStatus || 'good',
-            boxCount: boxes.length,
+            boxCount: boxCountByHive.get(h.entity_id) ?? 0,
             sensorCount: hiveSensors.length,
             lastInspectionDate: lastInspection?.date || null,
             sensorReadings: hiveSensors.map((s: any) => {
@@ -3029,30 +3080,33 @@ app.post('/api/chat', async (req, res) => {
     // Generate weather card when weather is relevant
     if (weatherCalled || /weather|forecast|rain|inspect.*window/.test(userText)) {
       try {
-        const { getWeather } = await import('./weather.js');
         const apiariesRaw = db.prepare('SELECT * FROM apiaries LIMIT 1').all() as any[];
         const lat = apiariesRaw[0]?.location_lat ?? 33.8875;
         const lng = apiariesRaw[0]?.location_lng ?? -83.4201;
+        const { getWeather, wmoDescription } = await import('./weather.js') as any;
         const weather = await getWeather(lat, lng);
-        const current = weather.current || {};
-        const inspection = weather.inspectionWindow || {};
+        const current = weather.current || {} as any;
+        const inspection = weather.inspectionWindow || ({} as any);
+        const daily: any[] = weather.daily || [];
+        const dailyRatings: any[] = inspection.dailyRating || [];
         weatherCard = {
-          temp: current.temperature_2m,
-          humidity: current.relative_humidity_2m,
-          windSpeed: current.wind_speed_10m,
-          windGusts: current.wind_gusts_10m,
+          temp: current.temperature,
+          humidity: current.humidity,
+          windSpeed: current.windSpeed,
+          windGusts: current.windGusts,
           precip: current.precipitation,
-          weatherCode: current.weather_code,
-          condition: weather.condition || '',
-          inspectionRating: inspection.rating || 'unknown',
-          bestWindow: inspection.bestWindow || null,
-          dailyForecast: (weather.daily || {}).time?.slice(0, 5).map((t: string, i: number) => ({
-            date: t,
-            tempHigh: weather.daily.temperature_2m_max?.[i],
-            tempLow: weather.daily.temperature_2m_min?.[i],
-            precip: weather.daily.precipitation_sum?.[i],
-            rating: inspection.dailyRatings?.[i]?.rating || '',
-          })) || [],
+          weatherCode: current.weatherCode,
+          condition: typeof current.weatherCode === 'number' ? wmoDescription(current.weatherCode) : '',
+          inspectionRating: inspection.status || 'unknown',
+          summary: inspection.summary || '',
+          bestWindow: (inspection.bestWindows || [])[0] || null,
+          dailyForecast: daily.slice(0, 5).map((d: any, i: number) => ({
+            date: d.date,
+            tempHigh: d.tempMax,
+            tempLow: d.tempMin,
+            precip: d.precipitation,
+            rating: dailyRatings[i]?.rating || '',
+          })),
         };
       } catch (e) {
         console.error('[chat] weatherCard generation error:', e);

@@ -200,7 +200,7 @@ async function buildRecommendation(hive: HiveRow): Promise<InspectionRecommendat
   // --- Concerns in last inspection (varroa, disease) ---
   const concerns = db
     .prepare('SELECT * FROM concerns WHERE inspectionId = ? AND superseded_by IS NULL')
-    .all(latest.id) as ConcernRow[];
+    .all(latest.entity_id) as ConcernRow[];
   const concernTypes = concerns.map((c) => c.type.toLowerCase());
   const hasVarroa = concernTypes.some((t) => t.includes('varroa') || t.includes('mite'));
   const hasDisease = concernTypes.some(
