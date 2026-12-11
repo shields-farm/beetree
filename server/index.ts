@@ -2101,8 +2101,8 @@ app.get('/api/weather', async (req, res) => {
     } else if (req.query.apiaryId) {
       const apiary = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL').get(req.query.apiaryId as string) as ApiaryRow | undefined;
       if (apiary) {
-        lat = apiary.location_lat;
-        lng = apiary.location_lng;
+        lat = apiary.location_lat ?? undefined;
+        lng = apiary.location_lng ?? undefined;
       }
     }
 
@@ -3083,12 +3083,12 @@ app.post('/api/chat', async (req, res) => {
         const apiariesRaw = db.prepare('SELECT * FROM apiaries LIMIT 1').all() as any[];
         const lat = apiariesRaw[0]?.location_lat ?? 33.8875;
         const lng = apiariesRaw[0]?.location_lng ?? -83.4201;
-        const { getWeather, wmoDescription } = await import('./weather.js') as any;
+        const { getWeather, wmoDescription } = await import('./weather.js');
         const weather = await getWeather(lat, lng);
-        const current = weather.current || {} as any;
-        const inspection = weather.inspectionWindow || ({} as any);
-        const daily: any[] = weather.daily || [];
-        const dailyRatings: any[] = inspection.dailyRating || [];
+        const current = weather.current;
+        const inspection = weather.inspectionWindow;
+        const daily = weather.daily ?? [];
+        const dailyRatings = inspection?.dailyRating ?? [];
         weatherCard = {
           temp: current.temperature,
           humidity: current.humidity,
@@ -3097,10 +3097,10 @@ app.post('/api/chat', async (req, res) => {
           precip: current.precipitation,
           weatherCode: current.weatherCode,
           condition: typeof current.weatherCode === 'number' ? wmoDescription(current.weatherCode) : '',
-          inspectionRating: inspection.status || 'unknown',
-          summary: inspection.summary || '',
-          bestWindow: (inspection.bestWindows || [])[0] || null,
-          dailyForecast: daily.slice(0, 5).map((d: any, i: number) => ({
+          inspectionRating: inspection?.status ?? 'unknown',
+          summary: inspection?.summary ?? '',
+          bestWindow: inspection?.bestWindows?.[0] ?? null,
+          dailyForecast: daily.slice(0, 5).map((d, i: number) => ({
             date: d.date,
             tempHigh: d.tempMax,
             tempLow: d.tempMin,

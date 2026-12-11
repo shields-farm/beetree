@@ -43,6 +43,7 @@ interface HiveRow {
 
 interface InspectionRow {
   id: string;
+  entity_id: string;
   hiveId: string;
   date: string;
   queenPresent: number;
