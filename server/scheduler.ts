@@ -104,7 +104,7 @@ async function buildRecommendation(hive: HiveRow): Promise<InspectionRecommendat
   // --- Latest inspection ---
   const rows = db
     .prepare('SELECT * FROM inspections WHERE hiveId = ? AND superseded_by IS NULL ORDER BY date DESC LIMIT 1')
-    .all(hive.id) as InspectionRow[];
+    .all(hive.entity_id) as InspectionRow[];
 
   const season = seasonalInterval(now);
   let interval = season.interval;

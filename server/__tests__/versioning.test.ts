@@ -75,6 +75,22 @@ describe('copy-on-write versioning (real cowSupersede)', () => {
     expect(history[2].superseded_by).not.toBeNull();
   });
 
+  it('reverts to a previous version by creating a new version with the old data', () => {
+    const entityId = genId('hive');
+    insertHive(entityId, 'Original Name');
+
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, name: 'Renamed' }));
+
+    const v1 = db
+      .prepare('SELECT * FROM hives WHERE entity_id = ? AND version = 1')
+      .get(entityId) as any;
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, name: v1.name }));
+
+    const cur = current(entityId);
+    expect(cur.version).toBe(3);
+    expect(cur.name).toBe('Original Name');
+  });
+
   it('throws when the entity does not exist', () => {
     expect(() => cowSupersede('hives', 'no-such-hive', () => ({}))).toThrow(/Entity not found/);
   });

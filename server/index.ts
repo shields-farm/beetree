@@ -144,46 +144,61 @@ app.use((req, res, next) => {
 // Overridable so a browser test suite loading many routes in parallel doesn't
 // trip the limiter and report app failures that are really harness throttling.
 const rateMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT = Number(process.env.BEETREE_RATE_LIMIT ?? 100);
+const RATE_LIMIT = Number(process.env.BEETREE_RATE_LIMIT ?? 100); // per-token, post-auth
+const UNAUTH_RATE_LIMIT = Number(process.env.BEETREE_UNAUTH_RATE_LIMIT ?? 1000); // per-IP flood floor, pre-auth
 const RATE_WINDOW = 60_000; // 1 minute
 
-// Behind Tailscale serve / a reverse proxy, every client shares 127.0.0.1, so an
-// IP-only bucket would throttle the whole tailnet as one peer. Key on a hash of
-// the bearer token when present; fall back to IP for unauthenticated routes.
-function rateLimitKey(req: express.Request): string {
-  const auth = req.headers.authorization || '';
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
-  if (!auth) return ip;
-  let h = 0;
-  for (let i = 0; i < auth.length; i++) h = (h * 31 + auth.charCodeAt(i)) | 0;
-  return `${ip}:${h}`;
-}
+// Two-tier rate limiting (council security review, 2026-12-11):
+//  - pre-auth: per-IP bucket. Stops an unauthenticated flood (and token
+//    brute-forcing, which would otherwise mint a fresh bucket per guess).
+//  - post-auth: per-token bucket, so a tailnet of users behind one proxy IP
+//    doesn't share one 100/min budget.
+// Both maps are capped and periodically pruned so memory stays bounded.
+const tokenBuckets = new Map<string, { count: number; resetAt: number }>();
+const MAX_BUCKETS = 5000;
 
-// Prune expired entries periodically so the map can't grow without bound on a
-// busy instance.
 setInterval(() => {
   const nowTs = Date.now();
   for (const [k, v] of rateMap) {
     if (nowTs > v.resetAt) rateMap.delete(k);
   }
+  for (const [k, v] of tokenBuckets) {
+    if (nowTs > v.resetAt) tokenBuckets.delete(k);
+  }
 }, RATE_WINDOW).unref();
+
+function bucket(map: Map<string, { count: number; resetAt: number }>, key: string, limit: number): boolean {
+  // returns true if over limit
+  const nowTs = Date.now();
+  if (map.size >= MAX_BUCKETS) {
+    // evict everything expired; if still full, drop the oldest-ish entry deterministically
+    for (const [k, v] of map) if (nowTs > v.resetAt) map.delete(k);
+    if (map.size >= MAX_BUCKETS) map.delete(map.keys().next().value as string);
+  }
+  const entry = map.get(key);
+  if (!entry || nowTs > entry.resetAt) {
+    map.set(key, { count: 1, resetAt: nowTs + RATE_WINDOW });
+    return false;
+  }
+  entry.count++;
+  return entry.count > limit;
+}
+
+function tokenKey(req: express.Request): string {
+  const auth = req.headers.authorization || '';
+  let h = 0;
+  for (let i = 0; i < auth.length; i++) h = (h * 31 + auth.charCodeAt(i)) | 0;
+  return String(h);
+}
 
 app.use((req, _res, next) => {
   // Skip rate limit for health check
   if (req.path === '/api/health') return next();
 
-  const key = rateLimitKey(req);
-  const nowTs = Date.now();
-  const entry = rateMap.get(key);
-
-  if (!entry || nowTs > entry.resetAt) {
-    rateMap.set(key, { count: 1, resetAt: nowTs + RATE_WINDOW });
-  } else {
-    entry.count++;
-    if (entry.count > RATE_LIMIT) {
-      _res.status(429).json({ error: 'Rate limit exceeded. Please slow down.' });
-      return;
-    }
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  if (bucket(rateMap, ip, UNAUTH_RATE_LIMIT)) {
+    _res.status(429).json({ error: 'Rate limit exceeded. Please slow down.' });
+    return;
   }
   next();
 });
@@ -214,7 +229,14 @@ app.use('/api', (req, res, next) => {
     }
     return res.status(403).json({ error: 'Key retrieval only available from localhost' });
   }
-  return authMiddleware(req, res, next);
+  return authMiddleware(req, res, () => {
+    // Authenticated: enforce the per-token fairness budget as well.
+    if (bucket(tokenBuckets, tokenKey(req), RATE_LIMIT)) {
+      res.status(429).json({ error: 'Rate limit exceeded. Please slow down.' });
+      return;
+    }
+    next();
+  });
 });
 
 // Body parsing happens AFTER auth so an unauthenticated client cannot make us
@@ -1110,7 +1132,7 @@ app.get('/api/sensors/discover', async (_req, res) => {
 app.get('/api/sensors/timeseries', async (_req, res) => {
   try {
     const range = String(_req.query.range || '-24h');
-    if (!/^-\d+[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
+    if (!/^-\d{1,3}[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
     const all = await getAllSensorTimeSeries(range);
     res.json(all);
   } catch (e) {
@@ -1179,7 +1201,7 @@ app.get('/api/sensors/:id/history', (req, res) => {
 app.get('/api/sensors/:id/timeseries', async (req, res) => {
   try {
     const range = String(req.query.range || '-7d');
-    if (!/^-\d+[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
+    if (!/^-\d{1,3}[smhdw]$/.test(range)) return res.status(400).json({ error: 'range must match -<number><s|m|h|d|w>, e.g. -24h or -7d' });
     const sensor = db.prepare('SELECT deviceId FROM sensors WHERE entity_id = ? AND superseded_by IS NULL').get(req.params.id) as { deviceId: string } | undefined;
     const ts = await getSensorTimeSeries(req.params.id, range, sensor?.deviceId);
     res.json(ts);
