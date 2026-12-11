@@ -104,7 +104,7 @@ async function buildRecommendation(hive: HiveRow): Promise<InspectionRecommendat
   // --- Latest inspection ---
   const rows = db
     .prepare('SELECT * FROM inspections WHERE hiveId = ? AND superseded_by IS NULL ORDER BY date DESC LIMIT 1')
-    .all(hive.id) as InspectionRow[];
+    .all(hive.entity_id) as InspectionRow[];
 
   const season = seasonalInterval(now);
   let interval = season.interval;
@@ -200,7 +200,7 @@ async function buildRecommendation(hive: HiveRow): Promise<InspectionRecommendat
   // --- Concerns in last inspection (varroa, disease) ---
   const concerns = db
     .prepare('SELECT * FROM concerns WHERE inspectionId = ? AND superseded_by IS NULL')
-    .all(latest.id) as ConcernRow[];
+    .all(latest.entity_id) as ConcernRow[];
   const concernTypes = concerns.map((c) => c.type.toLowerCase());
   const hasVarroa = concernTypes.some((t) => t.includes('varroa') || t.includes('mite'));
   const hasDisease = concernTypes.some(

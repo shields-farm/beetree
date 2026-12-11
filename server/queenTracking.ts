@@ -14,8 +14,11 @@ db.exec(`
     queenYear   INTEGER NOT NULL,
     imageUrls   TEXT DEFAULT '[]',
     notes       TEXT DEFAULT '',
-    source      TEXT NOT NULL DEFAULT 'marked',
-    FOREIGN KEY (hiveId) REFERENCES hives(id) ON DELETE CASCADE
+    source      TEXT NOT NULL DEFAULT 'marked'
+    -- hiveId holds the hive's stable entity_id (not the per-version row id), so an
+    -- FK to hives(id) can never match and hives(entity_id) is only a partial
+    -- unique index post-migration-008 — not a legal FK target. Enforced by the
+    -- routes instead (they validate the hive exists first).
   );
 `);
 

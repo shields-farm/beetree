@@ -1,160 +1,117 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import Database from 'better-sqlite3';
+import { describe, it, expect } from 'vitest';
+import { db, cowSupersede, genId } from '../db.js';
 
-// Copy-on-write versioning test using an in-memory SQLite DB
-// This mirrors the schema and cowSupersede logic from db.ts
+// Copy-on-write versioning, tested against the REAL cowSupersede from
+// server/db.ts (previously this file re-implemented it inline, which meant it
+// could never catch a bug in the real one — e.g. the reserved-column collision
+// when callers spread the old row into the new-row object).
+//
+// Runs against the per-worker throwaway DB (see setup-test-db.ts), which runs
+// the real migration chain, so the hives table here has the real constraints.
 
-function makeDb(): Database.Database {
-  const db = new Database(':memory:');
-  db.pragma('journal_mode = WAL');
-  db.exec(`
-    CREATE TABLE apiaries (
-      id            TEXT PRIMARY KEY,
-      entity_id     TEXT NOT NULL,
-      version       INTEGER NOT NULL DEFAULT 1,
-      superseded_by TEXT,
-      superseded_at TEXT,
-      name          TEXT NOT NULL,
-      address       TEXT
-    );
-  `);
-  return db;
-}
-
-function genId(prefix = 'id'): string {
-  return `${prefix}-${Math.random().toString(36).slice(2, 9)}${Date.now().toString(36).slice(-4)}`;
-}
-
-function now(): string {
-  return new Date().toISOString();
-}
-
-function cowSupersede(
-  db: Database.Database,
-  entityId: string,
-  buildNewRow: (oldRow: Record<string, any>) => Record<string, any>,
-): string {
-  const oldRow = db.prepare(
-    'SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL',
-  ).get(entityId) as Record<string, any> | undefined;
-
-  if (!oldRow) throw new Error(`Entity not found: apiaries/${entityId}`);
-
-  const newRowId = genId('cow');
-  const newVersion = (oldRow.version || 1) + 1;
-  const ts = now();
-
-  const newRowData = buildNewRow(oldRow);
-  const insertCols = ['id', 'entity_id', 'version', 'superseded_by', 'superseded_at', ...Object.keys(newRowData)];
-  const insertVals = [newRowId, entityId, newVersion, null, null, ...Object.values(newRowData)];
-  const placeholders = insertCols.map(() => '?').join(', ');
-  const colNames = insertCols.map((c) => `"${c}"`).join(', ');
-  db.prepare(`INSERT INTO apiaries (${colNames}) VALUES (${placeholders})`).run(...insertVals);
-
+function insertHive(entityId: string, name: string) {
+  const id = genId('hive');
   db.prepare(
-    'UPDATE apiaries SET superseded_by = ?, superseded_at = ? WHERE id = ?',
-  ).run(newRowId, ts, oldRow.id);
-
-  return newRowId;
+    `INSERT INTO hives (id, entity_id, version, superseded_by, superseded_at,
+       apiaryId, name, type, healthStatus, sensorIds, createdAt)
+     VALUES (?, ?, 1, NULL, NULL, 'apiary-test', ?, 'langstroth', 'healthy', '[]', ?)`,
+  ).run(id, entityId, name, new Date().toISOString());
+  return id;
 }
 
-describe('copy-on-write versioning', () => {
-  let db: Database.Database;
+function current(entityId: string) {
+  return db
+    .prepare('SELECT * FROM hives WHERE entity_id = ? AND superseded_by IS NULL')
+    .get(entityId) as any;
+}
 
-  beforeEach(() => {
-    db = makeDb();
+describe('copy-on-write versioning (real cowSupersede)', () => {
+  it('creates v2 on update and supersedes v1', () => {
+    const entityId = genId('hive');
+    insertHive(entityId, 'Riverside');
+
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, healthStatus: 'good' }));
+
+    const cur = current(entityId);
+    expect(cur.version).toBe(2);
+    expect(cur.healthStatus).toBe('good');
+    const old = db
+      .prepare('SELECT * FROM hives WHERE entity_id = ? AND superseded_by IS NOT NULL')
+      .all(entityId) as any[];
+    expect(old).toHaveLength(1);
+    expect(old[0].version).toBe(1);
+    expect(old[0].superseded_by).toBe(cur.id);
   });
 
-  afterEach(() => {
-    db.close();
-  });
+  it('tolerates callers spreading the whole old row (reserved keys are stripped)', () => {
+    const entityId = genId('hive');
+    insertHive(entityId, 'Spread Test');
 
-  it('should create v1 on insert', () => {
-    const entityId = genId('apiary');
-    db.prepare('INSERT INTO apiaries (id, entity_id, version, superseded_by, superseded_at, name, address) VALUES (?, ?, 1, NULL, NULL, ?, ?)')
-      .run(genId('apiary'), entityId, 'Riverside Apiary', '123 Riverside Rd');
-
-    const row = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL').get(entityId) as any;
-    expect(row).toBeDefined();
-    expect(row.version).toBe(1);
-    expect(row.name).toBe('Riverside Apiary');
-    expect(row.superseded_by).toBeNull();
-  });
-
-  it('should create new version on update (copy-on-write)', () => {
-    const entityId = genId('apiary');
-    db.prepare('INSERT INTO apiaries (id, entity_id, version, superseded_by, superseded_at, name, address) VALUES (?, ?, 1, NULL, NULL, ?, ?)')
-      .run(genId('apiary'), entityId, 'Riverside Apiary', '123 Riverside Rd');
-
-    // Simulate a rename
-    cowSupersede(db, entityId, () => ({
-      name: 'Riverside Apiary',
-      address: '123 Riverside Rd',
+    // Exactly what /api/omi/confirm and /api/vision/analyze-and-create do.
+    const newId = cowSupersede('hives', entityId, (old: any) => ({
+      ...old,
+      healthStatus: 'fair',
     }));
 
-    // Current version should be v2 with new name
-    const current = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL').get(entityId) as any;
-    expect(current.version).toBe(2);
-    expect(current.name).toBe('Riverside Apiary');
-
-    // Old version should be superseded
-    const old = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NOT NULL').get(entityId) as any;
-    expect(old.version).toBe(1);
-    expect(old.name).toBe('Riverside Apiary');
-    expect(old.superseded_by).not.toBeNull();
-    expect(old.superseded_at).not.toBeNull();
+    const cur = current(entityId);
+    expect(cur.id).toBe(newId);
+    expect(cur.version).toBe(2);
+    expect(cur.name).toBe('Spread Test');
+    expect(cur.healthStatus).toBe('fair');
   });
 
-  it('should return full history ordered by version', () => {
-    const entityId = genId('apiary');
-    db.prepare('INSERT INTO apiaries (id, entity_id, version, superseded_by, superseded_at, name, address) VALUES (?, ?, 1, NULL, NULL, ?, ?)')
-      .run(genId('apiary'), entityId, 'V1', null);
+  it('returns full history ordered by version', () => {
+    const entityId = genId('hive');
+    insertHive(entityId, 'History');
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, healthStatus: 'good' }));
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, healthStatus: 'fair' }));
 
-    cowSupersede(db, entityId, () => ({ name: 'V2', address: null }));
-    cowSupersede(db, entityId, () => ({ name: 'V3', address: null }));
-
-    const history = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? ORDER BY version DESC').all(entityId) as any[];
-    expect(history).toHaveLength(3);
-    expect(history[0].version).toBe(3);
-    expect(history[0].name).toBe('V3');
+    const history = db
+      .prepare('SELECT version, superseded_by FROM hives WHERE entity_id = ? ORDER BY version DESC')
+      .all(entityId) as any[];
+    expect(history.map((r) => r.version)).toEqual([3, 2, 1]);
     expect(history[0].superseded_by).toBeNull();
-    expect(history[1].version).toBe(2);
     expect(history[1].superseded_by).not.toBeNull();
-    expect(history[2].version).toBe(1);
-    expect(history[2].name).toBe('V1');
+    expect(history[2].superseded_by).not.toBeNull();
   });
 
-  it('should only return current version when filtering superseded_by IS NULL', () => {
-    const entityId = genId('apiary');
-    db.prepare('INSERT INTO apiaries (id, entity_id, version, superseded_by, superseded_at, name, address) VALUES (?, ?, 1, NULL, NULL, ?, ?)')
-      .run(genId('apiary'), entityId, 'Original', null);
+  it('reverts to a previous version by creating a new version with the old data', () => {
+    const entityId = genId('hive');
+    insertHive(entityId, 'Original Name');
 
-    cowSupersede(db, entityId, () => ({ name: 'Updated', address: null }));
-    cowSupersede(db, entityId, () => ({ name: 'Final', address: null }));
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, name: 'Renamed' }));
 
-    const current = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL').all(entityId) as any[];
-    expect(current).toHaveLength(1);
-    expect(current[0].name).toBe('Final');
-    expect(current[0].version).toBe(3);
+    const v1 = db
+      .prepare('SELECT * FROM hives WHERE entity_id = ? AND version = 1')
+      .get(entityId) as any;
+    cowSupersede('hives', entityId, (old: any) => ({ ...old, name: v1.name }));
+
+    const cur = current(entityId);
+    expect(cur.version).toBe(3);
+    expect(cur.name).toBe('Original Name');
   });
 
-  it('should revert to a previous version by creating a new version with old data', () => {
-    const entityId = genId('apiary');
-    db.prepare('INSERT INTO apiaries (id, entity_id, version, superseded_by, superseded_at, name, address) VALUES (?, ?, 1, NULL, NULL, ?, ?)')
-      .run(genId('apiary'), entityId, 'Original Name', 'Address 1');
+  it('throws when the entity does not exist', () => {
+    expect(() => cowSupersede('hives', 'no-such-hive', () => ({}))).toThrow(/Entity not found/);
+  });
 
-    cowSupersede(db, entityId, () => ({ name: 'Renamed', address: 'Address 2' }));
+  it('feeding_events accepts inserts with foreign_keys ON', () => {
+    // Regression: feeding_events referenced hives(entity_id), which is only a
+    // partial unique index, so every insert failed with "foreign key mismatch".
+    // Migration 013 drops that FK; this proves the fix on a migrated DB.
+    db.prepare(
+      `INSERT INTO feeding_events (id, hiveId, date, feedType, amount) VALUES (?, ?, date('now'), 'syrup-1:1', 500)`,
+    ).run(genId('feed'), 'hive-entity-does-not-matter');
+    const row = db.prepare('SELECT * FROM feeding_events WHERE hiveId = ?').get('hive-entity-does-not-matter') as any;
+    expect(row.feedType).toBe('syrup-1:1');
+  });
 
-    // Revert to v1: copy v1's data into a new current version
-    const v1Row = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND version = 1').get(entityId) as any;
-    cowSupersede(db, entityId, () => ({
-      name: v1Row.name,
-      address: v1Row.address,
-    }));
-
-    const current = db.prepare('SELECT * FROM apiaries WHERE entity_id = ? AND superseded_by IS NULL').get(entityId) as any;
-    expect(current.version).toBe(3);
-    expect(current.name).toBe('Original Name');
-    expect(current.address).toBe('Address 1');
+  it('queen_records accepts inserts with foreign_keys ON', () => {
+    // Regression: queen_records referenced hives(id) while callers pass entity_id.
+    db.prepare(
+      `INSERT INTO queen_records (id, hiveId, date, queenColor, queenYear) VALUES (?, ?, date('now'), 'blue', 2026)`,
+    ).run(genId('queen'), 'hive-entity-does-not-matter');
+    const row = db.prepare('SELECT * FROM queen_records WHERE hiveId = ?').get('hive-entity-does-not-matter') as any;
+    expect(row.queenColor).toBe('blue');
   });
 });

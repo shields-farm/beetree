@@ -1,6 +1,6 @@
 # Advice Claims — the closed loop
 
-BeeTree's chat already has a reactive tool loop (5 rounds, 27 tools, every call
+BeeTree's chat already has a reactive tool loop (5 rounds, 29 tools, every call
 logged to `agentic_log`). What it did not have is a **closed** loop: nothing
 recorded what the assistant predicted, so nothing could ever find out whether it
 was right.

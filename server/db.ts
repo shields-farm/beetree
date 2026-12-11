@@ -307,6 +307,17 @@ export function cowSupersede(
   const ts = now();
 
   const newRowData = buildNewRow(oldRow);
+  // Callers frequently spread the whole old row in ({...oldRow, healthStatus}).
+  // Drop the versioning columns here so the INSERT never names them twice —
+  // callers pass full rows, so rejecting instead of stripping would just move
+  // the failure. The prepend below is the single source of truth for them.
+  const RESERVED = new Set(['id', 'entity_id', 'version', 'superseded_by', 'superseded_at']);
+  for (const k of Object.keys(newRowData)) {
+    if (RESERVED.has(k)) { delete newRowData[k]; continue; }
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) {
+      throw new Error(`cowSupersede: refusing suspicious column name ${JSON.stringify(k)}`);
+    }
+  }
   const insertCols = ['id', 'entity_id', 'version', 'superseded_by', 'superseded_at', ...Object.keys(newRowData)];
   const insertVals = [newRowId, entityId, newVersion, null, null, ...Object.values(newRowData)];
 
