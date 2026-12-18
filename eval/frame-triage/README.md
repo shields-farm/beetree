@@ -65,3 +65,14 @@ Two operational facts worth carrying forward:
 
 Scripts: `frame_eval_analyzer.py`, `frame_eval_multi.py`. Raw results + analyzer
 CV dumps are committed as JSON alongside this file.
+
+## 2026-12-18 — ontology-aligned re-run
+
+`results-2026-12-18-ontology.md` + `frame_eval_ontology.py` + `labels-ontology.json`.
+Same 19 images and models, but answers are perceptual atoms mapped onto OKF cues
+(`inference/brood`, `inference/queen`, `inference/stored-food`). Key numbers:
+
+- queen detection: kimi 8/8, local Qwen 7/8, deepseek 7/8, gemma 2/8 (letter-era: everyone ≤1/8)
+- brood pattern remains hard for everyone: 3–5/11
+- thinking models return `''` below ~2048 max_tokens; `think:false` or `enable_thinking:false` required
+- `frames-ontology-results.json` holds the raw model JSON

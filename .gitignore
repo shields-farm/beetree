@@ -98,3 +98,6 @@ eval/frame-triage/frames-cc/
 
 # frame-analyzer sample export (re-downloadable from the app + its manifest.json)
 eval/frame-triage/frames-analyzer/
+eval/frame-triage/frames-cc/
+eval/frame-triage/frames-analyzer/
+eval/frame-triage/sheet_*.jpg
