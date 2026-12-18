@@ -5,10 +5,16 @@ Date: 2026-12-18. Same 19 images for both systems. Raw data committed:
 and `frames-ontology-results.json` (VLM raw outputs). Ground truth: `labels-ontology.json`
 (v1) re-audited in-place; where my v1 and the re-audit disagree, both scorings are shown.
 
-**TL;DR: neither system "wins". They fail differently.** The analyzer is a deterministic
-cell-counter that cannot say "queen" reliably and cannot abstain; the VLMs are semantic
-classifiers that see queens and frame-vs-not but are near-chance on capped-vs-open brood.
+**TL;DR: neither system "wins". They fail differently.** The analyzer is a hosted cell-counter
+that cannot say "queen" reliably and cannot abstain; the VLMs are semantic classifiers that
+see queens and frame-vs-not but are near-chance on capped-vs-open brood.
 The right architecture is the hybrid: analyzer for what it counts, VLM for what it means.
+
+One provenance fact that colors everything below: **the analyzer is Claude-generated code**
+(per Mark, who sourced it), deployed as an unversioned hosted service with no visible
+model card, no eval harness, and no pinned weights. Its internals have never been
+human-audited. Treat every number it emits as an unverified black-box estimate and every
+redeploy as a behavior change.
 
 ## What was compared
 
@@ -16,8 +22,8 @@ The right architecture is the hybrid: analyzer for what it counts, VLM for what 
 |---|---|---|
 | Access | `POST /api/analyze` on the Railway deployment (same endpoint the web UI uses) | ollama cloud (kimi, deepseek, gemma) + local llama.cpp (Qwen) |
 | Output | structured: bee census, queen flag, cell-color histogram (capped_brood / capped_honey / open_brood / nectar / pollen / empty), pixel coverage | free-form → constrained to the OKF atom JSON (`photo_subject`, `brood_pattern`, `queen_spotted`, …) |
-| Cost / image | $0, deterministic, ~8 s | ~$0 marginal on ollama cloud; local Qwen ~1 s |
-| Reproducible | exact | sampling noise even at temperature 0; `think` budget changes answers |
+| Cost / image | $0 marginal, ~8 s | ~$0 marginal on ollama cloud; local Qwen ~1 s |
+| Reproducibility | byte-identical across 3 repeats of 2 images tested today, but **unversioned**: `last-modified` on the app changed the same day, no model card, no hash; a redeploy can change outputs silently | sampling noise even at temperature 0; `think` budget changes answers |
 | Abstains? | never — answers "96.6% empty cells" on a queen portrait | no (in this prompt) |
 
 ## Queen detection (8 true queens in set: 7 portraits + `bees-27637267776`)
@@ -82,27 +88,27 @@ read (`brood-new-comb`: analyzer 64% capped_honey) that no VLM surfaced.
 
 ```mermaid
 flowchart TD
-  subgraph Analyzer["bee-frame-analyzer (CV)"]
-    A1[Cells everything as brood/honey/pollen] --> A2[Silent success on non-frames\nqueen portrait → '96% empty cells']
-    A2 --> A3[Queen missed when bees < ~50\nor bee is occluded]
-    A1 --> A4[open_brood ≈ 0 everywhere\n(suspect class head)]
+  subgraph AN["bee-frame-analyzer (CV)"]
+    A1["Quantifies every cell as brood or honey"] --> A2["Silent success on non-frames"]
+    A2 --> A3["Queen missed when fewer than about 50 bees"]
+    A1 --> A4["open_brood reported as about zero everywhere"]
   end
-  subgraph VLM["VLMs (kimi / Qwen / deepseek / gemma)"]
-    B1[Subject slip: queen portraits called 'frame'\nwhen comb visible behind bee] --> B2[Brood class = coin flip,\nsystematically avoids solid_capped]
-    B2 --> B3[Confident wrong answers,\nno abstain path]
-    B1 --> B4[kimi 8/8 queens, but 3 subject flips\n(incl. marked-queen-on-comb family)]
+  subgraph VM["VLMs"]
+    B1["Subject slip: queen portraits called frame"] --> B2["Brood class near chance"]
+    B2 --> B3["Confident wrong answers, no abstain path"]
+    B1 --> B4["3 subject flips on queen portraits for kimi"]
   end
 ```
 
 ```mermaid
 flowchart LR
-  IMG[Frame photo] --> CV[Analyzer:\nbee census · queen flag · cell-type shares]
-  IMG --> VLM[VLM:\nphoto_subject · queen_spotted · confidence]
-  CV --> FUSE{Fusion}
+  IMG["Frame photo"] --> CV["Analyzer: bee census, queen flag, cell-type shares"]
+  IMG --> VLM["VLM: photo_subject, queen_spotted, confidence"]
+  CV --> FUSE{"Fusion"}
   VLM --> FUSE
-  FUSE -->|analyzer: high brood share & VLM: frame| OK[Solid comb read: emit counts + pattern]
-  FUSE -->|subject mismatch or bee count ~ 0| SKIP[Not analyzable / portrait -> skip brood logic]
-  FUSE -->|queen flags disagree| HUMAN[Route to human review]
+  FUSE -->|"frame and high brood share"| OK["Solid comb read: emit counts and pattern"]
+  FUSE -->|"subject mismatch or bee count near zero"| SKIP["Not analyzable or portrait: skip brood logic"]
+  FUSE -->|"queen flags disagree"| HUM["Route to human review"]
 ```
 
 ## Bottom line
@@ -110,7 +116,10 @@ flowchart LR
 - **Does the VLM eval "beat the analyzer"?** On queens, yes — 8/8 vs 6/8, zero false alarms.
   On brood, nobody beats anybody; the task is below the noise floor of this dataset.
 - **Does the analyzer beat the VLMs?** Only on things VLMs literally cannot do: cell counts,
-  coverage percentages, a deterministic rerun, zero marginal cost. Its two production bugs
+  coverage percentages, zero marginal cost per call. It is repeatable in practice (3 repeats of
+  2 images byte-identical today) but it is an **unversioned, unaudited, Claude-built black box** —
+  treat its numbers as estimates, pin behavior by archiving outputs, and re-baseline after any
+  redeploy. Its two production bugs
   (`queen-9478` emitting all-zero shares labelled `dominant capped_honey`, `queen-gunnersbury`
   `capped_honey 0.00`) plus the open-brood blackout are fixable and should be reported upstream.
 - Use the hybrid: analyzer gates and measures; VLM adjudicates semantics; humans sign the
@@ -122,6 +131,7 @@ flowchart LR
 - 19 stock images, one rater (me), stock-photo composition bias.
 - v1 labels were overconfident; re-audit changed 10 of 11 brood labels. Numbers above
   survive this: no system's ordering changes, but absolute percentages are meaningless.
-- Analyzer results are one run of a moving hosted service; version unknown.
+- Analyzer: 3 repeat runs on 2 images were byte-identical today, but the service is unversioned and
+  was redeployed the same day — outputs can change without notice. Not a stable baseline for CI.
 - VLM runs: thinking-model token budgets matter (empty answers below ~2048 tokens);
   kimi needs `think:false` or ≥2048 tokens.
