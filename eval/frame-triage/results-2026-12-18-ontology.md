@@ -65,3 +65,10 @@ Harness: `frame_eval_ontology.py`. Raw model JSON saved per model in
 - Everything scored on Wikimedia/Commons imagery. None of it is a Shields-apiary frame.
 - Confidence words from models were not scored; model self-reported confidence remains
   uncalibrated (kimi said "high" while failing brood on the same image often enough).
+
+## Erratum (added same day, after analyzer head-to-head)
+
+The ground-truth labels in `labels-ontology.json` are single-rater and changed under a
+second pass (10 of 11 brood labels revised toward `spotty_mixed`). See
+`analyzer-vs-vlms.md` for the re-audit, the analyzer comparison, and the two label sets.
+Do not cite the brood numbers in this file without reading that doc first.
