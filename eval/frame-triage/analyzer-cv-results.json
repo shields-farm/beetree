@@ -1,0 +1,211 @@
+{
+ "bees-27637267776": {
+  "bees": 105,
+  "queen_present": true,
+  "dominant": "empty",
+  "dominant_share": 0.609,
+  "brood_share": 0.086,
+  "food_share": 0.305,
+  "empty_share": 0.609,
+  "hidden_by_bees": 0.503,
+  "seconds": 4.43
+ },
+ "brood-apis": {
+  "bees": 391,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.395,
+  "brood_share": 0.431,
+  "food_share": 0.26,
+  "empty_share": 0.309,
+  "hidden_by_bees": 0.278,
+  "seconds": 7.17
+ },
+ "brood-frame-italian": {
+  "bees": 753,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.668,
+  "brood_share": 0.67,
+  "food_share": 0.073,
+  "empty_share": 0.258,
+  "hidden_by_bees": 0.381,
+  "seconds": 9.91
+ },
+ "brood-new-comb": {
+  "bees": 2,
+  "queen_present": false,
+  "dominant": "capped_honey",
+  "dominant_share": 0.795,
+  "brood_share": 0.153,
+  "food_share": 0.816,
+  "empty_share": 0.031,
+  "hidden_by_bees": 0.086,
+  "seconds": 2.16
+ },
+ "brood-old-comb": {
+  "bees": 1,
+  "queen_present": false,
+  "dominant": "empty",
+  "dominant_share": 1.0,
+  "brood_share": 0.0,
+  "food_share": 0.0,
+  "empty_share": 1.0,
+  "hidden_by_bees": 0.0,
+  "seconds": 2.36
+ },
+ "eggs-larvae-italian": {
+  "bees": 84,
+  "queen_present": false,
+  "dominant": "empty",
+  "dominant_share": 0.486,
+  "brood_share": 0.358,
+  "food_share": 0.156,
+  "empty_share": 0.486,
+  "hidden_by_bees": 0.347,
+  "seconds": 2.26
+ },
+ "frame-brood-honey": {
+  "bees": 187,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.498,
+  "brood_share": 0.502,
+  "food_share": 0.27,
+  "empty_share": 0.228,
+  "hidden_by_bees": 0.092,
+  "seconds": 19.18
+ },
+ "frame-corps": {
+  "bees": 359,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.44,
+  "brood_share": 0.444,
+  "food_share": 0.352,
+  "empty_share": 0.203,
+  "hidden_by_bees": 0.401,
+  "seconds": 5.38
+ },
+ "frame-csiro-6586": {
+  "bees": 200,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.675,
+  "brood_share": 0.69,
+  "food_share": 0.176,
+  "empty_share": 0.134,
+  "hidden_by_bees": 0.08,
+  "seconds": 16.31
+ },
+ "frame-csiro-6587": {
+  "bees": 52,
+  "queen_present": false,
+  "dominant": "empty",
+  "dominant_share": 0.514,
+  "brood_share": 0.272,
+  "food_share": 0.214,
+  "empty_share": 0.514,
+  "hidden_by_bees": 0.351,
+  "seconds": 1.57
+ },
+ "frame-hive": {
+  "bees": 405,
+  "queen_present": false,
+  "dominant": "capped_brood",
+  "dominant_share": 0.481,
+  "brood_share": 0.496,
+  "food_share": 0.284,
+  "empty_share": 0.22,
+  "hidden_by_bees": 0.211,
+  "seconds": 14.28
+ },
+ "honey-frame-italian": {
+  "bees": 589,
+  "queen_present": false,
+  "dominant": "empty",
+  "dominant_share": 0.411,
+  "brood_share": 0.44,
+  "food_share": 0.149,
+  "empty_share": 0.411,
+  "hidden_by_bees": 0.36,
+  "seconds": 6.69
+ },
+ "queen-16": {
+  "bees": 20,
+  "queen_present": true,
+  "dominant": "empty",
+  "dominant_share": 0.937,
+  "brood_share": 0.035,
+  "food_share": 0.028,
+  "empty_share": 0.937,
+  "hidden_by_bees": 0.136,
+  "seconds": 1.57
+ },
+ "queen-43a": {
+  "bees": 15,
+  "queen_present": true,
+  "dominant": "capped_brood",
+  "dominant_share": 0.833,
+  "brood_share": 0.833,
+  "food_share": 0.004,
+  "empty_share": 0.164,
+  "hidden_by_bees": 0.454,
+  "seconds": 1.26
+ },
+ "queen-9478": {
+  "bees": 7,
+  "queen_present": false,
+  "dominant": "capped_honey",
+  "dominant_share": 0.0,
+  "brood_share": 0.0,
+  "food_share": 0.0,
+  "empty_share": 0.0,
+  "hidden_by_bees": 0.0,
+  "seconds": 1.23
+ },
+ "queen-carnica": {
+  "bees": 54,
+  "queen_present": true,
+  "dominant": "capped_brood",
+  "dominant_share": 0.696,
+  "brood_share": 0.72,
+  "food_share": 0.006,
+  "empty_share": 0.274,
+  "hidden_by_bees": 0.543,
+  "seconds": 1.47
+ },
+ "queen-csiro": {
+  "bees": 75,
+  "queen_present": true,
+  "dominant": "capped_brood",
+  "dominant_share": 0.857,
+  "brood_share": 0.858,
+  "food_share": 0.125,
+  "empty_share": 0.017,
+  "hidden_by_bees": 0.645,
+  "seconds": 4.04
+ },
+ "queen-gunnersbury": {
+  "bees": 34,
+  "queen_present": true,
+  "dominant": "capped_honey",
+  "dominant_share": 0.0,
+  "brood_share": 0.0,
+  "food_share": 0.0,
+  "empty_share": 0.0,
+  "hidden_by_bees": 0.0,
+  "seconds": 4.19
+ },
+ "queen-marked": {
+  "bees": 62,
+  "queen_present": false,
+  "dominant": "empty",
+  "dominant_share": 0.752,
+  "brood_share": 0.17,
+  "food_share": 0.079,
+  "empty_share": 0.752,
+  "hidden_by_bees": 0.438,
+  "seconds": 2.85
+ }
+}

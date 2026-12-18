@@ -92,3 +92,9 @@ data/*.db-shm
 # Slack bridge tokens (never commit)
 integrations/slack/.env
 integrations/slack/bridge.log
+
+# 39MB of CC eval imagery, re-downloadable from manifest.json
+eval/frame-triage/frames-cc/
+
+# frame-analyzer sample export (re-downloadable from the app + its manifest.json)
+eval/frame-triage/frames-analyzer/
