@@ -98,7 +98,7 @@ export async function calculateSwarmRisk(hiveId: string): Promise<SwarmRiskAsses
     // Check if sealed cells were noted in concerns
     const concerns = db
       .prepare('SELECT * FROM concerns WHERE inspectionId = ? AND superseded_by IS NULL')
-      .all(latest.id) as ConcernRow[];
+      .all(latest.entity_id) as ConcernRow[];
     const cellConcerns = concerns.filter(
       (c) => c.type.toLowerCase().includes('queen cell') || c.type.toLowerCase().includes('queen-cell'),
     );

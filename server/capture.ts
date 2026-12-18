@@ -254,7 +254,9 @@ export async function captureFrame(input: CaptureInput): Promise<CaptureResult> 
     input.transcript ? input.transcript.slice(0, 200) : 'frame capture',
     saved.filePath,
   );
-  pruneHiveMediaFor(hive?.id ?? null);
+  // Unattributed capture (no hive resolved): never prune. With hiveId NULL the
+  // prune query matches EVERY hive's media and deletes whatever is over budget.
+  if (hive?.id) pruneHiveMediaFor(hive.id);
 
   logAgenticEvent({
     type: 'frame-capture',

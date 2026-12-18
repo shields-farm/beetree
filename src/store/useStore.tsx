@@ -480,15 +480,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       syncFromServer: async () => {
         setSyncing(true);
         try {
-          const [apiaries, hives, inspections, sensors, tasks] = await Promise.all([
+          const [apiaries, hives, inspections, sensors, tasks, hiveGroups] = await Promise.all([
             apiFetch(API_BASE + '/api/apiaries').then((r) => r.ok ? r.json() : []).catch(() => []),
             apiFetch(API_BASE + '/api/hives').then((r) => r.ok ? r.json() : []).catch(() => []),
             apiFetch(API_BASE + '/api/inspections').then((r) => r.ok ? r.json() : []).catch(() => []),
             apiFetch(API_BASE + '/api/sensors').then((r) => r.ok ? r.json() : []).catch(() => []),
             apiFetch(API_BASE + '/api/tasks').then((r) => r.ok ? r.json() : []).catch(() => []),
+            apiFetch(API_BASE + '/api/hive-groups').then((r) => r.ok ? r.json() : []).catch(() => []),
           ]);
           // Replace local state entirely with server data
-          update(() => ({ apiaries, hives, inspections, sensors, tasks }));
+          update(() => ({ apiaries, hives, inspections, sensors, tasks, hiveGroups }));
           // Bump tick so components like TelemetryTab re-fetch their own data
           setRefreshTick((t) => t + 1);
         } catch {

@@ -318,7 +318,7 @@ export function Hardware() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <Spec label="Role" value="Primary server" />
           <Spec label="Network" value="Tailscale tailnet" />
-          <Spec label="BeeTree" value="Express :3001 (127.0.0.1)" />
+          <Spec label="BeeTree" value="Express :3001 (0.0.0.0)" />
           <Spec label="Ollama" value=":11434" />
           <Spec label="HA" value=":8123" />
           <Spec label="Grafana" value=":3000 (Docker)" />
@@ -765,7 +765,7 @@ export function Hardware() {
         <div className="space-y-2 text-xs text-stone-500 dark:text-stone-400">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={14} className="text-green-500 shrink-0" />
-            BeeTree server bound to 127.0.0.1 — no direct LAN exposure
+            BeeTree server binds 0.0.0.0 — restrict LAN/tailnet exposure at the router or with Tailscale ACLs, not by assuming loopback
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 size={14} className="text-green-500 shrink-0" />

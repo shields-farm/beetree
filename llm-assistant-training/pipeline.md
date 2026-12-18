@@ -4,7 +4,7 @@ Trains `gemma-3-4b-it` 4-bit LoRA on synthetic ontology instructions so the mode
 - The 31-species threat catalog + aliases (kettlebeetle → small hive beetle)
 - Colony state vocabulary (Queenright, SwarmPrep, etc.) + confidence framing
 - Yard entity graph (live state from `onto_entity` / `onto_relation` / `onto_instantiation`)
-- Season phase reasoning (middle-GA defaults from vocab YAML)
+- Season phase reasoning (middle-GA defaults from the OKF ontology bundle (okf/))
 - Undefined behavior (unknown pest/predicate → checkpoint with user)
 
 ## Quickstart
@@ -59,7 +59,7 @@ bash llm-assistant-training/export_gguf.sh
 
 ## Retraining
 
-Any time the vocab YAML changes or the yard DB grows materially:
+Any time the OKF ontology bundle (okf/) changes or the yard DB grows materially:
 
 ```bash
 # Full re-run, ~30 min end-to-end

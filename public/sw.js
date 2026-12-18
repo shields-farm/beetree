@@ -21,7 +21,7 @@
  * ones on activate.
  */
 
-const CACHE_VERSION = 'beetree-v4';
+const CACHE_VERSION = 'beetree-v5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const API_CACHE = `${CACHE_VERSION}-api`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
@@ -194,6 +194,13 @@ self.addEventListener('fetch', (event) => {
   // Immutable reference data → cache-first
   if (isApiRequest(url) && isCacheableApiRequest(url)) {
     event.respondWith(cacheFirst(request, API_CACHE));
+    return;
+  }
+
+  // Credentials and setup state must never be served from (or written to) the
+  // cache — a stale /api/key surviving a logout is worse than an offline error.
+  if (url.pathname === '/api/key' || url.pathname === '/api/setup/status') {
+    event.respondWith(fetch(request));
     return;
   }
 
