@@ -67,6 +67,7 @@ export interface Vocab {
   comb_inference?: Record<string, VocabInferenceCue>;
   queen_inference?: Record<string, VocabInferenceCue>;
   varroa_inference?: Record<string, VocabInferenceCue>;
+  stored_food_inference?: Record<string, VocabInferenceCue>;
   deadout_inference?: Record<string, Record<string, unknown>>;
   threat_aliases: Record<string, string>;
   threat_species: ThreatSpeciesSeed[];
@@ -95,7 +96,7 @@ export function buildVocab(concepts: OkfConcept[]): Vocab {
   const season_phase_inference: Vocab['season_phase_inference'] = {};
   const blocks: Record<string, Record<string, any>> = {
     brood_inference: {}, comb_inference: {}, queen_inference: {},
-    varroa_inference: {}, deadout_inference: {},
+    varroa_inference: {}, stored_food_inference: {}, deadout_inference: {},
   };
   const threat_species: ThreatSpeciesSeed[] = [];
   let threat_aliases: Record<string, string> = {};
@@ -204,6 +205,7 @@ export function buildVocab(concepts: OkfConcept[]): Vocab {
     comb_inference: blocks.comb_inference,
     queen_inference: blocks.queen_inference,
     varroa_inference: blocks.varroa_inference,
+    stored_food_inference: blocks.stored_food_inference,
     deadout_inference: blocks.deadout_inference,
     threat_aliases, threat_species, undefined_behavior,
   };
