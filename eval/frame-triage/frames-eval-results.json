@@ -1,0 +1,478 @@
+[
+ {
+  "idx": 1,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 6.31,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 3,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.29,
+  "prompt_tokens": 862
+ },
+ {
+  "idx": 4,
+  "kind": "frame",
+  "answer": "B high",
+  "sec": 0.3,
+  "prompt_tokens": 862
+ },
+ {
+  "idx": 5,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 6,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 7,
+  "kind": "frame",
+  "answer": "A high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 8,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 9,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 10,
+  "kind": "frame",
+  "answer": "G low",
+  "sec": 0.16,
+  "prompt_tokens": 412
+ },
+ {
+  "idx": 11,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.16,
+  "prompt_tokens": 412
+ },
+ {
+  "idx": 12,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.16,
+  "prompt_tokens": 412
+ },
+ {
+  "idx": 13,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 14,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.33,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 17,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.39,
+  "prompt_tokens": 1054
+ },
+ {
+  "idx": 29,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.34,
+  "prompt_tokens": 1022
+ },
+ {
+  "idx": 35,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.4,
+  "prompt_tokens": 1086
+ },
+ {
+  "idx": 36,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.37,
+  "prompt_tokens": 1086
+ },
+ {
+  "idx": 37,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 49,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 50,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.1,
+  "prompt_tokens": 192
+ },
+ {
+  "idx": 55,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 56,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 57,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.32,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 58,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.28,
+  "prompt_tokens": 786
+ },
+ {
+  "idx": 59,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.15,
+  "prompt_tokens": 382
+ },
+ {
+  "idx": 60,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.21,
+  "prompt_tokens": 594
+ },
+ {
+  "idx": 61,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.22,
+  "prompt_tokens": 638
+ },
+ {
+  "idx": 62,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.27,
+  "prompt_tokens": 798
+ },
+ {
+  "idx": 63,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 64,
+  "kind": "frame",
+  "answer": "B high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 65,
+  "kind": "frame",
+  "answer": "E medium",
+  "sec": 0.31,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 66,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 70,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 74,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 82,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.22,
+  "prompt_tokens": 638
+ },
+ {
+  "idx": 83,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 84,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 85,
+  "kind": "frame",
+  "answer": "F high",
+  "sec": 0.3,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 86,
+  "kind": "frame",
+  "answer": "G high",
+  "sec": 0.29,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 87,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.1,
+  "prompt_tokens": 206
+ },
+ {
+  "idx": 90,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 91,
+  "kind": "frame",
+  "answer": "F medium",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 92,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 93,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 94,
+  "kind": "frame",
+  "answer": "A high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 95,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 96,
+  "kind": "frame",
+  "answer": "A high",
+  "sec": 0.23,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 97,
+  "kind": "frame",
+  "answer": "A high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 98,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 99,
+  "kind": "frame",
+  "answer": "F low",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 100,
+  "kind": "frame",
+  "answer": "B high",
+  "sec": 0.27,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 101,
+  "kind": "frame",
+  "answer": "B high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 102,
+  "kind": "frame",
+  "answer": "E high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 103,
+  "kind": "frame",
+  "answer": "B high",
+  "sec": 0.28,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 104,
+  "kind": "frame",
+  "answer": "F low",
+  "sec": 0.25,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 105,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 106,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 107,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 108,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 109,
+  "kind": "frame",
+  "answer": "C high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 0,
+  "kind": "control",
+  "answer": "F high",
+  "sec": 0.29,
+  "prompt_tokens": 798
+ },
+ {
+  "idx": 2,
+  "kind": "control",
+  "answer": "F high",
+  "sec": 0.44,
+  "prompt_tokens": 1150
+ },
+ {
+  "idx": 38,
+  "kind": "control",
+  "answer": "F high",
+  "sec": 0.22,
+  "prompt_tokens": 651
+ },
+ {
+  "idx": 42,
+  "kind": "control",
+  "answer": "F high",
+  "sec": 0.27,
+  "prompt_tokens": 793
+ },
+ {
+  "idx": 45,
+  "kind": "control",
+  "answer": "B high",
+  "sec": 0.32,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 68,
+  "kind": "control",
+  "answer": "E low",
+  "sec": 0.04,
+  "prompt_tokens": 894
+ },
+ {
+  "idx": 110,
+  "kind": "control",
+  "answer": "F high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ },
+ {
+  "idx": 111,
+  "kind": "control",
+  "answer": "G high",
+  "sec": 0.24,
+  "prompt_tokens": 702
+ }
+]

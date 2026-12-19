@@ -1,0 +1,618 @@
+{
+ "kimi-k3.1-pro": [
+  {
+   "file": "bees-27637267776.jpg",
+   "raw": "E medium",
+   "sec": 3.02,
+   "prompt_tokens": 3438,
+   "completion_tokens": 299,
+   "letter": "E"
+  },
+  {
+   "file": "brood-apis.jpg",
+   "raw": "A high",
+   "sec": 1.42,
+   "prompt_tokens": 3024,
+   "completion_tokens": 90,
+   "letter": "A"
+  },
+  {
+   "file": "brood-frame-italian.jpg",
+   "raw": "A high",
+   "sec": 1.66,
+   "prompt_tokens": 6612,
+   "completion_tokens": 80,
+   "letter": "A"
+  },
+  {
+   "file": "brood-new-comb.jpg",
+   "raw": "",
+   "sec": 14.89,
+   "prompt_tokens": 3852,
+   "completion_tokens": 2048,
+   "letter": null
+  },
+  {
+   "file": "brood-old-comb.jpg",
+   "raw": "E high",
+   "sec": 7.49,
+   "prompt_tokens": 3852,
+   "completion_tokens": 1030,
+   "letter": "E"
+  },
+  {
+   "file": "eggs-larvae-italian.jpg",
+   "raw": "C medium",
+   "sec": 8.06,
+   "prompt_tokens": 6612,
+   "completion_tokens": 967,
+   "letter": "C"
+  },
+  {
+   "file": "frame-brood-honey.jpg",
+   "raw": "A high",
+   "sec": 1.52,
+   "prompt_tokens": 3852,
+   "completion_tokens": 83,
+   "letter": "A"
+  },
+  {
+   "file": "frame-corps.jpg",
+   "raw": "A medium",
+   "sec": 13.46,
+   "prompt_tokens": 4266,
+   "completion_tokens": 1721,
+   "letter": "A"
+  },
+  {
+   "file": "frame-csiro-6586.jpg",
+   "raw": "A high",
+   "sec": 1.98,
+   "prompt_tokens": 3438,
+   "completion_tokens": 190,
+   "letter": "A"
+  },
+  {
+   "file": "frame-csiro-6587.jpg",
+   "raw": "A high",
+   "sec": 1.45,
+   "prompt_tokens": 3438,
+   "completion_tokens": 141,
+   "letter": "A"
+  },
+  {
+   "file": "frame-hive.jpg",
+   "raw": "D high",
+   "sec": 2.38,
+   "prompt_tokens": 2955,
+   "completion_tokens": 256,
+   "letter": "D"
+  },
+  {
+   "file": "honey-frame-italian.jpg",
+   "raw": "B medium",
+   "sec": 11.98,
+   "prompt_tokens": 6612,
+   "completion_tokens": 1546,
+   "letter": "B"
+  },
+  {
+   "file": "queen-16.jpg",
+   "raw": "E high",
+   "sec": 2.68,
+   "prompt_tokens": 3438,
+   "completion_tokens": 237,
+   "letter": "E"
+  },
+  {
+   "file": "queen-43a.jpg",
+   "raw": "C high",
+   "sec": 2.42,
+   "prompt_tokens": 3438,
+   "completion_tokens": 294,
+   "letter": "C"
+  },
+  {
+   "file": "queen-9478.jpg",
+   "raw": "F high",
+   "sec": 4.85,
+   "prompt_tokens": 1510,
+   "completion_tokens": 578,
+   "letter": "F"
+  },
+  {
+   "file": "queen-carnica.jpg",
+   "raw": "E high",
+   "sec": 2.64,
+   "prompt_tokens": 3438,
+   "completion_tokens": 320,
+   "letter": "E"
+  },
+  {
+   "file": "queen-csiro.jpg",
+   "raw": "C medium",
+   "sec": 5.56,
+   "prompt_tokens": 3438,
+   "completion_tokens": 639,
+   "letter": "C"
+  },
+  {
+   "file": "queen-gunnersbury.jpg",
+   "raw": "C medium",
+   "sec": 4.78,
+   "prompt_tokens": 3852,
+   "completion_tokens": 517,
+   "letter": "C"
+  },
+  {
+   "file": "queen-marked.jpg",
+   "raw": "E high",
+   "sec": 3.83,
+   "prompt_tokens": 3438,
+   "completion_tokens": 380,
+   "letter": "E"
+  }
+ ],
+ "deepseek-v4.1-flash:1214": [
+  {
+   "file": "bees-27637267776.jpg",
+   "raw": "E medium",
+   "sec": 6.47,
+   "prompt_tokens": 1105,
+   "completion_tokens": 1284,
+   "letter": "E"
+  },
+  {
+   "file": "brood-apis.jpg",
+   "raw": "B medium",
+   "sec": 3.04,
+   "prompt_tokens": 1073,
+   "completion_tokens": 311,
+   "letter": "B"
+  },
+  {
+   "file": "brood-frame-italian.jpg",
+   "raw": "A high",
+   "sec": 3.09,
+   "prompt_tokens": 1138,
+   "completion_tokens": 228,
+   "letter": "A"
+  },
+  {
+   "file": "brood-new-comb.jpg",
+   "raw": "E high",
+   "sec": 7.03,
+   "prompt_tokens": 1129,
+   "completion_tokens": 280,
+   "letter": "E"
+  },
+  {
+   "file": "brood-old-comb.jpg",
+   "raw": "E high",
+   "sec": 5.57,
+   "prompt_tokens": 1129,
+   "completion_tokens": 157,
+   "letter": "E"
+  },
+  {
+   "file": "eggs-larvae-italian.jpg",
+   "raw": "E high",
+   "sec": 3.62,
+   "prompt_tokens": 1138,
+   "completion_tokens": 368,
+   "letter": "E"
+  },
+  {
+   "file": "frame-brood-honey.jpg",
+   "raw": "C medium",
+   "sec": 4.47,
+   "prompt_tokens": 1129,
+   "completion_tokens": 635,
+   "letter": "C"
+  },
+  {
+   "file": "frame-corps.jpg",
+   "raw": "E high",
+   "sec": 3.7,
+   "prompt_tokens": 1110,
+   "completion_tokens": 452,
+   "letter": "E"
+  },
+  {
+   "file": "frame-csiro-6586.jpg",
+   "raw": "B high",
+   "sec": 2.16,
+   "prompt_tokens": 1080,
+   "completion_tokens": 148,
+   "letter": "B"
+  },
+  {
+   "file": "frame-csiro-6587.jpg",
+   "raw": "A high",
+   "sec": 2.18,
+   "prompt_tokens": 1080,
+   "completion_tokens": 281,
+   "letter": "A"
+  },
+  {
+   "file": "frame-hive.jpg",
+   "raw": "E high",
+   "sec": 4.19,
+   "prompt_tokens": 1096,
+   "completion_tokens": 510,
+   "letter": "E"
+  },
+  {
+   "file": "honey-frame-italian.jpg",
+   "raw": "E high",
+   "sec": 2.48,
+   "prompt_tokens": 1138,
+   "completion_tokens": 301,
+   "letter": "E"
+  },
+  {
+   "file": "queen-16.jpg",
+   "raw": "E high",
+   "sec": 3.02,
+   "prompt_tokens": 1105,
+   "completion_tokens": 157,
+   "letter": "E"
+  },
+  {
+   "file": "queen-43a.jpg",
+   "raw": "C high",
+   "sec": 6.92,
+   "prompt_tokens": 1105,
+   "completion_tokens": 455,
+   "letter": "C"
+  },
+  {
+   "file": "queen-9478.jpg",
+   "raw": "F high",
+   "sec": 7.5,
+   "prompt_tokens": 730,
+   "completion_tokens": 1303,
+   "letter": "F"
+  },
+  {
+   "file": "queen-carnica.jpg",
+   "raw": "E high",
+   "sec": 3.57,
+   "prompt_tokens": 1105,
+   "completion_tokens": 489,
+   "letter": "E"
+  },
+  {
+   "file": "queen-csiro.jpg",
+   "raw": "C medium",
+   "sec": 2.96,
+   "prompt_tokens": 1105,
+   "completion_tokens": 398,
+   "letter": "C"
+  },
+  {
+   "file": "queen-gunnersbury.jpg",
+   "raw": "E medium",
+   "sec": 2.75,
+   "prompt_tokens": 1129,
+   "completion_tokens": 305,
+   "letter": "E"
+  },
+  {
+   "file": "queen-marked.jpg",
+   "raw": "A medium",
+   "sec": 5.85,
+   "prompt_tokens": 1105,
+   "completion_tokens": 755,
+   "letter": "A"
+  }
+ ],
+ "gemma4:31b": [
+  {
+   "file": "bees-27637267776.jpg",
+   "raw": "C high",
+   "sec": 0.6,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "brood-apis.jpg",
+   "raw": "A high",
+   "sec": 0.74,
+   "prompt_tokens": 386,
+   "completion_tokens": 3,
+   "letter": "A"
+  },
+  {
+   "file": "brood-frame-italian.jpg",
+   "raw": "C high",
+   "sec": 1.03,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "brood-new-comb.jpg",
+   "raw": "C high",
+   "sec": 0.7,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "brood-old-comb.jpg",
+   "raw": "E high",
+   "sec": 0.43,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "E"
+  },
+  {
+   "file": "eggs-larvae-italian.jpg",
+   "raw": "A high",
+   "sec": 1.01,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "A"
+  },
+  {
+   "file": "frame-brood-honey.jpg",
+   "raw": "A high",
+   "sec": 0.45,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "A"
+  },
+  {
+   "file": "frame-corps.jpg",
+   "raw": "C high",
+   "sec": 0.51,
+   "prompt_tokens": 392,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "frame-csiro-6586.jpg",
+   "raw": "C high",
+   "sec": 0.51,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "frame-csiro-6587.jpg",
+   "raw": "A high",
+   "sec": 0.75,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "A"
+  },
+  {
+   "file": "frame-hive.jpg",
+   "raw": "B high",
+   "sec": 0.6,
+   "prompt_tokens": 386,
+   "completion_tokens": 3,
+   "letter": "B"
+  },
+  {
+   "file": "honey-frame-italian.jpg",
+   "raw": "C high",
+   "sec": 0.59,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "queen-16.jpg",
+   "raw": "E high",
+   "sec": 0.41,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "E"
+  },
+  {
+   "file": "queen-43a.jpg",
+   "raw": "C high",
+   "sec": 0.51,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "queen-9478.jpg",
+   "raw": "F high",
+   "sec": 0.89,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "F"
+  },
+  {
+   "file": "queen-carnica.jpg",
+   "raw": "C high",
+   "sec": 0.46,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "queen-csiro.jpg",
+   "raw": "C high",
+   "sec": 0.85,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  },
+  {
+   "file": "queen-gunnersbury.jpg",
+   "raw": "F high",
+   "sec": 0.78,
+   "prompt_tokens": 388,
+   "completion_tokens": 3,
+   "letter": "F"
+  },
+  {
+   "file": "queen-marked.jpg",
+   "raw": "C high",
+   "sec": 0.48,
+   "prompt_tokens": 382,
+   "completion_tokens": 3,
+   "letter": "C"
+  }
+ ],
+ "subq-savant-1.4": [
+  {
+   "file": "bees-27637267776.jpg",
+   "raw": "",
+   "sec": 1.46,
+   "prompt_tokens": 1175,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "brood-apis.jpg",
+   "raw": "",
+   "sec": 1.45,
+   "prompt_tokens": 1143,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "brood-frame-italian.jpg",
+   "raw": "",
+   "sec": 2.04,
+   "prompt_tokens": 1208,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "brood-new-comb.jpg",
+   "raw": "",
+   "sec": 1.89,
+   "prompt_tokens": 1199,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "brood-old-comb.jpg",
+   "raw": "",
+   "sec": 2.75,
+   "prompt_tokens": 1199,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "eggs-larvae-italian.jpg",
+   "raw": "",
+   "sec": 1.46,
+   "prompt_tokens": 1138,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "frame-brood-honey.jpg",
+   "raw": "",
+   "sec": 1.06,
+   "prompt_tokens": 1129,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "frame-corps.jpg",
+   "raw": "",
+   "sec": 1.44,
+   "prompt_tokens": 1180,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "frame-csiro-6586.jpg",
+   "raw": "",
+   "sec": 1.55,
+   "prompt_tokens": 1080,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "frame-csiro-6587.jpg",
+   "raw": "",
+   "sec": 2.08,
+   "prompt_tokens": 1150,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "frame-hive.jpg",
+   "raw": "",
+   "sec": 2.1,
+   "prompt_tokens": 1166,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "honey-frame-italian.jpg",
+   "raw": "",
+   "sec": 49.31,
+   "prompt_tokens": 1208,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-16.jpg",
+   "raw": "",
+   "sec": 2.0,
+   "prompt_tokens": 1105,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-43a.jpg",
+   "raw": "",
+   "sec": 15.18,
+   "prompt_tokens": 1175,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-9478.jpg",
+   "raw": "",
+   "sec": 2.75,
+   "prompt_tokens": 800,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-carnica.jpg",
+   "raw": "",
+   "sec": 1.95,
+   "prompt_tokens": 1175,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-csiro.jpg",
+   "raw": "",
+   "sec": 3.39,
+   "prompt_tokens": 1175,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-gunnersbury.jpg",
+   "raw": "",
+   "sec": 0.92,
+   "prompt_tokens": 1129,
+   "completion_tokens": 64,
+   "letter": null
+  },
+  {
+   "file": "queen-marked.jpg",
+   "raw": "",
+   "sec": 4.09,
+   "prompt_tokens": 1175,
+   "completion_tokens": 64,
+   "letter": null
+  }
+ ]
+}

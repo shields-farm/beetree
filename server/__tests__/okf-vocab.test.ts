@@ -30,9 +30,9 @@ describe('OKF bundle conformance', () => {
   it('has the expected concept counts', () => {
     // 18 modelled classes + Site and Inspection, which the vocabulary references
     // (via `extends` and `observed_via`) but never defines — carried as drafts.
-    expect(byType('Ontology Class')).toHaveLength(20);
+    expect(byType('Ontology Class')).toHaveLength(22);
     expect(byType('Ontology Relation')).toHaveLength(10);
-    expect(byType('Inference Rule')).toHaveLength(47);
+    expect(byType('Inference Rule')).toHaveLength(51);
     expect(byType('Threat Species')).toHaveLength(33);
     expect(byType('Colony State')).toHaveLength(8);
     expect(byType('Season Window')).toHaveLength(4);
@@ -49,7 +49,7 @@ describe('vocabulary rebuilt from the bundle', () => {
 
   it('carries the bundle identity', () => {
     expect(vocab.name).toBe('beetree-vocab');
-    expect(vocab.version).toBe('1.1.0');
+    expect(vocab.version).toBe('1.2.0');
     expect(vocab.schema_version).toBe('2026-08-11');
   });
 
