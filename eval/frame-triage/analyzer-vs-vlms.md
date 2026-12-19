@@ -33,6 +33,8 @@ redeploy as a behavior change.
 | kimi-k3.1-pro | 8 | 0 |
 | Qwen4-35B (local) | 7 | 0 |
 | deepseek-v4.1-flash:1214 | 7 | 1 (`frame-hive`) |
+| **Inkling 2 Small** (ollama cloud) | 7 | 0 |
+| **Inkling 2 Mini** (local, ollama) | 5 | 0 |
 | **bee-frame-analyzer** | **6** | **0** |
 | gemma4:31b | 2 | 0 |
 
@@ -41,9 +43,9 @@ VLMs never alarm on a plain frame except deepseek once. **VLMs > analyzer here, 
 
 ## Photo subject (frame / not-frame)
 
-| Qwen | kimi | deepseek | gemma | analyzer |
-|---|---|---|---|---|
-| 12/19 | 16/19 | 12/19 | 11/19 | n/a — assumes comb, happily emits comb stats for queen portraits |
+| Qwen | kimi | deepseek | gemma | inkling-2-small | inkling-2-mini | analyzer |
+|---|---|---|---|---|---|---|
+| 12/19 | 16/19 | 12/19 | 11/19 | 11/19 | 12/19 | n/a — assumes comb, happily emits comb stats for queen portraits |
 
 The analyzer has no concept of "this isn't a frame". That is not a bug so much as a
 missing layer: it will annotate a queen portrait with 1,234 "empty cells" and call it a day.
@@ -110,6 +112,30 @@ flowchart LR
   FUSE -->|"subject mismatch or bee count near zero"| SKIP["Not analyzable or portrait: skip brood logic"]
   FUSE -->|"queen flags disagree"| HUM["Route to human review"]
 ```
+
+## Inkling 2 (Thinking Machines, added same day)
+
+Both models were run through the same harness (`frame_eval_ontology.py`) with `think:"minimal"`.
+Inkling's published failure mode is unbounded reasoning loops: at 512 max_tokens every model
+returns empty content, and even at 4096 Small still emitted 5 empty answers. With 8192 the
+parse rate reached 18/19 (one residual: `queen-csiro`). **Inkling cannot run with reasoning
+fully disabled — `think:false` still emits reasoning tokens and still overflows; `minimal` is
+the floor that works.**
+
+| model | parse | queen TP/8 | FP | subject | brood | where it ran |
+|---|---|---|---|---|---|---|
+| inkling-2-small (highest effort tried: minimal) | 18/19 (8192 tok) | 7 | 0 | 11/18 | 2/10 | ollama cloud |
+| inkling-2-mini | 19/19 | 5 | 0 | 12/19 | 4/11 | local ollama (19 GB, NVFP4) |
+| kimi-k3.1-pro | 19/19 | 8 | 0 | 16/19 | 5/11 | ollama cloud |
+
+Takeaways: neither Inkling beats the incumbent VLMs on this task; Small roughly matches
+deepseek/Qwen class (7/8 queens), Mini is a step behind its bigger sibling on queens (5/8)
+— consistent with its published card (smallest, 5.4B active). Mini's appeal is elsewhere:
+it runs offline on this machine in ~11 s/image at zero marginal cost, which the cloud
+providers don't give you. Note the asymmetry: Small needed a much higher token ceiling than
+every other model evaluated (4096→8192 to escape empty answers), so its real token cost is
+materially higher than the $/token sticker suggests. Raw outputs: `frames-ontology-inkling.json`
+(Small), `frames-ontology-inkling-mini.json` (Mini).
 
 ## Bottom line
 
