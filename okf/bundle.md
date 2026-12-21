@@ -8,11 +8,11 @@ tags:
 - ontology
 - bundle
 name: beetree-vocab
-version: 1.1.0
+version: 1.2.0
 schema_version: '2026-08-11'
 generated:
   by: agent:sam
-  at: '2026-09-15T15:45:00Z'
+  at: '2026-12-18T14:30:00Z'
 ---
 
 # Scope

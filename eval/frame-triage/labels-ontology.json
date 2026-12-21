@@ -1,0 +1,21 @@
+{
+  "bees-27637267776": {"photo_subject": "cluster_no_frame", "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": "yellow dot on one bee - probable marked queen; single frame edge visible but bees dominate"},
+  "brood-apis":        {"photo_subject": "frame",           "brood_pattern": "solid_capped", "queen_spotted": false, "stored_food": null, "note": "dense capped area with scattered openings"},
+  "brood-frame-italian":{"photo_subject":"frame",           "brood_pattern": "solid_capped", "queen_spotted": false, "stored_food": null, "note": "capped area dominates; some open cells; narrow pollen band"},
+  "brood-new-comb":    {"photo_subject": "frame",           "brood_pattern": "solid_scattered_uncapped", "queen_spotted": false, "stored_food": null, "note": "capped left, open larvae centre, empty right"},
+  "brood-old-comb":    {"photo_subject": "frame",           "brood_pattern": "absent", "queen_spotted": false, "stored_food": "empty_cells", "note": "weathered mostly-empty comb, one bee"},
+  "eggs-larvae-italian":{"photo_subject":"frame",           "brood_pattern": "solid_scattered_uncapped", "queen_spotted": false, "stored_food": null, "note": "name says eggs/larvae; visually ambiguous capped vs open"},
+  "frame-brood-honey": {"photo_subject": "frame",           "brood_pattern": "solid_capped", "queen_spotted": false, "stored_food": null, "note": "dark capped brood dominates; some honey at edges"},
+  "frame-corps":       {"photo_subject": "frame",           "brood_pattern": "solid_capped", "queen_spotted": false, "stored_food": null, "note": "capped brood, dense cluster right"},
+  "frame-csiro-6586":  {"photo_subject": "frame",           "brood_pattern": "absent", "queen_spotted": false, "stored_food": "capped_honey", "note": "CSIRO cherry-farm frame; large amber capped areas read as honey, WEAK call"},
+  "frame-csiro-6587":  {"photo_subject": "frame",           "brood_pattern": "absent", "queen_spotted": false, "stored_food": "pollen_stored", "note": "dark cells with granular orange pollen"},
+  "frame-hive":        {"photo_subject": "frame",           "brood_pattern": "solid_scattered_uncapped", "queen_spotted": false, "stored_food": null, "note": "central open-brood band, capped honey at sides"},
+  "honey-frame-italian":{"photo_subject":"frame",           "brood_pattern": "absent", "queen_spotted": false, "stored_food": "empty_cells", "note": "LEAKY CALL: mixed; dominant reads empty-ish with honey patches"},
+  "queen-16":          {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-43a":         {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-9478":        {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-carnica":     {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-csiro":       {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-gunnersbury": {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": ""},
+  "queen-marked":      {"photo_subject": "queen_closeup",   "brood_pattern": null, "queen_spotted": true,  "stored_food": null, "note": "marked by filename"}
+}

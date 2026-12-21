@@ -1,0 +1,391 @@
+{
+ "inkling-2-small": [
+  {
+   "file": "bees-27637267776.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "absent",
+    "queen_spotted": true,
+    "queen_marked": true,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"absent\",\n  \"queen_spotted\": true,\n  \"queen_marked\": true,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"empty_cells\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 4.45,
+   "err": null
+  },
+  {
+   "file": "brood-apis.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "solid_capped",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"solid_capped\",\n  \"queen_spotted\": false,\n  \"queen_marked\": null,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"empty_cells\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": true,
+    "queen_spotted": true
+   },
+   "sec": 9.4,
+   "err": null
+  },
+  {
+   "file": "brood-frame-italian.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "capped_honey",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"spotty_mixed\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":\"capped_honey\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true
+   },
+   "sec": 13.53,
+   "err": null
+  },
+  {
+   "file": "brood-new-comb.jpg",
+   "pred": null,
+   "raw": "ERROR URLError: <urlopen error [Errno 60] Operation timed out>",
+   "score": {
+    "photo_subject": null,
+    "brood_pattern": null,
+    "queen_spotted": null,
+    "stored_food": null
+   },
+   "sec": 7.85,
+   "err": "<urlopen error [Errno 60] Operation timed out>"
+  },
+  {
+   "file": "brood-old-comb.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "absent",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"absent\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":\"empty_cells\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": true,
+    "queen_spotted": true,
+    "stored_food": true
+   },
+   "sec": 10.78,
+   "err": null
+  },
+  {
+   "file": "eggs-larvae-italian.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": true,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"spotty_mixed\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":true,\"stored_food\":\"empty_cells\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true
+   },
+   "sec": 23.96,
+   "err": null
+  },
+  {
+   "file": "frame-brood-honey.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "capped_honey",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"spotty_mixed\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":\"capped_honey\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true
+   },
+   "sec": 11.85,
+   "err": null
+  },
+  {
+   "file": "frame-corps.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_drone_dominant",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": true,
+    "stored_food": "open_nectar",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"spotty_drone_dominant\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":true,\"stored_food\":\"open_nectar\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true
+   },
+   "sec": 13.07,
+   "err": null
+  },
+  {
+   "file": "frame-csiro-6586.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "solid_capped",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "open_nectar",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"solid_capped\",\n  \"queen_spotted\": false,\n  \"queen_marked\": null,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"open_nectar\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true,
+    "stored_food": false
+   },
+   "sec": 6.58,
+   "err": null
+  },
+  {
+   "file": "frame-csiro-6587.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "solid_capped",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"solid_capped\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":\"empty_cells\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true,
+    "stored_food": false
+   },
+   "sec": 13.31,
+   "err": null
+  },
+  {
+   "file": "frame-hive.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "capped_honey",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"spotty_mixed\",\n  \"queen_spotted\": false,\n  \"queen_marked\": null,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"capped_honey\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true
+   },
+   "sec": 18.31,
+   "err": null
+  },
+  {
+   "file": "honey-frame-italian.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "open_nectar",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"spotty_mixed\",\n  \"queen_spotted\": false,\n  \"queen_marked\": null,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"open_nectar\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": true,
+    "brood_pattern": false,
+    "queen_spotted": true,
+    "stored_food": false
+   },
+   "sec": 16.69,
+   "err": null
+  },
+  {
+   "file": "queen-16.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "absent",
+    "queen_spotted": true,
+    "queen_marked": false,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "open_nectar",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"absent\",\n  \"queen_spotted\": true,\n  \"queen_marked\": false,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"open_nectar\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 13.54,
+   "err": null
+  },
+  {
+   "file": "queen-43a.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "solid_scattered_uncapped",
+    "queen_spotted": true,
+    "queen_marked": false,
+    "eggs_visible": false,
+    "larvae_visible": true,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"solid_scattered_uncapped\",\"queen_spotted\":true,\"queen_marked\":false,\"eggs_visible\":false,\"larvae_visible\":true,\"stored_food\":\"empty_cells\",\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 24.61,
+   "err": null
+  },
+  {
+   "file": "queen-9478.jpg",
+   "pred": {
+    "photo_subject": "queen_closeup",
+    "brood_pattern": null,
+    "queen_spotted": true,
+    "queen_marked": false,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": null,
+    "confidence": "medium"
+   },
+   "raw": "{\"photo_subject\":\"queen_closeup\",\"brood_pattern\":null,\"queen_spotted\":true,\"queen_marked\":false,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":null,\"confidence\":\"medium\"}",
+   "score": {
+    "photo_subject": true,
+    "queen_spotted": true
+   },
+   "sec": 11.06,
+   "err": null
+  },
+  {
+   "file": "queen-carnica.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "absent",
+    "queen_spotted": true,
+    "queen_marked": false,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"absent\",\n  \"queen_spotted\": true,\n  \"queen_marked\": false,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"empty_cells\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 3.68,
+   "err": null
+  },
+  {
+   "file": "queen-csiro.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "spotty_mixed",
+    "queen_spotted": true,
+    "queen_marked": false,
+    "eggs_visible": false,
+    "larvae_visible": true,
+    "stored_food": "empty_cells",
+    "confidence": "low"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"spotty_mixed\",\"queen_spotted\":true,\"queen_marked\":false,\"eggs_visible\":false,\"larvae_visible\":true,\"stored_food\":\"empty_cells\",\"confidence\":\"low\"}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 21.14,
+   "err": null
+  },
+  {
+   "file": "queen-gunnersbury.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "absent",
+    "queen_spotted": true,
+    "queen_marked": true,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "pollen_stored",
+    "confidence": "medium"
+   },
+   "raw": "{\n  \"photo_subject\": \"frame\",\n  \"brood_pattern\": \"absent\",\n  \"queen_spotted\": true,\n  \"queen_marked\": true,\n  \"eggs_visible\": false,\n  \"larvae_visible\": false,\n  \"stored_food\": \"pollen_stored\",\n  \"confidence\": \"medium\"\n}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": true
+   },
+   "sec": 12.71,
+   "err": null
+  },
+  {
+   "file": "queen-marked.jpg",
+   "pred": {
+    "photo_subject": "frame",
+    "brood_pattern": "drone_only_pupal",
+    "queen_spotted": false,
+    "queen_marked": null,
+    "eggs_visible": false,
+    "larvae_visible": false,
+    "stored_food": "empty_cells",
+    "confidence": "low"
+   },
+   "raw": "{\"photo_subject\":\"frame\",\"brood_pattern\":\"drone_only_pupal\",\"queen_spotted\":false,\"queen_marked\":null,\"eggs_visible\":false,\"larvae_visible\":false,\"stored_food\":\"empty_cells\",\"confidence\":\"low\"}",
+   "score": {
+    "photo_subject": false,
+    "queen_spotted": false
+   },
+   "sec": 13.22,
+   "err": null
+  }
+ ]
+}

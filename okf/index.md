@@ -8,8 +8,8 @@ The agent's world-model for the bee yard: typed entities, a closed relation voca
 
 * [/](/) - 0 concept(s)
 * [behavior/](behavior/) - 1 concept(s)
-* [classes/](classes/) - 20 concept(s)
-* [inference/](inference/) - 47 concept(s)
+* [classes/](classes/) - 22 concept(s)
+* [inference/](inference/) - 51 concept(s)
 * [relations/](relations/) - 10 concept(s)
 * [seasons/](seasons/) - 4 concept(s)
 * [states/](states/) - 8 concept(s)
