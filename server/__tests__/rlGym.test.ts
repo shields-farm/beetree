@@ -212,3 +212,26 @@ describe('policies and reward polarity', () => {
     expect(score.flags).toContain('tool_errors');
   });
 });
+
+describe('generateTasks option validation', () => {
+  // Regression: --step-days 0 left the cutoff loop's increment at zero (infinite
+  // loop), and a non-numeric flag became NaN, which makes every loop comparison
+  // false and silently emits zero tasks.
+  it('rejects stepDays 0 instead of looping forever', () => {
+    expect(() => generateTasks(db, { stepDays: 0 })).toThrow(/stepDays must be a positive integer/);
+  });
+
+  it('rejects NaN parsed from a non-numeric flag', () => {
+    expect(() => generateTasks(db, { stepDays: Number('abc') })).toThrow(/stepDays/);
+  });
+
+  it('rejects non-positive or fractional bounds on the other knobs', () => {
+    expect(() => generateTasks(db, { limit: 0 })).toThrow(/limit/);
+    expect(() => generateTasks(db, { contextDays: -1 })).toThrow(/contextDays/);
+    expect(() => generateTasks(db, { horizonDays: 1.5 })).toThrow(/horizonDays/);
+  });
+
+  it('still accepts valid options', () => {
+    expect(() => generateTasks(db, { stepDays: 7, limit: 5 })).not.toThrow();
+  });
+});

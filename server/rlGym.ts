@@ -424,6 +424,22 @@ export function generateTasks(database: BeetreeDb, options: GenerateTasksOptions
   const stepDays = options.stepDays ?? 3;
   const contextDays = options.contextDays ?? 14;
   const horizonDays = options.horizonDays ?? 7;
+  // Every one of these drives a loop bound or an arithmetic stride. A zero
+  // `stepDays` never advances the cutoff loop; a NaN (what `Number('x')`
+  // yields) makes every comparison false and silently produces zero tasks.
+  // Both come straight from CLI flags, so validate at the single boundary.
+  for (const [name, value] of [
+    ['limit', limit],
+    ['stepDays', stepDays],
+    ['contextDays', contextDays],
+    ['horizonDays', horizonDays],
+  ] as const) {
+    if (!Number.isInteger(value) || value < 1) {
+      throw new Error(
+        `generateTasks: ${name} must be a positive integer (got ${String(value)})`,
+      );
+    }
+  }
   const generatedAt = options.generatedAt ?? new Date().toISOString();
   const hives = database.prepare(
     'SELECT entity_id, name, healthStatus FROM hives WHERE superseded_by IS NULL ORDER BY entity_id',
