@@ -70,3 +70,18 @@ describe('concerns are visible to every consumer (entity_id join)', () => {
     expect(report!.apiaryAverage.concerns).toBeGreaterThan(0);
   });
 });
+
+describe('scheduler swarm risk uses the hive entity_id', () => {
+  // Regression: buildRecommendation called calculateSwarmRisk(hive.id) with the
+  // per-version row id, so the swarm-risk query matched no inspections and every
+  // hive reported the no-history score. The schedule's swarm score must equal
+  // the score computed directly from the hive's entity_id.
+  it('reports the same swarm score as a direct entity_id calculation', async () => {
+    const rec = await getHiveSchedule(HIVE);
+    const direct = await calculateSwarmRisk(HIVE);
+    const factor = rec.factors.find((f) => /swarm risk/i.test(f.factor));
+    expect(factor).toBeDefined();
+    expect(factor!.detail).toContain(String(direct.riskScore));
+    expect(factor!.detail).not.toMatch(/unable to calculate/i);
+  });
+});

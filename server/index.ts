@@ -1349,17 +1349,21 @@ app.post('/api/media', (req, res) => {
 app.put('/api/media/:id', (req, res) => {
   const b = req.body || {};
   const entityId = req.params.id;
-  const exists = db.prepare('SELECT 1 FROM media_items WHERE entity_id = ? AND superseded_by IS NULL').get(entityId);
-  if (!exists) return res.status(404).json({ error: 'not found' });
+  const cur = db.prepare('SELECT * FROM media_items WHERE entity_id = ? AND superseded_by IS NULL').get(entityId) as Record<string, any> | undefined;
+  if (!cur) return res.status(404).json({ error: 'not found' });
 
-  const newRowId = cowSupersede('media_items', entityId, () => ({
-    inspectionId: b.inspectionId ?? null,
-    hiveId: b.hiveId ?? null,
-    type: b.type ?? 'photo',
-    dataUrl: b.dataUrl ?? '',
-    timestamp: b.timestamp ?? new Date().toISOString(),
-    label: b.label ?? null,
-    duration: b.duration ?? null,
+  // Partial updates must preserve what the caller didn't send. Defaulting to
+  // null/'photo'/'' instead severed the row from its inspection and hive and
+  // dropped file_path entirely — one label edit destroyed the link.
+  const newRowId = cowSupersede('media_items', entityId, (old) => ({
+    inspectionId: b.inspectionId ?? old.inspectionId ?? null,
+    hiveId: b.hiveId ?? old.hiveId ?? null,
+    type: b.type ?? old.type ?? 'photo',
+    dataUrl: b.dataUrl ?? old.dataUrl ?? '',
+    timestamp: b.timestamp ?? old.timestamp ?? new Date().toISOString(),
+    label: b.label ?? old.label ?? null,
+    duration: b.duration ?? old.duration ?? null,
+    file_path: old.file_path ?? null,
   }));
 
   const row = db.prepare('SELECT * FROM media_items WHERE id = ?').get(newRowId) as any;

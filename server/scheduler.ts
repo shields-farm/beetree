@@ -151,7 +151,10 @@ async function buildRecommendation(hive: HiveRow): Promise<InspectionRecommendat
 
   // --- Swarm risk ---
   try {
-    const swarm = await calculateSwarmRisk(hive.id);
+    // inspections store the hive's entity_id (see the query above); passing
+    // hive.id here is the per-version row id, matches nothing, and makes every
+    // hive score as "no inspection history".
+    const swarm = await calculateSwarmRisk(hive.entity_id);
     factors.push({
       factor: 'Swarm risk',
       detail: 'Swarm risk score: ' + swarm.riskScore + ' (' + swarm.riskLevel + ').',
