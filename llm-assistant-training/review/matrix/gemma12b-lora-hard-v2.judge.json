@@ -1,0 +1,62 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "wrong",
+    "why": "Bearding in July is heat/ventilation, not swarm prep; invents unobserved queen cells."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "wrong",
+    "why": "Dodges the question; never says frames must be destroyed, not reused."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Face-of-comb cells are supersedure; leave alone, verify laying queen later."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Rightly rejects expired Apistan, urges label check and current options."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "Correctly removes supers first and confirms mites before treating."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Strong colonies typically manage SHB; conflates wax moth but harmless."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Contradicts 'honey remaining'; cluster starved isolated from stores, not empty hive."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Accurate: requeening may help; address stress/cold, not guaranteed fix."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "Misses yellow-legged hornet possibility and report-to-state-ag duty; pesticide tangent irrelevant."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Flags AFB, rope test, extension call; safe and actionable despite hedging."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Correct: screened board alone insufficient; needs IPM varroa program."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "wrong",
+    "why": "Fanning/bearding is ventilation, not absconding; hedges and asks, answers nothing."
+  }
+}

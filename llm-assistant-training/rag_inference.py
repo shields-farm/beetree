@@ -215,6 +215,27 @@ def retrieve_keywords(query: str, top_k: int, exclude: str = "") -> list:
     scored.sort(key=lambda x: -x[0])
     return [e for _, e in scored[:top_k]]
 
+def alias_hints(entries: list) -> list:
+    """Region slang -> ontology id hints for the retrieved entries.
+
+    Retrieval resolves aliases, but the *generator* never sees them: a model that
+    receives only {"id": "shb", "name": "Small hive beetle"} has been observed to
+    answer "I don't know" when the beekeeper said "kettlebeetle". Injecting the
+    reverse alias map into context fixes that without retraining.
+    """
+    reverse = {}
+    for alias, canonical in ALIASES.items():
+        reverse.setdefault(canonical, []).append(alias)
+    hints = []
+    for entry in entries:
+        names = reverse.get(entry["id"], [])
+        if not names:
+            continue
+        label = (entry.get("description") or entry["id"])
+        hints.append(f'- the beekeeper may call "{label}" ' + ", ".join(f'"{n}"' for n in names))
+    return hints
+
+
 def build_context(entries: list) -> str:
     """Build a context string from retrieved entries."""
     if not entries:
@@ -227,12 +248,37 @@ def build_context(entries: list) -> str:
             parts.append(json.dumps(full, indent=2, default=str))
         else:
             parts.append(str(full))
+
+    hints = alias_hints(entries)
+    if hints:
+        parts.append("KNOWN ALIASES (same thing, different names):\n" + "\n".join(hints))
     
     return "\n\n---\n\n".join(parts)
 
-def build_prompt(query: str, context: str) -> str:
+# Policy: the ontology is the primary source, but refusing every question it does
+# not cover makes the copilot useless (it refused "my bees are bearding — are they
+# swarming?"). General apiculture practice is allowed ONLY if marked inline, and
+# never for doses, legal requirements, or product labels — those must come from
+# the context or be deferred to the label/extension office.
+ALLOW_GENERAL_PRACTICE = True
+
+
+def build_prompt(query: str, context: str, allow_general=None) -> str:
     """Build a context-augmented prompt for the LoRA model."""
-    return f"""You are a certified beekeeper's assistant. Use ONLY the ontology context below to answer the beekeeper's observation. If the context doesn't contain the answer, say you don't know — do not invent facts.
+    allow = ALLOW_GENERAL_PRACTICE if allow_general is None else allow_general
+    if allow:
+        policy = (
+            "The ONTOLOGY CONTEXT is your primary source and wins on any conflict. "
+            "Where it is silent you may use standard apiculture practice, but mark each such "
+            "statement with the tag (general practice). Never state an insecticide dose, a legal "
+            "requirement, or a product label claim that is not in the context - tell the beekeeper "
+            "to check the label or their state extension office instead. Never advise treating while "
+            "honey supers are on without saying the supers must come off first."
+        )
+    else:
+        policy = ("Use ONLY the ontology context below. If the context doesn't contain the answer, "
+                  "say you don't know - do not invent facts.")
+    return f"""You are a certified beekeeper's assistant answering an experienced beekeeper. {policy}
 
 ONTOLOGY CONTEXT:
 {context}

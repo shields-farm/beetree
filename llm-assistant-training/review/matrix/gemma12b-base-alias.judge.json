@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Maps 'kettlebeetle' to small hive beetle; larval slime and weak-colony risk accurate."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Terse but accurate: Varroa destructor, managed-bee pest worldwide."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Correct pathogens, AFB/EFB distinction, notifiable status and destruction response."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Tropilaelaps, exotic, not established in continental US; accurate."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August dearth matches southeastern summer nectar dearth."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March buildup matches spring buildup phase."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Drone-layer vs laying-worker split with single vs multiple eggs; requeen/combine advice correct."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood correctly read as queenright, healthy."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Sound differential: varroa/virus, queen, disease, pesticide, cold; no overclaim."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Center-cluster brood correctly attributed to season/colony size with sensible checks."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Black comb replace-immediately guidance correct and actionable."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb rotate-this-season guidance correct."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Honestly reports ontology silence; no fabricated rotation interval."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Freeze 48h, discard if far gone, address weak colony; correct."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "wrong",
+    "why": "Leads with genetics; burr comb is a bee-space/excess-gap problem."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Bottom-edge multiple cells = swarm prep; split, don't destroy cells."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells = supersedure; leave alone, recheck in weeks."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple/wall eggs = laying workers; combine, don't requeen; correct."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Eggs upright ~3 days; queenright presumed; correct."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty cups harmless play cups; don't destroy; watch for eggs."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV implies high varroa; formic in flow, thymol after; confirm by count."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites indicate heavy load; treat and confirm with wash."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first dead in cells with empty stores = starvation; correct."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues out = pesticide poisoning; neighbor check and reporting sound."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Empty hive with brood abandoned and honey left = absconded; correct."
+  }
+}
