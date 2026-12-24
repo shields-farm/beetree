@@ -1,0 +1,71 @@
+query	target	stage	n	mean_cpm	sd_cpm	min_cpm	max_cpm	cv	replicates_above_10_cpm
+XP_022651582.1	VARROA_LOC100907064	arresting mites (collected in unsealed L5 brood cells)	4	44.4584	15.848	27.2487	60.5753	0.356	4
+XP_022651582.1	VARROA_LOC100907064	emerging mites (collected from P8 to P9 brood cells)	4	49.013	14.3902	27.4896	57.6552	0.294	4
+XP_022651582.1	VARROA_LOC100907064	laying mites (collected from sealed brood cells containing pre-pupae)	4	52.5457	5.82731	44.9629	57.7505	0.111	4
+XP_022651582.1	VARROA_LOC100907064	males (collected from P8 to P9 brood cells)	4	29.7697	6.43554	21.2889	36.7095	0.216	4
+XP_022651582.1	VARROA_LOC100907064	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	45.2207	8.90594	34.9997	56.0183	0.197	4
+XP_022651582.1	VARROA_LOC100907064	phoretic mites (collected on adult bees)	4	44.783	14.0963	23.726	53.5721	0.315	4
+XP_022651582.1	VARROA_LOC100907064	phoretic mites artificially reared in cages with adult bees	4	52.4634	2.95433	48.4483	55.5687	0.056	4
+XP_022651582.1	VARROA_LOC100907064	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	49.0945	3.19238	45.0402	52.2109	0.065	4
+XP_022651582.1	VARROA_LOC100907064	pre-laying mites (collected from sealed brood cells containing moving larva)	4	55.3401	12.1427	39.7057	69.2796	0.219	4
+XP_022651582.1	VARROA_LOC100907064	young mites (collected from P8  to P9 brood cells)	4	30.1585	8.46323	18.3102	36.3458	0.281	4
+XP_022651583.1	VARROA_LOC100907064	arresting mites (collected in unsealed L5 brood cells)	4	44.4584	15.848	27.2487	60.5753	0.356	4
+XP_022651583.1	VARROA_LOC100907064	emerging mites (collected from P8 to P9 brood cells)	4	49.013	14.3902	27.4896	57.6552	0.294	4
+XP_022651583.1	VARROA_LOC100907064	laying mites (collected from sealed brood cells containing pre-pupae)	4	52.5457	5.82731	44.9629	57.7505	0.111	4
+XP_022651583.1	VARROA_LOC100907064	males (collected from P8 to P9 brood cells)	4	29.7697	6.43554	21.2889	36.7095	0.216	4
+XP_022651583.1	VARROA_LOC100907064	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	45.2207	8.90594	34.9997	56.0183	0.197	4
+XP_022651583.1	VARROA_LOC100907064	phoretic mites (collected on adult bees)	4	44.783	14.0963	23.726	53.5721	0.315	4
+XP_022651583.1	VARROA_LOC100907064	phoretic mites artificially reared in cages with adult bees	4	52.4634	2.95433	48.4483	55.5687	0.056	4
+XP_022651583.1	VARROA_LOC100907064	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	49.0945	3.19238	45.0402	52.2109	0.065	4
+XP_022651583.1	VARROA_LOC100907064	pre-laying mites (collected from sealed brood cells containing moving larva)	4	55.3401	12.1427	39.7057	69.2796	0.219	4
+XP_022651583.1	VARROA_LOC100907064	young mites (collected from P8  to P9 brood cells)	4	30.1585	8.46323	18.3102	36.3458	0.281	4
+XP_022651584.1	VARROA_LOC100907064	arresting mites (collected in unsealed L5 brood cells)	4	44.4584	15.848	27.2487	60.5753	0.356	4
+XP_022651584.1	VARROA_LOC100907064	emerging mites (collected from P8 to P9 brood cells)	4	49.013	14.3902	27.4896	57.6552	0.294	4
+XP_022651584.1	VARROA_LOC100907064	laying mites (collected from sealed brood cells containing pre-pupae)	4	52.5457	5.82731	44.9629	57.7505	0.111	4
+XP_022651584.1	VARROA_LOC100907064	males (collected from P8 to P9 brood cells)	4	29.7697	6.43554	21.2889	36.7095	0.216	4
+XP_022651584.1	VARROA_LOC100907064	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	45.2207	8.90594	34.9997	56.0183	0.197	4
+XP_022651584.1	VARROA_LOC100907064	phoretic mites (collected on adult bees)	4	44.783	14.0963	23.726	53.5721	0.315	4
+XP_022651584.1	VARROA_LOC100907064	phoretic mites artificially reared in cages with adult bees	4	52.4634	2.95433	48.4483	55.5687	0.056	4
+XP_022651584.1	VARROA_LOC100907064	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	49.0945	3.19238	45.0402	52.2109	0.065	4
+XP_022651584.1	VARROA_LOC100907064	pre-laying mites (collected from sealed brood cells containing moving larva)	4	55.3401	12.1427	39.7057	69.2796	0.219	4
+XP_022651584.1	VARROA_LOC100907064	young mites (collected from P8  to P9 brood cells)	4	30.1585	8.46323	18.3102	36.3458	0.281	4
+XP_022655372.1	VARROA_contig_11862	arresting mites (collected in unsealed L5 brood cells)	4	110.191	41.8583	67.4002	156.621	0.380	4
+XP_022655372.1	VARROA_contig_11862	emerging mites (collected from P8 to P9 brood cells)	4	120.339	30.3774	75.5187	139.867	0.252	4
+XP_022655372.1	VARROA_contig_11862	laying mites (collected from sealed brood cells containing pre-pupae)	4	119.856	35.4238	75.531	152.723	0.296	4
+XP_022655372.1	VARROA_contig_11862	males (collected from P8 to P9 brood cells)	4	69.3799	14.6726	51.4449	82.3829	0.211	4
+XP_022655372.1	VARROA_contig_11862	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	115.451	23.9746	82.6872	133.372	0.208	4
+XP_022655372.1	VARROA_contig_11862	phoretic mites (collected on adult bees)	4	123.11	45.7142	56.4979	159.317	0.371	4
+XP_022655372.1	VARROA_contig_11862	phoretic mites artificially reared in cages with adult bees	4	126.45	21.7101	97.6884	150.08	0.172	4
+XP_022655372.1	VARROA_contig_11862	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	140.627	7.24083	134.574	150.423	0.051	4
+XP_022655372.1	VARROA_contig_11862	pre-laying mites (collected from sealed brood cells containing moving larva)	4	146.977	24.1698	115.107	165.819	0.164	4
+XP_022655372.1	VARROA_contig_11862	young mites (collected from P8  to P9 brood cells)	4	80.4447	22.991	46.5418	95.4002	0.286	4
+XP_022655373.1	VARROA_contig_11862	arresting mites (collected in unsealed L5 brood cells)	4	110.191	41.8583	67.4002	156.621	0.380	4
+XP_022655373.1	VARROA_contig_11862	emerging mites (collected from P8 to P9 brood cells)	4	120.339	30.3774	75.5187	139.867	0.252	4
+XP_022655373.1	VARROA_contig_11862	laying mites (collected from sealed brood cells containing pre-pupae)	4	119.856	35.4238	75.531	152.723	0.296	4
+XP_022655373.1	VARROA_contig_11862	males (collected from P8 to P9 brood cells)	4	69.3799	14.6726	51.4449	82.3829	0.211	4
+XP_022655373.1	VARROA_contig_11862	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	115.451	23.9746	82.6872	133.372	0.208	4
+XP_022655373.1	VARROA_contig_11862	phoretic mites (collected on adult bees)	4	123.11	45.7142	56.4979	159.317	0.371	4
+XP_022655373.1	VARROA_contig_11862	phoretic mites artificially reared in cages with adult bees	4	126.45	21.7101	97.6884	150.08	0.172	4
+XP_022655373.1	VARROA_contig_11862	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	140.627	7.24083	134.574	150.423	0.051	4
+XP_022655373.1	VARROA_contig_11862	pre-laying mites (collected from sealed brood cells containing moving larva)	4	146.977	24.1698	115.107	165.819	0.164	4
+XP_022655373.1	VARROA_contig_11862	young mites (collected from P8  to P9 brood cells)	4	80.4447	22.991	46.5418	95.4002	0.286	4
+XP_086838354.1	VARROA_LOC100907064	arresting mites (collected in unsealed L5 brood cells)	4	44.4584	15.848	27.2487	60.5753	0.356	4
+XP_086838354.1	VARROA_LOC100907064	emerging mites (collected from P8 to P9 brood cells)	4	49.013	14.3902	27.4896	57.6552	0.294	4
+XP_086838354.1	VARROA_LOC100907064	laying mites (collected from sealed brood cells containing pre-pupae)	4	52.5457	5.82731	44.9629	57.7505	0.111	4
+XP_086838354.1	VARROA_LOC100907064	males (collected from P8 to P9 brood cells)	4	29.7697	6.43554	21.2889	36.7095	0.216	4
+XP_086838354.1	VARROA_LOC100907064	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	45.2207	8.90594	34.9997	56.0183	0.197	4
+XP_086838354.1	VARROA_LOC100907064	phoretic mites (collected on adult bees)	4	44.783	14.0963	23.726	53.5721	0.315	4
+XP_086838354.1	VARROA_LOC100907064	phoretic mites artificially reared in cages with adult bees	4	52.4634	2.95433	48.4483	55.5687	0.056	4
+XP_086838354.1	VARROA_LOC100907064	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	49.0945	3.19238	45.0402	52.2109	0.065	4
+XP_086838354.1	VARROA_LOC100907064	pre-laying mites (collected from sealed brood cells containing moving larva)	4	55.3401	12.1427	39.7057	69.2796	0.219	4
+XP_086838354.1	VARROA_LOC100907064	young mites (collected from P8  to P9 brood cells)	4	30.1585	8.46323	18.3102	36.3458	0.281	4
+XP_086840075.1	VARROA_contig_11862	arresting mites (collected in unsealed L5 brood cells)	4	110.191	41.8583	67.4002	156.621	0.380	4
+XP_086840075.1	VARROA_contig_11862	emerging mites (collected from P8 to P9 brood cells)	4	120.339	30.3774	75.5187	139.867	0.252	4
+XP_086840075.1	VARROA_contig_11862	laying mites (collected from sealed brood cells containing pre-pupae)	4	119.856	35.4238	75.531	152.723	0.296	4
+XP_086840075.1	VARROA_contig_11862	males (collected from P8 to P9 brood cells)	4	69.3799	14.6726	51.4449	82.3829	0.211	4
+XP_086840075.1	VARROA_contig_11862	non-reproducing mites (collected from P5 brood cells, but without offspring)	4	115.451	23.9746	82.6872	133.372	0.208	4
+XP_086840075.1	VARROA_contig_11862	phoretic mites (collected on adult bees)	4	123.11	45.7142	56.4979	159.317	0.371	4
+XP_086840075.1	VARROA_contig_11862	phoretic mites artificially reared in cages with adult bees	4	126.45	21.7101	97.6884	150.08	0.172	4
+XP_086840075.1	VARROA_contig_11862	post-laying mites (collected from capped brood cells containing purple-eye and white-body pupae P5)	4	140.627	7.24083	134.574	150.423	0.051	4
+XP_086840075.1	VARROA_contig_11862	pre-laying mites (collected from sealed brood cells containing moving larva)	4	146.977	24.1698	115.107	165.819	0.164	4
+XP_086840075.1	VARROA_contig_11862	young mites (collected from P8  to P9 brood cells)	4	80.4447	22.991	46.5418	95.4002	0.286	4

@@ -45,6 +45,10 @@
 - PASS: seed-annotated mismatch rows — 11 rows
 - PASS: GST hits are seed-region mismatches — 8 seed
 - PASS: esterase hits are 3-prime mismatches — 3 3p_half
+- PASS: expression replicates table — 280 rows
+- PASS: expression replicate summary — 70 rows
+- PASS: stage 1.5 consensus check — 1440/1440 exact
+- PASS: stage 1.5 report names the provisional lead — esterase/GST-kappa present
 - PASS: vadescana control rows — 2 rows
 - PASS: vadescana control bee set is large — both >10M
 - PASS: vadescana control exact spike detected — 20/20
@@ -61,7 +65,7 @@
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-60/60 checks passed
+64/64 checks passed
 
 ## What this proves
 

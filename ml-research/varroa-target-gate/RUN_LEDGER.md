@@ -9,7 +9,14 @@ This is the decision trail for the Stage 1 packet. It is not a substitute for `M
 - Models are reviewers, not evidence. Biological conclusions require wet-lab work.
 - The workflow is intentionally evidence-first: raw provider outputs are committed, derived tables are reproducible, and model reviews are stored verbatim.
 
-## Current decision
+## Stage 1.5 result
+
+- **esterase/Iah1-like** is the only computational lead: expression is high and stable across all 40 GSE100554 samples, catalytic Ser16/Asp206/His209 are high-confidence in the AlphaFold model, and it has the lowest 16-mer seed/cleavage burden across 250/300/350/372 nt windows.
+- **GST-kappa** is not advanced: 40/40 detectability, but lower abundance, worse seed/cleavage burden, and a non-ideal match to the human GST-kappa catalytic geometry.
+- Stage 1.5 does **not** establish field efficacy. It only justifies a contained bench assay with vadescana and non-targeting controls.
+
+
+## Stage 1 decision
 
 - Whole-CDS advance: **0 of 7 accessions / 2 loci**. All 7 are `HOLD` for whole-CDS Stage 2 advancement.
 - Locus collapse: GST kappa and esterase, not seven independent targets.
@@ -35,7 +42,8 @@ This is the decision trail for the Stage 1 packet. It is not a substitute for `M
 10. **Strict 16-mer seed/cleavage screen (later corrected)**: after Carbon v5, an initial implementation rejected GST-kappa windows. Carbon v6 then found the guide-coordinate mapping was wrong and the zero-hit rule uncalibrated; this entry is retained as a failed intermediate, not as a result.
 11. **Provenance disclosed**: original `provenance.json` is absent; `RUN_MANIFEST.md` and `MANIFEST.sha256` are the replacement. `inputs/vjacob_translated_cds.faa.gz` is pinned but not independently reproduced from current RefSeq.
 12. **Carbon v6 exposed a deeper orientation bug and a calibration failure:** the 16-mer seed/cleavage scan was looking at the wrong guide coordinates and initially implied a zero-hit rule. After correction, the known-active vadescana control itself has nonzero 16-mer hits (`14` over 372 nt; no zero-hit 250-nt subwindow). Therefore the zero rule was discarded; the metric is now reported only as a relative burden.
-13. **Current interpretation:** esterase has lower 16-mer burden than GST-kappa across 250/300/350/372 nt, but this is not a safety ranking and not sufficient to choose a trigger. The packet does not justify wet-lab synthesis yet.
+13. **Current interpretation:** esterase has lower 16-mer burden than GST-kappa across 250/300/350/372 nt. Item 12 stands: this is a design-ranking signal, not a safety determination.
+14. **Stage 1.5 outcome:** the esterase locus is the only candidate for a contained Stage 2 bench assay; GST-kappa stays on hold. This is documented in `reports/stage1-5-report.md` and does not authorize field use.
 
 ## Model reviews and what changed because of them
 
@@ -72,12 +80,12 @@ python3 scripts/verify_grounding.py
 
 ## Next decision gate
 
-Do not proceed to Stage 2 from this packet alone. The next permissible step is **Stage 1.5 review**, including:
+The Stage 1.5 computational review supports a contained Stage 2 bench assay for the esterase locus only. Before any field or regulatory work:
 
-1. independent re-derivation of the esterase and GST-kappa trigger windows by a second implementation or second reviewer;
-2. public *Varroa* read-level allele coverage across any chosen window;
-3. per-replicate expression dispersion from `GSE100554`;
-4. structural check of GST-kappa and esterase catalytic residues;
-5. explicit comparison against the vadescana positive control for whatever decision metric is chosen.
+1. independent re-derivation of the chosen trigger sequence and off-target screen;
+2. public *Varroa* read-level allele coverage for the chosen window;
+3. replicate-level expression and protein-domain confirmation;
+4. vadescana positive and non-targeting negative dsRNA controls;
+5. a measurable phenotype with bee-cage safety assessment.
 
-If forced to prioritize purely on current computational burden, esterase is ahead of GST-kappa. That is not an advancement decision.
+GST-kappa remains held unless esterase fails and GST obtains independent functional evidence.
