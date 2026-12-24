@@ -102,11 +102,15 @@ This is a reason to prefer esterase, not permission to proceed without assay.
 3. **Vadescana remains the benchmark.** Any assay must include vadescana-positive, non-targeting dsRNA-negative, and untreated controls.
 4. **Success criterion for Stage 2 must be pre-registered:** e.g., ≥70% target transcript reduction by RT-qPCR at 48–72 h plus a measurable mite phenotype, without increased bee mortality in a cage assay. If it misses either arm, stop.
 
+## Next step
+
+The bench-assay requirements are specified in `reports/stage2-bench-assay-plan.md`. In brief: blind and randomize the arms, include vehicle / non-targeting / vadescana positives, measure target knockdown and a mite phenotype, and run a bee-cage safety arm before any field discussion.
+
 ## What would falsify this decision
 
 - Population sequencing shows common Varroa variants inside the chosen 250-nt window.
 - dsRNA knockdown is strong but no mite phenotype appears.
-- Bee mortality or fecundity effects appear at field-relevant exposure.
+- Bee mortality or fecundity effects appear at the measured or nominal sentinel exposure.
 - A competing target achieves the same knockdown with cleaner off-target burden.
 
 ## Files produced

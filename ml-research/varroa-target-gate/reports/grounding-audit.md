@@ -49,6 +49,11 @@
 - PASS: expression replicate summary — 70 rows
 - PASS: stage 1.5 consensus check — 1440/1440 exact
 - PASS: stage 1.5 report names the provisional lead — esterase/GST-kappa present
+- PASS: stage 2 bench plan covers blinding and controls — blinding/controls present
+- PASS: stage 2 protocol covers allocation and analysis — protocol sections present
+- PASS: stage 2 target document has the locked sequence — sequence/hash present
+- PASS: stage 1.5 shortlist — 40 rows
+- PASS: protocol Carbon v3 verdict recorded — SUPPORT
 - PASS: vadescana control rows — 2 rows
 - PASS: vadescana control bee set is large — both >10M
 - PASS: vadescana control exact spike detected — 20/20
@@ -65,7 +70,7 @@
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-64/64 checks passed
+69/69 checks passed
 
 ## What this proves
 
