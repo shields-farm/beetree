@@ -6,7 +6,7 @@ This directory is a **positive control for the off-target screen**, not an effic
 
 ## What is included
 
-- `vadescana.fa` — the 372-nt sense strand, extracted from `XM_022799184.1` positions 806–1177. Public sequence described by the BCPC Compendium and the published Norroa work.
+- `vadescana.fa` — the 372-nt sense strand, extracted from `XM_022799184.1` positions 807–1178. Public sequence described by the BCPC Compendium and the published Norroa work.
 - `XM_022799184.1.fna` — the RefSeq mRNA used to locate the exact 372-nt segment.
 - `../../results/vadescana-control.tsv` — 21-mer scan result against honey-bee CDS and the full honey-bee transcriptome.
 

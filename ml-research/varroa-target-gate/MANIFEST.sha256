@@ -4,9 +4,9 @@
 95d622ce0300059b10fc8ed27c872790932e762004961fa86d03a9b42079587a  ./Makefile
 ae92754888581eff461d0f24752bce3051e5aa13068ddcd8db95aea727248e24  ./README.md
 9d7c9febb2c8ff46f52dae204f04a19336a5b08428a131d79b610361113b46b9  ./configs/varroa_v4.yaml
-3a2653e40e253503413ef981e5678039b59ad556ca4a48769083d4925bd477e0  ./controls/vadescana/README.md
+93b33d2b7c27a0b57bab40398cd238d4896ad76e602500f3431b5c1e3d395e9e  ./controls/vadescana/README.md
 e3ea7081022dabf3830787e3ebb90e5c77e758229a5685d3780cf02a3c45c626  ./controls/vadescana/XM_022799184.1.fna
-b0ddae235ac731337c020c7c90a302be801ccda8728fff781a0be8c37ade8cbd  ./controls/vadescana/vadescana.fa
+e91a2848703a07d3db1ba2b5581f0c014c4ce4d8281cda30a6dc26674cbd7aaf  ./controls/vadescana/vadescana.fa
 19a38a53753768586f9e7e05eb21f74cce1165b0d53346381f8681c3a57872f6  ./inputs/targets.faa
 c25806fc16e2cfa6bbd76339a8abec6629d77754a52f3eec9412a6cc5fbb57a2  ./inputs/vjacob_translated_cds.faa.gz
 3a2d9f2a552148aed2bab727a49b72ec7ba275f9429afc66fa6d971c3dc444cd  ./raw/interpro-job-id.txt
