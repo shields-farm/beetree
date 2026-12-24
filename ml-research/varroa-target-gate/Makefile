@@ -1,4 +1,4 @@
-.PHONY: fetch run report pdf audit verify reproduce clean
+.PHONY: fetch run report pdf audit control verify reproduce clean
 
 PYTHON ?= python3
 export VARROA_TARGET_GATE_ROOT := $(abspath .)
@@ -20,7 +20,10 @@ audit:
 	$(PYTHON) scripts/verify_grounding.py > reports/grounding-audit.md
 	cat reports/grounding-audit.md
 
-verify: fetch audit
+control:
+	$(PYTHON) scripts/check_vadescana_control.py --write
+
+verify: fetch audit control
 
 reproduce: fetch run audit
 	pandoc reports/stage1-report.md -s --metadata title='Varroa v4 Stage 1 Gate' -o /tmp/varroa-stage1-report.html

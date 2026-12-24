@@ -22,6 +22,10 @@ This is a computational kill filter, not a target validation. It can only reject
 
 Carbon also flagged the 3 ADVANCE / 4 REJECT → 7 ADVANCE flip in `provenance.json`. That was a domain-regex bug fix (the GST pattern missed the kappa label), not a threshold change: the query hash was unchanged, and the gate thresholds were unchanged. It is still an audit gap that the provenance record does not include the code diff, so the flip is explained but not independently reproducible from the JSON alone.
 
+## Known RNAi positive control
+
+Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). The same 21-mer scan returns **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome for the disclosed vadescana sense strand. This is a positive control for the off-target screen: the screen can clear a real, sequence-specific RNAi active ingredient. It is not an efficacy comparison and does not show that the two candidate genes are equivalent to calmodulin.
+
 ## What each gate means
 
 - **Domain:** InterProScan5/Pfam/PANTHER/PIRSF/Gene3D supports the expected protein family. A RefSeq label alone is not evidence.
@@ -134,4 +138,4 @@ Carbon also flagged the 3 ADVANCE / 4 REJECT → 7 ADVANCE flip in `provenance.j
 - `results/dsrna-candidate-windows-rna.tsv` — clean candidate windows
 - `provenance.json` — inputs, hashes, commands
 
-Generated: 2026-12-24T16:24:32+00:00
+Generated: 2026-12-24T16:39:33+00:00

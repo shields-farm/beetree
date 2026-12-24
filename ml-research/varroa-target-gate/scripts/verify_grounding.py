@@ -125,7 +125,14 @@ hits = list(csv.DictReader(rna_hits.open(), delimiter="\t")) if rna_hits.exists(
 check("RNA mismatch hits located", len(hits) == 11, f"{len(hits)} rows")
 check("RNA mismatch classes", {("lncRNA" if "ncRNA" in h["bee_transcript"] else "mRNA") for h in hits} == {"lncRNA", "mRNA"}, "lncRNA + mRNA")
 
-# 6. Structure mapping
+# 6. Positive control: known vadescana active sequence
+vc_path = ROOT / "results" / "vadescana-control.tsv"
+vc = list(csv.DictReader(vc_path.open(), delimiter="\t")) if vc_path.exists() else []
+check("vadescana control rows", len(vc) == 2, f"{len(vc)} rows")
+check("vadescana control zero exact bee hits", bool(vc) and all(int(r["exact_hits"]) == 0 for r in vc), "0/2")
+check("vadescana control zero one-mismatch bee hits", bool(vc) and all(int(r["one_mismatch_hits"]) == 0 for r in vc), "0/2")
+
+# 7. Structure mapping
 st = list(csv.DictReader((ROOT / "results" / "structure.tsv").open(), delimiter="\t"))
 check("5/7 AlphaFold models", sum(1 for r in st if r["status"] == "ok") == 5, f"{sum(1 for r in st if r['status'] == 'ok')}/7")
 

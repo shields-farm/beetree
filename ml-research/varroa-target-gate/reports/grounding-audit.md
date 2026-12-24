@@ -32,12 +32,15 @@
 - PASS: dsrna-offtarget-rna.tsv: one-mismatch hits are disclosed — values [1, 2]
 - PASS: RNA mismatch hits located — 11 rows
 - PASS: RNA mismatch classes — lncRNA + mRNA
+- PASS: vadescana control rows — 2 rows
+- PASS: vadescana control zero exact bee hits — 0/2
+- PASS: vadescana control zero one-mismatch bee hits — 0/2
 - PASS: 5/7 AlphaFold models — 5/7
 - PASS: report says 7 HOLD — found
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-36/36 checks passed
+39/39 checks passed
 
 ## What this proves
 

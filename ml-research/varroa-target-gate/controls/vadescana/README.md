@@ -1,0 +1,33 @@
+# Vadescana / Norroa positive control
+
+Vadescana is the active ingredient in Norroa, a registered RNAi-based Varroa treatment. It is a 372-nt dsRNA matching a region of the *Varroa destructor* calmodulin-like gene (`LOC111247793`, `XM_022799184.1`).
+
+This directory is a **positive control for the off-target screen**, not an efficacy study and not a claim that Norroa is interchangeable with either candidate.
+
+## What is included
+
+- `vadescana.fa` — the 372-nt sense strand, extracted from `XM_022799184.1` positions 806–1177. Public sequence described by the BCPC Compendium and the published Norroa work.
+- `XM_022799184.1.fna` — the RefSeq mRNA used to locate the exact 372-nt segment.
+- `../../results/vadescana-control.tsv` — 21-mer scan result against honey-bee CDS and the full honey-bee transcriptome.
+
+## Result
+
+```text
+source                                                     exact  one-mismatch  unique 21-mers
+GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz          0          0             352
+GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz          0          0             352
+```
+
+The known active sequence passes the same strict screen that holds the two candidates. That is the point of the control: the screen is capable of clearing a real, sequence-specific RNAi active ingredient.
+
+## What it does not show
+
+- It does not show that Norroa is safe or effective in a particular apiary. Those are field and regulatory questions.
+- It does not show that the two candidate genes are worse than calmodulin. They have not been through dsRNA design or window optimization; the current screen scans the whole candidate CDS, not a designed trigger.
+- It does not establish that the one-mismatch bee hits are functional off-targets. They are flags that require design changes or experimental follow-up.
+
+## Sources
+
+- BCPC Compendium data sheet for vadescana: https://bcpcpesticidecompendium.org/vadescana.html
+- Norroa transcriptomic/mechanism paper: https://doi.org/10.1002/ps.70406
+- Norroa mini-hive/field work: https://doi.org/10.1002/ps.8193
