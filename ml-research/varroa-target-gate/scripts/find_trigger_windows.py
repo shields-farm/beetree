@@ -2,9 +2,11 @@
 """Find clean RNAi trigger windows for the two candidate loci.
 
 This is a design-feasibility screen, not a validation. It scans candidate CDSs
-and reports length-window candidates whose every 21-mer is absent from the bee
-transcriptome at <=1 mismatch, with GC in range. Windows are also checked for
-literal exact presence in every listed isoform in the locus.
+and reports length-window candidates whose every 21-mer on both dsRNA strands is absent from the bee
+transcriptome at <=1 mismatch and whose 15-mers are absent from the bee transcriptome, with GC
+in range. Coordinates are on the primary CDS plus strand; the reverse-complement window is the same
+duplex, so it is not reported twice. Windows are checked for literal exact presence in every listed
+isoform in the locus.
 """
 from __future__ import annotations
 
@@ -25,6 +27,14 @@ LOCUS_GROUPS = {
 }
 WINDOW_LENGTHS = (250, 300, 350, 372)
 
+def build_seed(path: Path, k: int = 15) -> set[str]:
+    bee: set[str] = set()
+    for _, seq in read_fasta(path):
+        for _, kmer in kmers(seq.upper(), k):
+            if "N" not in kmer:
+                bee.add(kmer)
+    return bee
+
 
 def build_bee(path: Path) -> set[str]:
     bee: set[str] = set()
@@ -41,6 +51,23 @@ def clean_flags(seq: str, bee: set[str]) -> list[bool]:
         ok = "N" not in k and k not in bee and not any(v in bee for v in one_mismatch_variants(k))
         flags.append(ok)
     return flags
+
+
+def is_clean_seq(seq: str, bee: set[str]) -> bool:
+    return all(clean_flags(seq, bee))
+
+
+def count_seed_cleavage_hits(seq: str, bee_seed: set[str]) -> int:
+    hits = 0
+    for _, k in kmers(seq, 21):
+        if "N" in k:
+            continue
+        # Ago2-relevant windows within a 21-nt guide: positions 1-16 and 2-17.
+        if k[:16] in bee_seed:
+            hits += 1
+        if k[1:17] in bee_seed:
+            hits += 1
+    return hits
 
 
 def runs(flags: list[bool], min_len: int) -> list[tuple[int, int, int]]:
@@ -73,7 +100,8 @@ def main() -> int:
     bee_source = ROOT / "data" / "GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz"
     cds = _cds_by_protein(target_cds)
     bee = build_bee(bee_source)
-    print(f"bee 21-mers: {len(bee):,}")
+    bee_seed = build_seed(bee_source, k=16)
+    print(f"bee 21-mers: {len(bee):,}; bee 16-mers: {len(bee_seed):,}")
 
     rows = []
     for locus, ids in LOCUS_GROUPS.items():
@@ -82,7 +110,7 @@ def main() -> int:
         if missing:
             raise SystemExit(f"missing CDS for {missing}")
         primary_id, primary = next(iter(seqs.items()))
-        for strand, seq in (("+", primary), ("-", revcomp(primary))):
+        for strand, seq in (("+", primary),):
             flags = clean_flags(seq, bee)
             for wlen in WINDOW_LENGTHS:
                 need = wlen - 20  # number of 21-mer starts fully inside the window
@@ -97,15 +125,18 @@ def main() -> int:
                     if bad:
                         continue
                     window = seq[start : start + wlen]
+                    if not is_clean_seq(window, bee) or not is_clean_seq(revcomp(window), bee):
+                        continue
+                    seed_hits = count_seed_cleavage_hits(window, bee_seed) + count_seed_cleavage_hits(revcomp(window), bee_seed)
                     gc_pct = gc(window)
                     if not 35 <= gc_pct <= 55:
                         continue
                     # Prefer windows present in every isoform, then GC near 40, then earlier.
                     members = sum(1 for pid in ids if window in seqs[pid] or revcomp(window) in seqs[pid])
-                    score = (members, -abs(gc_pct - 40), -start)
-                    candidates.append((score, start, wlen, gc_pct, members, window))
+                    score = (members, -seed_hits, -abs(gc_pct - 40), -start)
+                    candidates.append((score, start, wlen, gc_pct, members, window, seed_hits))
                 candidates.sort(reverse=True, key=lambda x: x[0])
-                for score, start, length, gc_pct, members, window in candidates[:5]:
+                for score, start, length, gc_pct, members, window, seed_hits in candidates[:5]:
                     rows.append({
                         "locus": locus,
                         "primary_id": primary_id,
@@ -116,17 +147,24 @@ def main() -> int:
                         "gc_percent": f"{gc_pct:.1f}",
                         "isoforms_containing_window": f"{members}/{len(ids)}",
                         "contains_all_isoforms": "yes" if members == len(ids) else "no",
+                        "seed_16mer_hits": seed_hits,
                         "sequence": window,
                     })
 
+    fields = ["locus", "primary_id", "strand", "start_0based", "end_0based_exclusive", "length_nt", "gc_percent", "isoforms_containing_window", "contains_all_isoforms", "seed_16mer_hits", "sequence"]
     out = Path(args.out)
-    fields = ["locus", "primary_id", "strand", "start_0based", "end_0based_exclusive", "length_nt", "gc_percent", "isoforms_containing_window", "contains_all_isoforms", "sequence"]
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
         w.writeheader()
         w.writerows(rows)
-    print(f"wrote {out} ({len(rows)} rows)")
-    for row in rows:
+    strict = [r for r in rows if r["seed_16mer_hits"] == 0]
+    strict_out = out.with_name(out.stem + "-strict" + out.suffix)
+    with open(strict_out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
+        w.writeheader()
+        w.writerows(strict)
+    print(f"wrote {out} ({len(rows)} rows) and {strict_out} ({len(strict)} rows)")
+    for row in strict:
         if row["contains_all_isoforms"] == "yes":
             print(f"{row['locus']:14} {row['strand']} {row['length_nt']}nt {row['start_0based']}-{row['end_0based_exclusive']} GC={row['gc_percent']} all_isoforms")
     return 0
