@@ -92,6 +92,13 @@ check("10 stages per query", all(int(r["n_stages"]) == 10 for r in summ.values()
 phoretic = {q: next((x for x in expr if x["query"] == q and "phoretic mites" in x["stage"] and "artificially" not in x["stage"]), None) for q in summ}
 check("phoretic adult-bee rows exist", all(v is not None for v in phoretic.values()), "7/7")
 check("phoretic CPM above 10", all(float(v["mean_cpm"]) >= 10 for v in phoretic.values() if v), ", ".join(f"{q}:{float(v['mean_cpm']):.1f}" for q,v in phoretic.items() if v))
+check("expression.tsv has 70 query-stage rows", len(expr) == 70, f"{len(expr)} rows")
+report_text_for_expression = (ROOT / "reports" / "stage1-report.md").read_text()
+check("report repeats phoretic CPM and percentile", all(s in report_text_for_expression for s in ["44.783", "93.1", "123.110", "97.3"]), "44.783/93.1 and 123.110/97.3 present")
+windows_path = ROOT / "results" / "dsrna-candidate-windows-rna.tsv"
+windows = list(csv.DictReader(windows_path.open(), delimiter="\t")) if windows_path.exists() else []
+check("dsRNA candidate-window file exists", bool(windows), f"{len(windows)} rows")
+check("dsRNA candidate windows cover 7 accessions", len({r["protein_id"] for r in windows}) == 7, f"{len({r['protein_id'] for r in windows})} accessions")
 
 # 4. Orthology and controls
 orth = list(csv.DictReader((ROOT / "results" / "orthologs.tsv").open(), delimiter="\t"))

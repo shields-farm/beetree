@@ -18,6 +18,10 @@
 - PASS: 10 stages per query — 10/10
 - PASS: phoretic adult-bee rows exist — 7/7
 - PASS: phoretic CPM above 10 — XP_022651582.1:44.8, XP_022651583.1:44.8, XP_022651584.1:44.8, XP_022655372.1:123.1, XP_022655373.1:123.1, XP_086838354.1:44.8, XP_086840075.1:123.1
+- PASS: expression.tsv has 70 query-stage rows — 70 rows
+- PASS: report repeats phoretic CPM and percentile — 44.783/93.1 and 123.110/97.3 present
+- PASS: dsRNA candidate-window file exists — 70 rows
+- PASS: dsRNA candidate windows cover 7 accessions — 7 accessions
 - PASS: 7 V. jacobsoni ortholog rows — 7 rows
 - PASS: 7/7 locus-level V. jacobsoni hits — 7/7
 - PASS: strict same-accession RBH is 2/7 — 2/7
@@ -46,7 +50,7 @@
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-45/45 checks passed
+49/49 checks passed
 
 ## What this proves
 

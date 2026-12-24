@@ -20,7 +20,7 @@ GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz          33,422,089       20
 
 The scan counts both strands of the dsRNA, matching the candidate scan (a 372-nt duplex yields 704 unique 21-mers). The `spike` columns are sensitivity checks: a 40-nt bee sequence must produce 20 exact 21-mer hits on the plus strand and, when queried as its reverse complement, 20 exact hits on the minus-strand path; a one-base mutant of that sequence must produce 20 one-mismatch hits on each path. Without those, `0/0` would also be consistent with a silently broken screen. Input SHA-256 values are in `../../results/vadescana-control.provenance.json`.
 
-The known active sequence passes the same strict screen that holds the two candidates. That is the point of the control: the screen is capable of clearing a real, sequence-specific RNAi active ingredient.
+The known active trigger clears the same 21-mer matcher and bee references used for candidates, but over a designed 372-nt trigger—not over an entire candidate CDS. That is the point of the control: the matcher can clear a real, sequence-specific RNAi trigger. It does **not** show that a whole CDS should pass, nor that the candidate loci are equivalent to calmodulin.
 
 ## What it does not show
 
