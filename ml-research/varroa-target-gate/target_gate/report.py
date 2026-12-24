@@ -69,7 +69,7 @@ def write_report(cfg: dict) -> Path:
         "",
         "## Known RNAi positive control",
         "",
-        "Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). The same 21-mer scan returns **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome for the disclosed vadescana sense strand. This is a positive control for the off-target screen: the screen can clear a real, sequence-specific RNAi active ingredient. It is not an efficacy comparison and does not show that the two candidate genes are equivalent to calmodulin.",
+        "Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). The same 21-mer scan returns **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome for the disclosed vadescana sense strand. The control also runs a bee 40-nt spike-in: it detects 20 exact hits and 20 one-mismatch hits, so the 0/0 result is not an artifact of a silently broken screen. This is a positive control for the off-target screen: the screen can clear a real, sequence-specific RNAi active ingredient. It is not an efficacy comparison and does not show that the two candidate genes are equivalent to calmodulin.",
         "",
         "## What each gate means",
         "",

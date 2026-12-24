@@ -33,14 +33,20 @@
 - PASS: RNA mismatch hits located — 11 rows
 - PASS: RNA mismatch classes — lncRNA + mRNA
 - PASS: vadescana control rows — 2 rows
+- PASS: vadescana control bee set is large — both >10M
+- PASS: vadescana control exact spike detected — 20/20
+- PASS: vadescana control one-mismatch spike detected — 20/20
+- PASS: vadescana control minus-strand exact spike detected — 20/20
+- PASS: vadescana control minus-strand one-mismatch spike detected — 20/20
 - PASS: vadescana control zero exact bee hits — 0/2
 - PASS: vadescana control zero one-mismatch bee hits — 0/2
+- PASS: vadescana control input hashes — 2 sources
 - PASS: 5/7 AlphaFold models — 5/7
 - PASS: report says 7 HOLD — found
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-39/39 checks passed
+45/45 checks passed
 
 ## What this proves
 

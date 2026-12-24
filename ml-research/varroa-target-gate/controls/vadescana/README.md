@@ -13,10 +13,12 @@ This directory is a **positive control for the off-target screen**, not an effic
 ## Result
 
 ```text
-source                                                     exact  one-mismatch  unique 21-mers
-GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz          0          0             352
-GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz          0          0             352
+source                                                     bee 21-mers  + exact  + 1mm  - exact  - 1mm  vadescana exact  vadescana 1mm
+GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz          18,110,000       20     20       20     20                0              0
+GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz          33,422,089       20     20       20     20                0              0
 ```
+
+The scan counts both strands of the dsRNA, matching the candidate scan (a 372-nt duplex yields 704 unique 21-mers). The `spike` columns are sensitivity checks: a 40-nt bee sequence must produce 20 exact 21-mer hits on the plus strand and, when queried as its reverse complement, 20 exact hits on the minus-strand path; a one-base mutant of that sequence must produce 20 one-mismatch hits on each path. Without those, `0/0` would also be consistent with a silently broken screen. Input SHA-256 values are in `../../results/vadescana-control.provenance.json`.
 
 The known active sequence passes the same strict screen that holds the two candidates. That is the point of the control: the screen is capable of clearing a real, sequence-specific RNAi active ingredient.
 

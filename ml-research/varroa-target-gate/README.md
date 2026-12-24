@@ -37,7 +37,7 @@ python3 scripts/fetch_inputs.py   # downloads and verifies ~100 MB of public dat
 python3 scripts/verify_grounding.py
 ```
 
-Expected: `39/39 checks passed`.
+Expected: `45/45 checks passed`.
 
 ## Reproduce from scratch
 

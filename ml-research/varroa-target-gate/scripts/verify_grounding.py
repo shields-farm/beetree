@@ -129,8 +129,16 @@ check("RNA mismatch classes", {("lncRNA" if "ncRNA" in h["bee_transcript"] else 
 vc_path = ROOT / "results" / "vadescana-control.tsv"
 vc = list(csv.DictReader(vc_path.open(), delimiter="\t")) if vc_path.exists() else []
 check("vadescana control rows", len(vc) == 2, f"{len(vc)} rows")
+check("vadescana control bee set is large", bool(vc) and all(int(r["bee_kmers"]) > 10_000_000 for r in vc), "both >10M")
+check("vadescana control exact spike detected", bool(vc) and all(int(r["bee_spike_exact"]) >= 20 for r in vc), "20/20")
+check("vadescana control one-mismatch spike detected", bool(vc) and all(int(r["bee_spike_one_mm"]) >= 20 for r in vc), "20/20")
+check("vadescana control minus-strand exact spike detected", bool(vc) and all(int(r["bee_spike_minus_exact"]) >= 20 for r in vc), "20/20")
+check("vadescana control minus-strand one-mismatch spike detected", bool(vc) and all(int(r["bee_spike_minus_one_mm"]) >= 20 for r in vc), "20/20")
 check("vadescana control zero exact bee hits", bool(vc) and all(int(r["exact_hits"]) == 0 for r in vc), "0/2")
 check("vadescana control zero one-mismatch bee hits", bool(vc) and all(int(r["one_mismatch_hits"]) == 0 for r in vc), "0/2")
+prov = ROOT / "results" / "vadescana-control.provenance.json"
+prov_data = json.loads(prov.read_text()) if prov.exists() else {}
+check("vadescana control input hashes", bool(prov_data.get("vadescana_sha256")) and len(prov_data.get("sources", {})) == 2, "2 sources")
 
 # 7. Structure mapping
 st = list(csv.DictReader((ROOT / "results" / "structure.tsv").open(), delimiter="\t"))
