@@ -1,3 +1,3 @@
-source	bee_kmers	bee_spike_exact	bee_spike_one_mm	bee_spike_minus_exact	bee_spike_minus_one_mm	exact_hits	one_mismatch_hits	unique_21mers	one_mismatch_positions
-GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz	18110000	20	20	20	20	0	0	704	-
-GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz	33422089	20	20	20	20	0	0	704	-
+source	bee_kmers	bee_spike_exact	bee_spike_one_mm	bee_spike_minus_exact	bee_spike_minus_one_mm	exact_hits	one_mismatch_hits	unique_21mers	one_mismatch_positions	seed_16mer_hits_full	seed_16mer_hits_250_min	seed_16mer_hits_250_max	seed_16mer_zero_250_windows
+GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz	18110000	20	20	20	20	0	0	704	-	14	6	14	0
+GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz	33422089	20	20	20	20	0	0	704	-	16	8	16	0

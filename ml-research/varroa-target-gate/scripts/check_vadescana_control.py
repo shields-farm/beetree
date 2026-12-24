@@ -17,9 +17,11 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("VARROA_TARGET_GATE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from target_gate.core import read_fasta  # noqa: E402
 from target_gate.offtarget import kmers, one_mismatch_variants, revcomp  # noqa: E402
+from find_trigger_windows import build_seed, count_seed_cleavage_hits  # noqa: E402
 
 VADESCANA = ROOT / "controls" / "vadescana" / "vadescana.fa"
 FIELDS = [
@@ -33,6 +35,10 @@ FIELDS = [
     "one_mismatch_hits",
     "unique_21mers",
     "one_mismatch_positions",
+    "seed_16mer_hits_full",
+    "seed_16mer_hits_250_min",
+    "seed_16mer_hits_250_max",
+    "seed_16mer_zero_250_windows",
 ]
 
 
@@ -83,6 +89,7 @@ def count_hits(seq: str, bee: set[str]) -> dict:
 
 def scan(source: Path, seq: str) -> dict:
     bee, spike = build_bee(source)
+    bee_seed = build_seed(source, k=16)
     exact_spike = count_hits(spike, bee)
     mid = 20
     alphabet = "ACGT"
@@ -92,6 +99,8 @@ def scan(source: Path, seq: str) -> dict:
     minus_spike = count_hits(revcomp(spike), bee)
     minus_mm_spike = count_hits(revcomp(mutated), bee)
     hit = count_hits(seq, bee)
+    seed_full = count_seed_cleavage_hits(seq, bee_seed) + count_seed_cleavage_hits(revcomp(seq), bee_seed)
+    sub250 = [count_seed_cleavage_hits(seq[i:i + 250], bee_seed) + count_seed_cleavage_hits(revcomp(seq[i:i + 250]), bee_seed) for i in range(0, len(seq) - 250 + 1)]
     return {
         "source": source.name,
         "bee_kmers": len(bee),
@@ -103,6 +112,10 @@ def scan(source: Path, seq: str) -> dict:
         "one_mismatch_hits": hit["one"],
         "unique_21mers": hit["unique"],
         "one_mismatch_positions": ",".join(hit["positions"]) or "-",
+        "seed_16mer_hits_full": seed_full,
+        "seed_16mer_hits_250_min": min(sub250) if sub250 else "",
+        "seed_16mer_hits_250_max": max(sub250) if sub250 else "",
+        "seed_16mer_zero_250_windows": sum(1 for x in sub250 if x == 0),
     }
 
 
@@ -158,6 +171,10 @@ def main() -> int:
                     "bee_spike_minus_one_mm": row["bee_spike_minus_one_mm"],
                     "exact_hits": row["exact_hits"],
                     "one_mismatch_hits": row["one_mismatch_hits"],
+                    "seed_16mer_hits_full": row["seed_16mer_hits_full"],
+                    "seed_16mer_hits_250_min": row["seed_16mer_hits_250_min"],
+                    "seed_16mer_hits_250_max": row["seed_16mer_hits_250_max"],
+                    "seed_16mer_zero_250_windows": row["seed_16mer_zero_250_windows"],
                 }
                 for source, row in zip(sources, rows)
             },

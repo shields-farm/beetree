@@ -1,6 +1,6 @@
 # varroa-v4-stage1 — Stage 1 evidence report
 
-**One-line decision:** 0 accessions across 2 candidate genes advance to Stage 2 as a whole-CDS design; 7 HOLD, 0 REJECT. The 7 accessions are 2 loci, not 7 independent targets. Under a stricter trigger screen requiring duplex-clean 21-mers and no exact 16-mer seed/cleavage match, only an esterase 250-nt design family survives; GST-kappa does not. Neither is a Stage-2 pass.
+**One-line decision:** 0 accessions across 2 candidate genes advance to Stage 2 as a whole-CDS design; 7 HOLD, 0 REJECT. The 7 accessions are 2 loci, not 7 independent targets. A 16-mer seed/cleavage screen is useful for triage, but the positive control fails an uncalibrated zero-hit rule, so it is reported as calibration—not used to retire GST-kappa or crown esterase.
 
 This is a computational kill filter, not a target validation. It can only reject or prioritize; it cannot show safety, selectivity, or function.
 
@@ -28,30 +28,29 @@ Provenance caveat: this repository does not contain the original `provenance.jso
 
 ## Known RNAi positive control
 
-Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). Both strands of the disclosed duplex return **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome. The control also runs a bee 40-nt spike-in: it detects 20 exact hits and 20 one-mismatch hits on each strand, so the 0/0 result is not an artifact of a silently broken screen. This is a positive control for the off-target *matcher*: the screen can clear a real, sequence-specific 372-nt RNAi trigger. It is **not** evidence that a whole gene CDS should pass the gate, and it is not an efficacy comparison. Whole-candidate-CDS scans are a different, stricter design unit than a designed 250–400-nt trigger.
+Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). Both strands of the disclosed duplex return **0 exact / 0 one-mismatch** 21-mers in both honey-bee CDS and the full honey-bee transcriptome. The control also runs a bee 40-nt spike-in: it detects 20 exact hits and 20 one-mismatch hits on each strand, so the 0/0 result is not an artifact of a silently broken screen. A 16-mer seed/cleavage screen gives **14 hits across the 372-nt trigger, and no zero-hit 250-nt subwindow** (8–16 per 250-nt window; `results/vadescana-control.tsv`). That means an arbitrary "zero exact 16-mer" rule would reject the known active ingredient and is not a valid stand-alone kill gate. This is a positive control for the 21-mer *matcher*, not an efficacy comparison and not a calibration for RNAi biology.
 
 ## Designed-trigger feasibility (not a Stage-2 pass)
 
-Whole-CDS scanning is stricter than the design problem, but a designed trigger still has to be treated as a duplex. `scripts/find_trigger_windows.py` reports two levels of candidate:
+Whole-CDS scanning is stricter than the design problem, but a designed trigger still has to be treated as a duplex. `scripts/find_trigger_windows.py` scans the primary CDS orientation and checks both strands of each candidate duplex. It reports:
 
-1. `results/trigger-windows.tsv`: every 21-mer on both dsRNA strands is 0-exact / 0-one-mismatch against the bee transcriptome, GC in 35–55%, present exactly in every locus isoform. These are necessary but not sufficient.
-2. `results/trigger-windows-strict.tsv`: the same windows with an additional screen for exact 16-mers spanning guide positions 1–16 or 2–17. Any intact seed/cleavage match is rejected.
+- `results/trigger-windows.tsv`: every 21-mer on both strands has 0 exact and 0 one-mismatch bee hits, GC in 35–55%, and literal presence in every locus isoform.
+- `seed_16mer_hits`: exact 16-mers spanning guide positions 1–16 or 2–17, counted on both strands. This is a triage metric only. It is not pass/fail, because vadescana itself has 14 such hits over 372 nt and no zero-hit 250-nt subwindow.
 
 Results on the primary RefSeq CDS orientation:
 
-| Screen | GST kappa | esterase |
-|---|---|---|
-| Duplex-clean 250/300/350/372-nt windows | present | present |
-| Best 16-mer seed/cleavage hits (250/300/350/372) | 8 / 12 / 14 / 19 | 0 / 2 / 2 / 4 |
-| Strict pass | none | 250-nt window only |
+| Locus | 250 nt | 300 nt | 350 nt | 372 nt |
+|---|---|---|---|---|
+| GST kappa, best seed/cleavage hits | 8 | 12 | 14 | 19 |
+| esterase, best seed/cleavage hits | 0 | 2 | 2 | 4 |
 
-The only strict passes are five overlapping esterase 250-nt windows (primary-CDS starts 12, 13, 15, 16, 17; GC 49.6%; all 3 esterase isoforms). They are one design family, not five independent candidates. No GST-kappa window survives the 16-mer screen, and esterase does not survive it at 300, 350, or 372 nt. These are computational feasibility windows only, not RNAi efficacy, allele coverage, or bee-safety evidence.
+Esterase has the lower 16-mer burden across every length, and GST kappa does not produce a zero-hit window. That is a ranking, not a clearance: vadescana's non-zero counts show this metric cannot by itself reject a working RNAi trigger. Both loci remain computational Stage-1.5 candidates; neither is a Stage-2 pass.
 
 ## Seed-aware reading of the mismatch hits
 
 `results/dsrna-rna-mismatch-hits-seed.tsv` annotates the same 11 one-mismatch hits in guide-strand coordinates. The 8 GST-kappa hits fall at guide positions 4–5, inside the canonical 5′ seed, so they disrupt seed pairing. The 3 esterase hits fall at guide position 17; guide positions 1–16, including the 5′ seed and the canonical Ago2 cleavage region, remain complementary to bee `connectin`. That makes the esterase configuration a higher-risk pattern to avoid in trigger design, not a benign mismatch. These hits are not siRNA-safety calls; the annotation is there so a reviewer can see which geometry is violated rather than equating all 1-mismatch positions.
 
-`clean_windows` in the old dsRNA tables counts individual GC-filtered 21-mers, not trigger windows. Use `results/trigger-windows.tsv` for duplex-clean candidates and `results/trigger-windows-strict.tsv` for the stricter seed/cleavage filter.
+`clean_windows` in the old dsRNA tables counts individual GC-filtered 21-mers, not trigger windows. Use `results/trigger-windows.tsv` for duplex-clean candidates and their `seed_16mer_hits` calibration metric.
 
 ## What each gate means
 
@@ -163,8 +162,7 @@ The only strict passes are five overlapping esterase 250-nt windows (primary-CDS
 - `results/structure.tsv` — AlphaFold DB model metadata
 - `results/dsrna-offtarget-rna.tsv` — 21-mer screen against full bee transcriptome
 - `results/dsrna-candidate-windows-rna.tsv` — clean candidate 21-mers (not full trigger windows)
-- `results/trigger-windows.tsv` — 250–372-nt duplex-clean candidates
-- `results/trigger-windows-strict.tsv` — candidates with zero exact 16-mer seed/cleavage matches
+- `results/trigger-windows.tsv` — duplex-clean candidates with `seed_16mer_hits` calibration metric
 - `results/dsrna-rna-mismatch-hits-seed.tsv` — seed-oriented annotation of the 11 one-mismatch hits
 - `RUN_MANIFEST.md` — commands, provenance, review artifacts
 - `MANIFEST.sha256` — hashes for every committed data, script, report, and control file

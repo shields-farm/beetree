@@ -18,7 +18,8 @@ Do not read this as evidence that the candidates are safe, effective, selective,
 - `raw/` — raw provider outputs from the run being audited (InterProScan, MMseqs m8 files, AlphaFold/UniProt metadata).
 - `results/` — derived tables used by the report.
 - `reports/` — the report, PDF, and grounding audit.
-- `reviews/` — external model red-team reviews. These are evidence of review, not measurement.
+- `reviews/` — external model red-team reviews. These are evidence of review, not measurement. Review prompts are in `reviews/prompts/`.
+- `RUN_LEDGER.md` — decision trail: prompts, models, reversals, costs, and what each review changed.
 - `scripts/fetch_inputs.py` — download and verify public inputs.
 - `scripts/verify_grounding.py` — check internal consistency of committed outputs.
 - `MANIFEST.sha256` — hashes for everything committed in this directory.
@@ -37,7 +38,7 @@ python3 scripts/fetch_inputs.py   # downloads and verifies ~100 MB of public dat
 python3 scripts/verify_grounding.py
 ```
 
-Expected: `59/59 checks passed`.
+Expected: `60/60 checks passed`.
 
 ## Reproduce from scratch
 

@@ -3,10 +3,11 @@
 
 This is a design-feasibility screen, not a validation. It scans candidate CDSs
 and reports length-window candidates whose every 21-mer on both dsRNA strands is absent from the bee
-transcriptome at <=1 mismatch and whose 15-mers are absent from the bee transcriptome, with GC
+transcriptome at <=1 mismatch, with GC
 in range. Coordinates are on the primary CDS plus strand; the reverse-complement window is the same
 duplex, so it is not reported twice. Windows are checked for literal exact presence in every listed
-isoform in the locus.
+isoform in the locus. A 16-mer seed/cleavage count is reported for calibration; it is not used as an
+uncalibrated pass/fail gate.
 """
 from __future__ import annotations
 
@@ -62,29 +63,13 @@ def count_seed_cleavage_hits(seq: str, bee_seed: set[str]) -> int:
     for _, k in kmers(seq, 21):
         if "N" in k:
             continue
-        # Ago2-relevant windows within a 21-nt guide: positions 1-16 and 2-17.
-        if k[:16] in bee_seed:
+        # k matches the bee sense 16-mer; the guide is revcomp(k). Guide positions 1–16
+        # correspond to bee k[5:21], and guide positions 2–17 to bee k[4:20].
+        if k[5:21] in bee_seed:
             hits += 1
-        if k[1:17] in bee_seed:
+        if k[4:20] in bee_seed:
             hits += 1
     return hits
-
-
-def runs(flags: list[bool], min_len: int) -> list[tuple[int, int, int]]:
-    out = []
-    i = 0
-    while i < len(flags):
-        if not flags[i]:
-            i += 1
-            continue
-        j = i
-        while j < len(flags) and flags[j]:
-            j += 1
-        run_len = j - i
-        if run_len >= min_len - 20:
-            out.append((i, j - 1, run_len))
-        i = j
-    return out
 
 
 def gc(seq: str) -> float:
@@ -136,7 +121,7 @@ def main() -> int:
                     score = (members, -seed_hits, -abs(gc_pct - 40), -start)
                     candidates.append((score, start, wlen, gc_pct, members, window, seed_hits))
                 candidates.sort(reverse=True, key=lambda x: x[0])
-                for score, start, length, gc_pct, members, window, seed_hits in candidates[:5]:
+                for score, start, length, gc_pct, members, window, seed_hits in candidates:
                     rows.append({
                         "locus": locus,
                         "primary_id": primary_id,
@@ -157,16 +142,11 @@ def main() -> int:
         w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
         w.writeheader()
         w.writerows(rows)
-    strict = [r for r in rows if r["seed_16mer_hits"] == 0]
-    strict_out = out.with_name(out.stem + "-strict" + out.suffix)
-    with open(strict_out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
-        w.writeheader()
-        w.writerows(strict)
-    print(f"wrote {out} ({len(rows)} rows) and {strict_out} ({len(strict)} rows)")
-    for row in strict:
+    print(f"wrote {out} ({len(rows)} rows)")
+    ranked = sorted(rows, key=lambda r: (-int(r["isoforms_containing_window"].split("/")[0]), int(r["seed_16mer_hits"]), abs(float(r["gc_percent"]) - 40), int(r["start_0based"])))
+    for row in ranked[:10]:
         if row["contains_all_isoforms"] == "yes":
-            print(f"{row['locus']:14} {row['strand']} {row['length_nt']}nt {row['start_0based']}-{row['end_0based_exclusive']} GC={row['gc_percent']} all_isoforms")
+            print(f"{row['locus']:14} {row['strand']} {row['length_nt']}nt {row['start_0based']}-{row['end_0based_exclusive']} GC={row['gc_percent']} seed16={row['seed_16mer_hits']} all_isoforms")
     return 0
 
 
