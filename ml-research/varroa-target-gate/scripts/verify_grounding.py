@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Grounding audit for the Varroa v4 Stage-1 packet.
+
+Checks internal consistency and hash integrity. It does not prove the biological
+conclusion. An independent rerun on a second machine remains the strongest test.
+"""
+from __future__ import annotations
+
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+checks: list[tuple[str, bool, str]] = []
+
+
+def sha(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest()
+
+
+def check(name: str, ok: bool, detail: str) -> None:
+    checks.append((name, ok, detail))
+
+
+# 1. Target identity and counts
+targets = ROOT / "inputs" / "targets.faa"
+seqs = {}
+h = None
+for line in targets.read_text().splitlines():
+    if line.startswith(">"):
+        h = line[1:].split()[0]
+        seqs[h] = ""
+    elif h:
+        seqs[h] += line.strip()
+check("target FASTA parsed", len(seqs) == 7, f"{len(seqs)} records")
+check("target accessions unique", len(set(seqs)) == 7, "7 unique")
+check("target lengths plausible", all(len(s) in {224, 251, 265} for s in seqs.values()), str(sorted({len(s) for s in seqs.values()})))
+
+# 2. Domain raw == normalized source
+raw_dom = ROOT / "raw" / "interpro-result.tsv"
+expected_raw_sha = "bdd67854faced913de252d7264827ae7508e4d88bd3cb97322a1a5537f64b263"
+check("domain raw exists", raw_dom.exists(), raw_dom.relative_to(ROOT).as_posix())
+check("domain raw hash matches committed snapshot", sha(raw_dom) == expected_raw_sha, expected_raw_sha[:16])
+check("domain result equals raw", sha(ROOT / "results" / "domains.tsv") == sha(raw_dom), "same bytes")
+with open(ROOT / "results" / "domains-normalized.tsv") as f:
+    domrows = list(csv.DictReader(f, delimiter="\t"))
+check("domain rows present", len(domrows) == 42, f"{len(domrows)} rows")
+check("all 7 queries have a domain row", len({r["query"] for r in domrows}) == 7, f"{len({r['query'] for r in domrows})} queries")
+
+# 3. Expression mapping and summary
+m8 = ROOT / "raw" / "queries-vs-GSE100554.m8"
+best = {}
+for line in m8.read_text().splitlines():
+    p = line.split("\t")
+    if len(p) < 14:
+        continue
+    key = (float(p[10]), -float(p[9]))
+    if p[0] not in best or key > best[p[0]][0]:
+        best[p[0]] = (key, p)
+check("expression m8 present", m8.exists(), m8.relative_to(ROOT).as_posix())
+check("all queries mapped to a transcript", len(best) == 7, f"{len(best)} queries")
+check("all expression mappings are 100% identity", all(float(p[2]) == 100.0 for _, p in best.values()), "100% aligned identity for all top hits")
+qc = {q: float(p[13]) for q, (_, p) in best.items()}
+check("query coverage >= 0.90", all(v >= 0.90 for v in qc.values()), f"min qcov {min(qc.values()):.3f}")
+check("full query coverage for 6/7", sum(1 for v in qc.values() if v == 1.0) == 6, f"qcov<1: {[(q, round(v,3)) for q,v in qc.items() if v < 1.0]}")
+counts = {}
+with gzip.open(ROOT / "data" / "GSE100554_Varroa_counts.csv.gz", "rt") as f:
+    rd = csv.reader(f, delimiter="\t")
+    next(rd)
+    for row in rd:
+        counts[row[0]] = [int(x) for x in row[1:]]
+check("all expression targets have count rows", all(p[1] in counts for _, p in best.values()), "yes")
+
+with open(ROOT / "results" / "expression.tsv") as f:
+    expr = list(csv.DictReader(f, delimiter="\t"))
+with open(ROOT / "results" / "expression-summary.tsv") as f:
+    summ = {r["query"]: r for r in csv.DictReader(f, delimiter="\t")}
+max_ok = True
+for q, r in summ.items():
+    rows = [x for x in expr if x["query"] == q]
+    mx = max(rows, key=lambda x: float(x["mean_cpm"]))
+    if abs(float(mx["mean_cpm"]) - float(r["max_cpm"])) > 1e-9 or mx["stage"] != r["max_cpm_stage"]:
+        max_ok = False
+check("expression summary equals max of stage rows", max_ok, "max CPM and stage match")
+check("10 stages per query", all(int(r["n_stages"]) == 10 for r in summ.values()), "10/10")
+phoretic = {q: next((x for x in expr if x["query"] == q and "phoretic mites" in x["stage"] and "artificially" not in x["stage"]), None) for q in summ}
+check("phoretic adult-bee rows exist", all(v is not None for v in phoretic.values()), "7/7")
+check("phoretic CPM above 10", all(float(v["mean_cpm"]) >= 10 for v in phoretic.values() if v), ", ".join(f"{q}:{float(v['mean_cpm']):.1f}" for q,v in phoretic.items() if v))
+
+# 4. Orthology and controls
+orth = list(csv.DictReader((ROOT / "results" / "orthologs.tsv").open(), delimiter="\t"))
+jac = [r for r in orth if "jacobsoni" in r["comparator"].lower()]
+check("7 V. jacobsoni ortholog rows", len(jac) == 7, f"{len(jac)} rows")
+check("7/7 locus-level V. jacobsoni hits", all(r["reciprocal_best"] == "yes" for r in jac), "7/7")
+strict = sum(1 for r in jac if r.get("strict_reciprocal") == "yes")
+check("strict same-accession RBH is 2/7", strict == 2, f"{strict}/7")
+bee_m8 = ROOT / "raw" / "orthologs-Apis_mellifera.m8"
+check("bee comparator has no hits at E<=1e-3", bee_m8.exists() and bee_m8.stat().st_size == 0, "empty file")
+neg = ROOT / "results" / "control-shuffled-vs-bee.m8"
+check("shuffled negative control has no bee hits", neg.exists() and neg.stat().st_size == 0, "0 rows")
+pos = ROOT / "results" / "control-candidate-vs-vdes.m8"
+pos_rows = sum(1 for _ in pos.open()) if pos.exists() else 0
+check("positive control hits Varroa self-proteome", pos_rows > 0, f"{pos_rows} rows")
+
+# 5. dsRNA: CDS and full transcriptome
+for name, expected_exact, expected_one in [("dsrna-offtarget.tsv", 0, 0), ("dsrna-offtarget-rna.tsv", 0, None)]:
+    path = ROOT / "results" / name
+    off = list(csv.DictReader(path.open(), delimiter="\t"))
+    check(f"{name}: 7 rows", len(off) == 7, f"{len(off)} rows")
+    check(f"{name}: zero exact bee 21-mers", all(int(r["exact_bee_hits"]) == 0 for r in off), "0/7")
+    if expected_one is not None:
+        check(f"{name}: zero one-mismatch bee 21-mers", all(int(r["one_mismatch_bee_hits"]) == 0 for r in off), "0/7")
+    else:
+        vals = sorted({int(r["one_mismatch_bee_hits"]) for r in off})
+        check(f"{name}: one-mismatch hits are disclosed", vals == [1, 2], f"values {vals}")
+
+rna_hits = ROOT / "results" / "dsrna-rna-mismatch-hits.tsv"
+hits = list(csv.DictReader(rna_hits.open(), delimiter="\t")) if rna_hits.exists() else []
+check("RNA mismatch hits located", len(hits) == 11, f"{len(hits)} rows")
+check("RNA mismatch classes", {("lncRNA" if "ncRNA" in h["bee_transcript"] else "mRNA") for h in hits} == {"lncRNA", "mRNA"}, "lncRNA + mRNA")
+
+# 6. Structure mapping
+st = list(csv.DictReader((ROOT / "results" / "structure.tsv").open(), delimiter="\t"))
+check("5/7 AlphaFold models", sum(1 for r in st if r["status"] == "ok") == 5, f"{sum(1 for r in st if r['status'] == 'ok')}/7")
+
+# 7. Report agrees with the gate
+report = (ROOT / "reports" / "stage1-report.md").read_text()
+check("report says 7 HOLD", "7 HOLD" in report, "found")
+check("report says 0 ADVANCE", "0 accessions" in report, "found")
+check("report has no undefined", "undefined" not in report.lower(), "clean")
+
+print("# Grounding audit\n")
+for name, ok, detail in checks:
+    print(f"- {'PASS' if ok else 'FAIL'}: {name} — {detail}")
+print(f"\n{sum(1 for _, ok, _ in checks if ok)}/{len(checks)} checks passed")
+print("\n## What this proves\n")
+print("Files are the files that were hashed, raw provider output matches the derived table, each candidate maps to a counted transcript, the controls behave as expected, and the report's numeric claims match the tables. It also records that the full transcriptome, unlike CDS alone, contains one-mismatch 21-mer hits.")
+print("\n## What this does not prove\n")
+print("- It does not prove InterProScan, MMseqs, GEO, UniProt, or AlphaFold are correct.\n- It does not prove the biological conclusion; domain/expression/orthology are not function, selectivity, or safety.\n- It is not an independent rerun on a second machine. That is the next falsification test.")

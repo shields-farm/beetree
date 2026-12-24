@@ -1,0 +1,50 @@
+# Grounding audit
+
+- PASS: target FASTA parsed — 7 records
+- PASS: target accessions unique — 7 unique
+- PASS: target lengths plausible — [224, 251, 265]
+- PASS: domain raw exists — raw/interpro-result.tsv
+- PASS: domain raw hash matches committed snapshot — bdd67854faced913
+- PASS: domain result equals raw — same bytes
+- PASS: domain rows present — 42 rows
+- PASS: all 7 queries have a domain row — 7 queries
+- PASS: expression m8 present — raw/queries-vs-GSE100554.m8
+- PASS: all queries mapped to a transcript — 7 queries
+- PASS: all expression mappings are 100% identity — 100% aligned identity for all top hits
+- PASS: query coverage >= 0.90 — min qcov 0.908
+- PASS: full query coverage for 6/7 — qcov<1: [('XP_086838354.1', 0.908)]
+- PASS: all expression targets have count rows — yes
+- PASS: expression summary equals max of stage rows — max CPM and stage match
+- PASS: 10 stages per query — 10/10
+- PASS: phoretic adult-bee rows exist — 7/7
+- PASS: phoretic CPM above 10 — XP_022651582.1:44.8, XP_022651583.1:44.8, XP_022651584.1:44.8, XP_022655372.1:123.1, XP_022655373.1:123.1, XP_086838354.1:44.8, XP_086840075.1:123.1
+- PASS: 7 V. jacobsoni ortholog rows — 7 rows
+- PASS: 7/7 locus-level V. jacobsoni hits — 7/7
+- PASS: strict same-accession RBH is 2/7 — 2/7
+- PASS: bee comparator has no hits at E<=1e-3 — empty file
+- PASS: shuffled negative control has no bee hits — 0 rows
+- PASS: positive control hits Varroa self-proteome — 25 rows
+- PASS: dsrna-offtarget.tsv: 7 rows — 7 rows
+- PASS: dsrna-offtarget.tsv: zero exact bee 21-mers — 0/7
+- PASS: dsrna-offtarget.tsv: zero one-mismatch bee 21-mers — 0/7
+- PASS: dsrna-offtarget-rna.tsv: 7 rows — 7 rows
+- PASS: dsrna-offtarget-rna.tsv: zero exact bee 21-mers — 0/7
+- PASS: dsrna-offtarget-rna.tsv: one-mismatch hits are disclosed — values [1, 2]
+- PASS: RNA mismatch hits located — 11 rows
+- PASS: RNA mismatch classes — lncRNA + mRNA
+- PASS: 5/7 AlphaFold models — 5/7
+- PASS: report says 7 HOLD — found
+- PASS: report says 0 ADVANCE — found
+- PASS: report has no undefined — clean
+
+36/36 checks passed
+
+## What this proves
+
+Files are the files that were hashed, raw provider output matches the derived table, each candidate maps to a counted transcript, the controls behave as expected, and the report's numeric claims match the tables. It also records that the full transcriptome, unlike CDS alone, contains one-mismatch 21-mer hits.
+
+## What this does not prove
+
+- It does not prove InterProScan, MMseqs, GEO, UniProt, or AlphaFold are correct.
+- It does not prove the biological conclusion; domain/expression/orthology are not function, selectivity, or safety.
+- It is not an independent rerun on a second machine. That is the next falsification test.

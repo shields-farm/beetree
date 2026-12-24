@@ -1,0 +1,4 @@
+# Preserve provider-generated evidence byte-for-byte. The audit checks SHA-256,
+# so whitespace normalization would make the snapshot lie.
+raw/** -whitespace
+results/** -whitespace
