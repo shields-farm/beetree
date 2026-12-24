@@ -1,6 +1,6 @@
 # varroa-v4-stage1 — Stage 1 evidence report
 
-**One-line decision:** 0 accessions across 2 candidate genes advance to Stage 2; 7 HOLD, 0 REJECT. The 7 accessions are 2 loci, not 7 independent targets.
+**One-line decision:** 0 accessions across 2 candidate genes advance to Stage 2 as a whole-CDS design; 7 HOLD, 0 REJECT. The 7 accessions are 2 loci, not 7 independent targets. Designed 250–372-nt trigger windows that pass the same seed-level screen appear to exist and are listed in `results/trigger-windows.tsv`; that is a Stage-1.5 design lead, not a Stage-2 pass.
 
 This is a computational kill filter, not a target validation. It can only reject or prioritize; it cannot show safety, selectivity, or function.
 
@@ -27,6 +27,27 @@ A second medium-effort Carbon pass (`reviews/stage1-carbon-review-v3.md`) reache
 ## Known RNAi positive control
 
 Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). Both strands of the disclosed duplex return **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome. The control also runs a bee 40-nt spike-in: it detects 20 exact hits and 20 one-mismatch hits on each strand, so the 0/0 result is not an artifact of a silently broken screen. This is a positive control for the off-target *matcher*: the screen can clear a real, sequence-specific 372-nt RNAi trigger. It is **not** evidence that a whole gene CDS should pass the gate, and it is not an efficacy comparison. Whole-candidate-CDS scans are a different, stricter design unit than a designed 250–400-nt trigger.
+
+## Designed-trigger feasibility (not a Stage-2 pass)
+
+Whole-CDS scanning is stricter than the design problem. `scripts/find_trigger_windows.py` scans each locus on both strands for 250/300/350/372-nt windows whose every 21-mer has zero exact and zero one-mismatch bee-transcriptome hits, with GC in 35–55%, and checks that the window is present exactly in every isoform in that locus.
+
+Representative clean 372-nt windows present in all locus isoforms (0-based coordinates, primary RefSeq CDS):
+
+| Locus | Strand | Window | GC | All isoforms |
+|---|---|---:|---:|---|
+| GST kappa | + | 25–397 | 46.0% | yes |
+| GST kappa | - | 63–435 | 45.2% | yes |
+| esterase | + | 422–794 | 47.6% | yes |
+| esterase | - | 409–781 | 51.1% | yes |
+
+These are computational feasibility windows only. They have not been tested for Dicer processing, RISC loading, allele coverage across field mite populations, or bee safety at realistic dose. They justify a trigger-design step, not progression to in-hive work.
+
+## Seed-aware reading of the mismatch hits
+
+`results/dsrna-rna-mismatch-hits-seed.tsv` annotates the same 11 one-mismatch hits in guide-strand coordinates. The 8 GST-kappa hits fall at guide positions 4–5, inside the canonical 5′ seed. The 3 esterase hits fall at guide position 17, in the 3′ half. These are still not siRNA-safety calls; the annotation is there so a reviewer can see whether a hit threatens the seed rather than silently equating all 1-mismatch positions.
+
+`clean_windows` in the old dsRNA tables counts individual GC-filtered 21-mers, not 250-nt trigger windows. Use `results/trigger-windows.tsv` for window-level feasibility.
 
 ## What each gate means
 
@@ -137,7 +158,10 @@ Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destr
 - `results/orthologs.tsv` — reciprocal best hits
 - `results/structure.tsv` — AlphaFold DB model metadata
 - `results/dsrna-offtarget-rna.tsv` — 21-mer screen against full bee transcriptome
-- `results/dsrna-candidate-windows-rna.tsv` — clean candidate windows
+- `results/dsrna-candidate-windows-rna.tsv` — clean candidate 21-mers (not full trigger windows)
+- `results/trigger-windows.tsv` — 250–372-nt trigger feasibility windows
+- `results/dsrna-rna-mismatch-hits-seed.tsv` — seed-oriented annotation of the 11 one-mismatch hits
+- `RUN_MANIFEST.md` — commands, provenance, review artifacts
 - `MANIFEST.sha256` — hashes for every committed data, script, report, and control file
 - `controls/vadescana/` — disclosed Norroa/vadescana control and `results/vadescana-control.provenance.json`
 - `scripts/verify_grounding.py` — internal consistency audit

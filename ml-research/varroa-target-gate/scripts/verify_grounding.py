@@ -132,7 +132,36 @@ hits = list(csv.DictReader(rna_hits.open(), delimiter="\t")) if rna_hits.exists(
 check("RNA mismatch hits located", len(hits) == 11, f"{len(hits)} rows")
 check("RNA mismatch classes", {("lncRNA" if "ncRNA" in h["bee_transcript"] else "mRNA") for h in hits} == {"lncRNA", "mRNA"}, "lncRNA + mRNA")
 
-# 6. Positive control: known vadescana active sequence
+# 6b. Manifest self-check
+manifest = ROOT / "MANIFEST.sha256"
+if manifest.exists():
+    manifest_ok = True
+    for line in manifest.read_text().splitlines():
+        if not line.strip():
+            continue
+        digest, rel = line.split(maxsplit=1)
+        path = ROOT / rel.strip()
+        if not path.exists() or sha(path) != digest:
+            manifest_ok = False
+            break
+    check("MANIFEST.sha256 hashes match committed files", manifest_ok, "all listed files hash-match")
+else:
+    check("MANIFEST.sha256 hashes match committed files", False, "missing MANIFEST.sha256")
+
+# 6c. Trigger-window feasibility
+windows_path = ROOT / "results" / "trigger-windows.tsv"
+windows = list(csv.DictReader(windows_path.open(), delimiter="\t")) if windows_path.exists() else []
+check("trigger windows table exists", bool(windows), f"{len(windows)} rows")
+check("trigger windows cover both loci", {r["locus"] for r in windows} == {"GST_kappa_locus", "esterase_locus"}, ",".join(sorted({r["locus"] for r in windows})))
+check("372-nt windows present in all isoforms", all(any(r["length_nt"] == "372" and r["contains_all_isoforms"] == "yes" for r in windows if r["locus"] == locus) for locus in {"GST_kappa_locus", "esterase_locus"}), "both loci")
+
+seed_path = ROOT / "results" / "dsrna-rna-mismatch-hits-seed.tsv"
+seed_rows = list(csv.DictReader(seed_path.open(), delimiter="\t")) if seed_path.exists() else []
+check("seed-annotated mismatch rows", len(seed_rows) == 11, f"{len(seed_rows)} rows")
+check("GST hits are seed-region mismatches", sum(r["guide_region"] == "seed" for r in seed_rows) == 8, "8 seed")
+check("esterase hits are 3-prime mismatches", sum(r["guide_region"] == "3p_half" for r in seed_rows) == 3, "3 3p_half")
+
+# 7. Positive control: known vadescana active sequence
 vc_path = ROOT / "results" / "vadescana-control.tsv"
 vc = list(csv.DictReader(vc_path.open(), delimiter="\t")) if vc_path.exists() else []
 check("vadescana control rows", len(vc) == 2, f"{len(vc)} rows")
