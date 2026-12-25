@@ -36,6 +36,16 @@
 - PASS: dsrna-offtarget-rna.tsv: one-mismatch hits are disclosed — values [1, 2]
 - PASS: RNA mismatch hits located — 11 rows
 - PASS: RNA mismatch classes — lncRNA + mRNA
+- PASS: MANIFEST.sha256 hashes match committed files — all listed files hash-match
+- PASS: trigger windows table exists — 40 rows
+- PASS: trigger windows cover both loci — GST_kappa_locus,esterase_locus
+- PASS: 372-nt windows present in all isoforms — both loci
+- PASS: strict trigger windows exist — 5 rows
+- PASS: strict trigger windows have zero 16-mer seed/cleavage hits — 0/all
+- PASS: all listed trigger windows are duplex-clean and GC-valid — 40/40
+- PASS: seed-annotated mismatch rows — 11 rows
+- PASS: GST hits are seed-region mismatches — 8 seed
+- PASS: esterase hits are 3-prime mismatches — 3 3p_half
 - PASS: vadescana control rows — 2 rows
 - PASS: vadescana control bee set is large — both >10M
 - PASS: vadescana control exact spike detected — 20/20
@@ -50,7 +60,7 @@
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-49/49 checks passed
+59/59 checks passed
 
 ## What this proves
 
