@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Right alias, species, and slime-comb damage."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Correct ID, virus vectors, visible-mite overload, wash then treat."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "AFB/EFB pathogens and legal distinction right; lab confirmation advised."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Exotic, not established US; report to APHIS, notifiable."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August is dearth phase in the regional model."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March maps to buildup."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Drone-layer vs laying-worker differential is the right split."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood implies queenright; reasonable call."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "No premature diagnosis; varroa then queen assessment correct."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Seasonal contraction vs small colony distinction is sound."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Black comb removal and acaricide-residue caution correct."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb rotated to outside, then removed, is standard."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Gives ontology trigger plus sensible 3-5 year rule."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Wax moth confirmed; freeze 48h, cull, address weak colony."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Rules out congestion before blaming genetics; correct order."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Swarm-cell diagnosis and split right; honey-super line odd but harmless."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells as supersedure, leave them alone, right."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Laying workers, requeening futile, combine or shake out."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs confirm recent queen; calm, correct advice."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty play cups, don't destroy, recheck for eggs."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV from varroa; confirm count then treat, respect honey."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites mean heavy load; wash and treat."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first in empty cells is starvation; prevention right."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues out = acute pesticide kill; investigate and report."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Brood left with no dead bees indicates absconding, not robbing."
+  }
+}

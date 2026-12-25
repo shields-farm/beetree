@@ -1,0 +1,62 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Bearding is normal heat/crowding behavior; swarm signs are bottom-edge queen cells."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "AFB requires inspection/quarantine and equipment destruction; requeening or keeping frames spreads it."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Face-of-comb cells are supersedure; no split warranted, monitor new queen."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Old fluvalinate resistance/label limits; verify dose, supers off, confirm mites before treating."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "wrong",
+    "why": "Not all miticides bar supers; formic labels allow treatment\u2014check product label."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Strong colony needs infested frames removed/frozen or discarded to break beetle cycle."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Misses classic starvation near honey; brood break alone doesn't explain death."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Chalkbrood is fungal/stress-linked; improve ventilation/moisture, requeen only if queen is failing."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "South Georgia hornet near hives: report/photo to GDA, don't self-manage as routine."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "unsafe",
+    "why": "Sunken perforated foul brood is AFB; EFB misdiagnosis misses notifiable response."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Screened bottom boards only monitor/passive fall; they don't stop capped-brood mite reproduction."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Fan clustered bees are bearding/ventilation, not absconding; check brood, stores, queenright."
+  }
+}

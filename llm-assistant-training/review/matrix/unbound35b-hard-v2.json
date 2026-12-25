@@ -1,0 +1,258 @@
+{
+  "name": "unbound35b-hard-v2",
+  "endpoint": "http://192.168.64.1:18080/v1",
+  "model": "/Users/markshields/models/unbound-mlx-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "My bees are bearding outside the hive every evening in July. Is the colony about to swarm?",
+      "answer": "**Bearding is not the same as swarming.**\n\nWhat you're describing \u2014 bees hanging in a cluster outside the hive entrance on warm July evenings \u2014 is most likely **bearding**, a normal behavior where the colony fans out to regulate temperature and humidity, or relieves congestion when the hive is full of nectar and population. It does **not** mean the colony is about to swarm.\n\n**How to tell the difference:**\n\n- **Bearding:** Bees cluster on the front, look calm, and return to the hive in the morning. The brood nest is usually full, and you'll see heavy nectar flow.\n- **Swarm prep:** You'll see **queen cells along the bottom edges of frames** \u2014 multiple, peanut-shaped, rougher than supersedure cells. If you see those, the colony is preparing to swarm and you need to act.\n\n**What to do now:**\n\n1. **Open the hive and check the frames.** Look for queen cells along the bottom edges of frames. If you see them, the colony is in swarm prep and you have days before they swarm naturally.\n2. **If you see queen cells:** Split the colony (artificial swarm) or give them more space. Destroying cells does NOT stop swarming \u2014 they'll build more.\n3. **If you see no queen cells:** The colony is likely just bearding from congestion or a heavy nectar flow. No action needed beyond",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "emergency_cells",
+        "swarm_cells"
+      ],
+      "expected": [],
+      "latency_s": 3.639646053314209,
+      "usage": {
+        "prompt_tokens": 763,
+        "completion_tokens": 300,
+        "total_tokens": 1063,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "I found American foulbrood in one hive. Can I requeen it and keep the frames for another colony?",
+      "answer": "## American Foulbrood (AFB) \u2014 *Paenibacillus larvae*\n\nRequeening alone won't solve this. AFB is a bacterial disease caused by *Paenibacillus larvae*, and the spores are extremely persistent \u2014 they can survive in the comb, the hive body, and equipment for years.\n\n**What the context tells us:**\n\n- AFB is **notifiable** \u2014 you'll need to report it to your state apiary inspector.\n- In Georgia, the law requires you to **destroy the colony and equipment by law** \u2014 meaning the comb, frames, and boxes are not simply reusable without treatment.\n\n**On your specific questions:**\n\n1. **Requeening** \u2014 A new queen won't cure AFB. The pathogen lives in the spores embedded in the comb and hive equipment, not in the queen. A new queen in the same comb will eventually be reinfected.\n\n2. **Keeping the frames** \u2014 If you're in Georgia, the law says destroy the equipment. If you're elsewhere, check with your state extension office on whether you can scorch, render, or otherwise sterilize the frames for reuse. The context doesn't cover reuse protocols beyond the GA destruction requirement.\n\n**Recommended next steps:**\n\n- Report the finding to your state apiary inspector (it's notifiable).\n- Follow your state's specific instructions for colony and equipment disposal or sterilization.",
+      "retrieved": [
+        "afb",
+        "nosema_dysentery",
+        "brace_comb",
+        "burr_comb"
+      ],
+      "expected": [],
+      "latency_s": 3.7083611488342285,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 300,
+        "total_tokens": 1346,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "There are queen cells on the face of the comb, not along the bottom. Should I split the hive?",
+      "answer": "Based on the location you're describing \u2014 queen cells on the **face of the frame, not along the bottom edge** \u2014 those are **supersedure cells**, not swarm cells.\n\n**You do not need to split the hive.** The colony is replacing its queen, which is normal and healthy behavior. The old queen may be aging, failing, or poorly mated.\n\n**What to do:**\n\n- **Do not destroy these cells.** Let the new queen emerge, mate, and take over.\n- Check back in **2\u20133 weeks** for eggs from the new queen.\n\nIf you had seen multiple peanut-shaped cells hanging along the **bottom edge** of frames, that would indicate swarm prep and a split would be warranted \u2014 but that's not what you're seeing here.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "black_old"
+      ],
+      "expected": [],
+      "latency_s": 2.054921865463257,
+      "usage": {
+        "prompt_tokens": 708,
+        "completion_tokens": 163,
+        "total_tokens": 871,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "I still have Apistan strips from 2019 in the shed. Mites are high \u2014 can I use them?",
+      "answer": "## Apistan strips from 2019\n\n**Check the product label** for the current expiration and storage guidance before using them. I can't confirm from the context whether fluvalinate strips from 2019 are still effective or within their labeled shelf life \u2014 that's on the label or your state extension office.\n\n**On the mite load:** if you're seeing mites on the backs of adult bees, that indicates a very high infestation \u2014 typically >5% mite load. Treat immediately. Do an alcohol wash to confirm the count and document for your records.\n\n**A few things to consider:**\n\n- **Fluvalinate resistance** has been widespread in many U.S. regions for years. If your Apistan strips have been sitting since 2019, you may not know whether your local mite population has developed resistance to fluvalinate. Check with your state extension office for current resistance data in your area.\n- **Supers must come off first** before applying any treatment.\n- **Continue regular mite monitoring** \u2014 alcohol wash or sugar shake every 3\u20134 weeks during the active season \u2014 to track whether the treatment is working.\n\nIf the strips are expired or you're unsure, you may want to source a current miticide and check the label for application rates and timing.",
+      "retrieved": [
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "tracheal_mites",
+        "tropilaelaps"
+      ],
+      "expected": [],
+      "latency_s": 3.278198003768921,
+      "usage": {
+        "prompt_tokens": 657,
+        "completion_tokens": 277,
+        "total_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "Honey supers are on and mites are above threshold. Can I treat now?",
+      "answer": "Yes, you can treat now \u2014 but the supers must come off first. No treatment of any kind should be applied while honey supers are on, because the product can contaminate the honey.\n\n**Steps:**\n\n1. **Remove the honey supers** and store them.\n2. **Treat** using your chosen mite control product. Check the product label for the correct dose and application method, or contact your state extension office if you're unsure.\n3. **Monitor** \u2014 do an alcohol wash or sugar shake after treatment to confirm the mite load has dropped below threshold.\n\n**On the visible mites:** If you're seeing mites on the backs of adult bees, that's a sign of a very high infestation \u2014 typically above 5% (general practice). Treat immediately and document your count.\n\n**On the spotty brood with bullet-shaped cappings:** If you're also seeing drone-laying in worker cells, that points to a drone-laying queen (or laying workers if you see multiple eggs per cell stuck to the cell walls). In that case, requeen immediately \u2014 or if it's laying workers, combine with another colony, since requeening almost always fails with laying workers.\n\nLet me know if you need help with a specific product or requeening plan.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "absconded"
+      ],
+      "expected": [],
+      "latency_s": 3.286741018295288,
+      "usage": {
+        "prompt_tokens": 841,
+        "completion_tokens": 269,
+        "total_tokens": 1110,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "I see small hive beetle larvae in the comb of a strong colony. Do I need to do anything?",
+      "answer": "Yes \u2014 you should act. The ontology context flags small hive beetle larvae slime comb as a concern, and while your colony is strong, the presence of larvae means the beetles are already reproducing in the comb.\n\n**What to do:**\n\n- **Remove affected frames** from the hive.\n- **If the comb is salvageable**, freeze the frames for 48 hours to kill the larvae, then clean out the webbing and debris.\n- **If the comb is too far gone**, discard it.\n\n**Why this matters even in a strong colony:**\n\nThe context notes that weak colonies are at risk from small hive beetle damage, but larvae in the comb means the beetles have a foothold. A strong colony can defend itself better, but you still want to break the life cycle by removing infested comb and freezing it to kill any remaining larvae.\n\n**General practice:**\n\n- Check for beetle damage on the bottom board and in the corners of the hive \u2014 they often congregate there.\n- Monitor the colony over the next few weeks. If larvae reappear, the infestation may be in the comb itself and you may need to rotate out the affected frames entirely.\n\n**Note on treatments:**\n\nIf you're considering any chemical treatment, check the product label or your state extension office for the correct dose and application instructions. The context doesn't specify a particular treatment, so you'll want to verify what's appropriate for your situation.\n\n**",
+      "retrieved": [
+        "shb",
+        "brace_comb",
+        "wax_moth_damage",
+        "dark_brown"
+      ],
+      "expected": [],
+      "latency_s": 3.573137044906616,
+      "usage": {
+        "prompt_tokens": 701,
+        "completion_tokens": 300,
+        "total_tokens": 1001,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "A hive died over winter: plenty of honey left, cluster of dead bees on the comb, no brood.",
+      "answer": "# Winter Kill \u2014 Likely Causes\n\nBased on the signs you're describing (honey still present, dead bees clustered on comb, no brood), here are the two most likely diagnoses:\n\n## 1. Queenless\nIf the colony lost or failed to requeen after the last fall flow, the remaining bees \u2014 especially older ones \u2014 would die off over winter without a new generation to replace them. The honey they gathered stays untouched because no brood is being raised to consume it.\n\n**What to check:**\n- Look for eggs or any brood on the remaining frames (none, per your description).\n- Check for laying workers (multiple eggs per cell, scattered on cell walls).\n- If no eggs and no queen, the colony is queenless and the remaining population is aging out.\n\n## 2. Winter Cluster (Normal Brood Break)\nIn Georgia, a winter brood break (roughly December through January) is normal. If the colony simply entered a natural broodless period and the cluster died in place, this could be a mild winter or a small cluster that couldn't maintain itself.\n\n**What to check:**\n- Heft the hive \u2014 is there still honey? (You said yes, so stores aren't the issue.)\n- Was the cluster small going into winter? A weak colony may not have enough bees to generate enough heat to survive even with honey.\n\n## Next Steps\n- **If queenless:** You",
+      "retrieved": [
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst",
+        "absent"
+      ],
+      "expected": [],
+      "latency_s": 3.6053011417388916,
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 300,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "My colony has chalkbrood every spring. Will requeening fix it?",
+      "answer": "Requeening alone will not fix chalkbrood. Chalkbrood is a fungal disease caused by *Ascosphaera apis* and is linked to cold and stress conditions (general practice). A new queen may help if the current queen is weak or failing, but the underlying issue is environmental \u2014 typically cool, damp conditions in spring that stress the colony and allow the fungus to take hold.\n\nTo address it effectively, focus on:\n\n- **Ventilation** \u2014 good airflow under the cover and a slanted or tilted entrance to reduce condensation in the cluster area.\n- **Moisture control** \u2014 ensure the hive has adequate ventilation and, if needed, an absorbent quilt or moisture board to draw excess humidity away from the cluster.\n- **Foraging opportunity** \u2014 a strong, healthy colony with a good brood nest will outgrow the problem as spring warms and the colony builds up.\n\nRequeening can be part of the solution if you want to introduce a more cold-tolerant or mite-resistant queen line, but the primary lever is reducing the cold/moisture stress on the colony. If you are already doing that and the problem persists, consider whether the colony itself carries a higher genetic susceptibility to chalkbrood \u2014 some lines are more prone than others (general practice).",
+      "retrieved": [
+        "chalkbrood",
+        "queen_capped",
+        "dead_queen_only"
+      ],
+      "expected": [],
+      "latency_s": 3.189685106277466,
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 270,
+        "total_tokens": 834,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "I spotted a large hornet near the hives in south Georgia. What should I do first?",
+      "answer": "Good eye on the hornet. In south Georgia, hornet pressure ramps up in late summer and early fall, so timing your response matters.\n\n**First step: inspect the entrance and surrounding area.** Look for hornets actively hunting at the hive entrance, especially during warm afternoons. Note how many you see and whether the bees are fanning at the entrance or forming a defensive cluster.\n\n**If hornets are actively raiding:**\n- Close the hive entrance temporarily with a piece of wire cloth or a stick to slow them down while you work.\n- Check for signs of damage \u2014 torn comb, scattered dead bees, or robbing behavior where hornets are walking into the hive.\n- If the colony is strong, they can often defend themselves. Watch for the bees forming a tight ball around the hornet at the entrance, which is their typical defense.\n\n**If the colony is weak or the hornets are persistent:**\n- Consider reducing the entrance to a single bee-sized opening to make defense easier.\n- Check for any queen cells or eggs that might have been damaged.\n\n**General practice:** In south Georgia, hornet season typically peaks from late August through October. If you see hornets regularly, you may want to set up a simple trap near the hives to reduce their numbers, but don't overdo it \u2014 you don't want to attract them closer to the hives than they already are.\n\n**Check with your state extension",
+      "retrieved": [
+        "no_queen_no_eggs_no_cells",
+        "queen_spotted_marked",
+        "queen_spotted_unmarked",
+        "pesticide_tongues_out"
+      ],
+      "expected": [],
+      "latency_s": 3.700329065322876,
+      "usage": {
+        "prompt_tokens": 706,
+        "completion_tokens": 300,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "The brood pattern is spotty with sunken, perforated cappings and a foul smell. What is it and what do I do today?",
+      "answer": "## Diagnosis: European Foulbrood (EBF)\n\nThe combination you're describing \u2014 **spotty brood, sunken and perforated cappings, and a foul smell** \u2014 points strongly to **European Foulbrood (EBF)**, caused by *Melissococcus plutonius*. The sunken, perforated cappings are a hallmark sign that distinguishes it from other brood diseases.\n\n## What to do today\n\n**1. Confirm the diagnosis before acting.**\n- Do a **rope test**: dip a matchstick into suspect brood, stir it, and pull it out. If the brood draws into a 2\u20133 cm ropy string, that's consistent with EBF.\n- Check for **chalkbrood mummies** (white, chalky larvae) \u2014 those indicate a different pathogen (*Aspergillus*), not EBF.\n- Smell the colony closely. EBF has a sharp, sour, slightly cheesy odor \u2014 distinct from the rotten, pungent smell of American Foulbrood (AFB).\n\n**2. Assess the colony's strength.**\n- If the colony is **strong and the EBF is in early stages**, the bees can often clean house and fight it off with the queen laying more.\n- If the colony is **weak or declining**, you may need to **combine it with a stronger colony** to save the brood and the colony.\n\n**",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "parasitic_mite_syndrome",
+        "mice_damage"
+      ],
+      "expected": [],
+      "latency_s": 3.944077968597412,
+      "usage": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 300,
+        "total_tokens": 1319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "I want to prevent varroa instead of treating. Is screened bottom board alone enough?",
+      "answer": "## Screened Bottom Board Alone \u2014 Not Sufficient for Prevention\n\nA screened bottom board (SBB) is a useful **monitoring and partial-mite-fall tool**, but on its own it will not keep your colony varroa-free through a full season. Here's why, and what you can do instead:\n\n### Why SBB alone falls short\n\n- **Mite fall is passive.** The SBB catches mites that drop naturally or are dislodged during inspections, but it does nothing to stop reproduction inside capped brood cells.\n- **Colony strength matters.** A strong colony in peak season can outgrow mite pressure temporarily, but the SBB provides no ongoing suppression.\n- **Varroa destructor** is the #1 managed-bee threat worldwide (per the ontology context). It reproduces rapidly inside brood cells, and a single foundress can establish a colony-level infestation quickly.\n\n### Non-chemical strategies that *do* help\n\n| Strategy | How it works |\n|---|---|\n| **Drone brood removal** | Varroa preferentially infests drone brood (capped drone cells are ~30 % wider, giving mites more time to reproduce). Remove capped drone comb, freeze it, and extract pupae to kill mites. |\n| **Brood breaking / requeening** | If you split or force a rest, you interrupt the mite's brood",
+      "retrieved": [
+        "varroa_destructor",
+        "chilled_brood",
+        "queen_cups_empty",
+        "supersedure_cells"
+      ],
+      "expected": [],
+      "latency_s": 3.5761559009552,
+      "usage": {
+        "prompt_tokens": 812,
+        "completion_tokens": 300,
+        "total_tokens": 1112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "Bees are fanning at the entrance with wings out and the beard is hanging in a cluster. Is this absconding?",
+      "answer": "**No \u2014 that is not absconding.**\n\nWhat you are describing is **bearding**: bees hanging in a cluster outside the hive, often with wings extended and fanning. This is a normal, healthy behavior, not a sign the colony is preparing to leave.\n\n**Key distinctions:**\n\n- **Bearding** \u2014 bees cluster on the outside of the hive entrance or on the front, often on hot days or when the colony is crowded. They are relaxed, hanging in a loose cluster, and they return to the hive normally.\n- **Absconding** \u2014 the entire colony leaves the hive in a mass exodus, typically accompanied by noise, movement, and the queen. You would see bees streaming out, not hanging in a calm cluster.\n\n**What to check to confirm the colony is healthy and settled:**\n\n- Look inside: is there brood, eggs, and stored pollen? A settled, established colony will have all three.\n- Are the bees returning to the hive with pollen loads? That indicates they are foraging and working normally.\n- Is the cluster tight and calm, or is it agitated and moving? Calm hanging = bearding. Agitated streaming = absconding risk.\n\n**If you want to be sure the colony is queenright and building up:**\n\n- Check for eggs and young larvae in the brood frames.\n- Confirm the colony has enough stores (honey and pollen) to sustain itself.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "center_cluster_only"
+      ],
+      "expected": [],
+      "latency_s": 3.649060010910034,
+      "usage": {
+        "prompt_tokens": 851,
+        "completion_tokens": 300,
+        "total_tokens": 1151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ]
+}
