@@ -1,0 +1,8 @@
+query	target	max_cpm	max_cpm_stage	max_percentile	n_stages
+XP_022651582.1	VARROA_LOC100907064	55.340	pre-laying mites (collected from sealed brood cells containing moving larva)	92.9	10
+XP_022651583.1	VARROA_LOC100907064	55.340	pre-laying mites (collected from sealed brood cells containing moving larva)	92.9	10
+XP_022651584.1	VARROA_LOC100907064	55.340	pre-laying mites (collected from sealed brood cells containing moving larva)	92.9	10
+XP_022655372.1	VARROA_contig_11862	146.977	pre-laying mites (collected from sealed brood cells containing moving larva)	97.4	10
+XP_022655373.1	VARROA_contig_11862	146.977	pre-laying mites (collected from sealed brood cells containing moving larva)	97.4	10
+XP_086838354.1	VARROA_LOC100907064	55.340	pre-laying mites (collected from sealed brood cells containing moving larva)	92.9	10
+XP_086840075.1	VARROA_contig_11862	146.977	pre-laying mites (collected from sealed brood cells containing moving larva)	97.4	10

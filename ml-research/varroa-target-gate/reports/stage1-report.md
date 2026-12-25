@@ -1,0 +1,137 @@
+# varroa-v4-stage1 — Stage 1 evidence report
+
+**One-line decision:** 0 accessions across 2 candidate genes advance to Stage 2; 7 HOLD, 0 REJECT. The 7 accessions are 2 loci, not 7 independent targets.
+
+This is a computational kill filter, not a target validation. It can only reject or prioritize; it cannot show safety, selectivity, or function.
+
+## Gate table
+
+| Accession | Domain | Expression (parasitic max) | Orthology | dsRNA 21-mer | Gate |
+|---|---|---|---|---|---|
+| XP_022651582.1 | yes (GST kappa) | 55.3 CPM / p93 (pre-laying mites) | Vjac locus yes (strict yes); bee no | 0 exact / 2 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_022651583.1 | yes (GST kappa) | 55.3 CPM / p93 (pre-laying mites) | Vjac locus yes (strict no); bee no | 0 exact / 2 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_022651584.1 | yes (GST kappa) | 55.3 CPM / p93 (pre-laying mites) | Vjac locus yes (strict no); bee no | 0 exact / 2 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_022655372.1 | yes (PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1) | 147.0 CPM / p97 (pre-laying mites) | Vjac locus yes (strict yes); bee no | 0 exact / 1 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_022655373.1 | yes (PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1) | 147.0 CPM / p97 (pre-laying mites) | Vjac locus yes (strict no); bee no | 0 exact / 1 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_086838354.1 | yes (GST kappa) | 55.3 CPM / p93 (pre-laying mites) | Vjac locus yes (strict no); bee no | 0 exact / 2 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+| XP_086840075.1 | yes (PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1) | 147.0 CPM / p97 (pre-laying mites) | Vjac locus yes (strict no); bee no | 0 exact / 1 1mm (dsrna-offtarget-rna.tsv) | **HOLD** |
+
+## Independent Carbon red team
+
+`google/gemini-4-carbon` rated the pre-fix packet **WEAK**. Three objections were correct and are reflected here: (1) the seven accessions are two genomic loci, not seven independent targets; (2) five of seven accessions are not strict same-accession reciprocal best hits even though the locus maps back to a candidate; (3) the original 21-mer screen covered bee CDS only, and the full bee transcriptome contains one-mismatch hits in a lncRNA and a connectin transcript. Carbon's objection that phoretic expression was hidden is addressed by the explicit phoretic CPM line. The gate now uses the full-transcriptome scan and therefore HOLDs all seven accessions at the `max_one_mismatch_bee_hits: 0` setting.
+
+Carbon also flagged the 3 ADVANCE / 4 REJECT → 7 ADVANCE flip in `provenance.json`. That was a domain-regex bug fix (the GST pattern missed the kappa label), not a threshold change: the query hash was unchanged, and the gate thresholds were unchanged. It is still an audit gap that the provenance record does not include the code diff, so the flip is explained but not independently reproducible from the JSON alone.
+
+## What each gate means
+
+- **Domain:** InterProScan5/Pfam/PANTHER/PIRSF/Gene3D supports the expected protein family. A RefSeq label alone is not evidence.
+- **Expression:** candidate transcript is detectable in a public Varroa life-cycle RNA-seq matrix at the configured CPM and percentile thresholds. This is detectability, not differential expression.
+- **Orthology:** a reciprocal best hit exists in *V. jacobsoni*, and no bee reciprocal best hit exists. This is conservation context, not proof of mite-specific function.
+- **dsRNA 21-mer:** the strict gate allows zero exact and zero one-mismatch 21-mers in the honey-bee transcriptome. This is a seed-level red-flag screen, not an RNAi safety study.
+
+## Per-candidate evidence
+
+### XP_022651582.1
+
+- Expected domain: `GST kappa|glutathione S-transferase kappa`
+- Domain call: FunFam:G3DSA:3.40.30.10:FF:000096 Glutathione S-transferase kappa; PANTHER:PTHR42943 GLUTATHIONE S-TRANSFERASE KAPPA; PIRSF:PIRSF006386 HCCAis_GSTk
+- Expression: 55.340 CPM at percentile 92.9 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 44.783 CPM at percentile 93.1
+- Structure: AlphaFold DB AF-A0A7M7JS53-F1, mean pLDDT 94.88, 90.2% very-high confidence, 100.0% sequence identity to model
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = True; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 2 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_022651583.1
+
+- Expected domain: `GST kappa|glutathione S-transferase kappa`
+- Domain call: FunFam:G3DSA:3.40.30.10:FF:000096 Glutathione S-transferase kappa; PANTHER:PTHR42943 GLUTATHIONE S-TRANSFERASE KAPPA; PIRSF:PIRSF006386 HCCAis_GSTk
+- Expression: 55.340 CPM at percentile 92.9 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 44.783 CPM at percentile 93.1
+- Structure: AlphaFold DB AF-A0A7M7JS53-F1, mean pLDDT 94.88, 90.2% very-high confidence, 100.0% sequence identity to model
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = False; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 2 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_022651584.1
+
+- Expected domain: `GST kappa|glutathione S-transferase kappa`
+- Domain call: FunFam:G3DSA:3.40.30.10:FF:000096 Glutathione S-transferase kappa; PANTHER:PTHR42943 GLUTATHIONE S-TRANSFERASE KAPPA; PIRSF:PIRSF006386 HCCAis_GSTk
+- Expression: 55.340 CPM at percentile 92.9 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 44.783 CPM at percentile 93.1
+- Structure: AlphaFold DB AF-A0A7M7JS53-F1, mean pLDDT 94.88, 90.2% very-high confidence, 100.0% sequence identity to model
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = False; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 2 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_022655372.1
+
+- Expected domain: `esterase`
+- Domain call: PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1; Pfam:PF13472 GDSL-like Lipase/Acylhydrolase family
+- Expression: 146.977 CPM at percentile 97.4 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 123.110 CPM at percentile 97.3
+- Structure: AlphaFold DB AF-A0A7M7JQ00-F1, mean pLDDT 90.12, 74.0% very-high confidence, 100.0% sequence identity to model
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = True; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 1 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_022655373.1
+
+- Expected domain: `esterase`
+- Domain call: PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1; Pfam:PF13472 GDSL-like Lipase/Acylhydrolase family
+- Expression: 146.977 CPM at percentile 97.4 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 123.110 CPM at percentile 97.3
+- Structure: AlphaFold DB AF-A0A7M7JQ00-F1, mean pLDDT 90.12, 74.0% very-high confidence, 100.0% sequence identity to model
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = False; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 1 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_086838354.1
+
+- Expected domain: `GST kappa|glutathione S-transferase kappa`
+- Domain call: FunFam:G3DSA:3.40.30.10:FF:000096 Glutathione S-transferase kappa; PANTHER:PTHR42943 GLUTATHIONE S-TRANSFERASE KAPPA; PIRSF:PIRSF006386 HCCAis_GSTk
+- Expression: 55.340 CPM at percentile 92.9 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 44.783 CPM at percentile 93.1
+- Structure: not available (no_uniprot_mapping)
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = False; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 2 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+### XP_086840075.1
+
+- Expected domain: `esterase`
+- Domain call: PANTHER:PTHR14209 ISOAMYL ACETATE-HYDROLYZING ESTERASE 1; Pfam:PF13472 GDSL-like Lipase/Acylhydrolase family
+- Expression: 146.977 CPM at percentile 97.4 in `pre-laying mites (collected from sealed brood cells containing moving larva)`
+- Phoretic adult-bee expression: 123.110 CPM at percentile 97.3
+- Structure: not available (no_uniprot_mapping)
+- Orthology: V. jacobsoni locus-level reciprocal best hit = True; strict same-accession RBH = False; bee reciprocal best hit = False
+- dsRNA (dsrna-offtarget-rna.tsv): 0 exact 21-mer bee hits; 1 one-mismatch 21-mer bee hits
+- Stage-1 gate: **HOLD**
+
+## What was not tested
+
+- No structural comparison was done. AlphaFold DB models were retrieved for mapped accessions; pLDDT is model confidence, not functional evidence.
+- Expression is from a public whole-body life-cycle matrix; it is not stage-specific qPCR and does not measure protein abundance.
+- No enzyme activity, substrate specificity, RNAi knockdown, acaricide bioassay, or bee toxicity test was run.
+- A no-hit in the bee search is not proof of absence from the bee genome; it is a result at the configured search sensitivity.
+- The dsRNA screen is a seed-level 21-mer scan; it does not model Dicer processing, delivery, dose, or off-target expression.
+
+## What would change the decision
+
+- A domain call that does not match the expected family, or a catalytic-site defect.
+- No expression in phoretic/reproductive mites after orthogonal validation.
+- A bee reciprocal best hit or a perfect bee 21-mer match.
+- In Stage 2: no measurable enzyme activity, no RNAi knockdown, no acaricide-sensitization phenotype, or bee harm.
+
+## Files
+
+- `results/domains-normalized.tsv` — domain calls
+- `results/expression.tsv` — stage-level CPM
+- `results/expression-summary.tsv` — per-query max
+- `results/orthologs.tsv` — reciprocal best hits
+- `results/structure.tsv` — AlphaFold DB model metadata
+- `results/dsrna-offtarget-rna.tsv` — 21-mer screen against full bee transcriptome
+- `results/dsrna-candidate-windows-rna.tsv` — clean candidate windows
+- `provenance.json` — inputs, hashes, commands
+
+Generated: 2026-12-24T16:24:32+00:00

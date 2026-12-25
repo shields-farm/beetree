@@ -1,0 +1,53 @@
+project: varroa-v4-stage1
+outdir: ${VARROA_TARGET_GATE_ROOT}/build
+
+queries: ${VARROA_TARGET_GATE_ROOT}/inputs/targets.faa
+
+target:
+  name: Varroa destructor
+  proteome: ${VARROA_TARGET_GATE_ROOT}/data/vdes_protein.faa
+  cds: ${VARROA_TARGET_GATE_ROOT}/data/GCF_002443255.2_Vdes_3.0_cds_from_genomic.fna.gz
+  expression:
+    counts: ${VARROA_TARGET_GATE_ROOT}/data/GSE100554_Varroa_counts.csv.gz
+    contigs: ${VARROA_TARGET_GATE_ROOT}/data/GSE100554_contigs.fa.gz
+    series_matrix: ${VARROA_TARGET_GATE_ROOT}/data/GSE100554_series_matrix.txt.gz
+    parasitic_stage_contains:
+      - phoretic
+      - laying
+      - pre-laying
+      - post-laying
+    min_cpm: 10.0
+    min_percentile: 75.0
+
+comparators:
+  - name: Apis mellifera
+    proteome: ${VARROA_TARGET_GATE_ROOT}/data/amel_protein.faa
+    bee: true
+  - name: Varroa jacobsoni
+    proteome: ${VARROA_TARGET_GATE_ROOT}/inputs/vjacob_translated_cds.faa
+    bee: false
+
+domain:
+  provider: interproscan5
+  email: mark@beejiujitsu.com
+  expected:
+    XP_022651582.1: GST kappa|glutathione S-transferase kappa
+    XP_022651583.1: GST kappa|glutathione S-transferase kappa
+    XP_022651584.1: GST kappa|glutathione S-transferase kappa
+    XP_086838354.1: GST kappa|glutathione S-transferase kappa
+    XP_022655372.1: esterase
+    XP_022655373.1: esterase
+    XP_086840075.1: esterase
+
+offtarget:
+  bee_cds: ${VARROA_TARGET_GATE_ROOT}/data/GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz
+  bee_rna: ${VARROA_TARGET_GATE_ROOT}/data/GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz
+  lengths: [21]
+  max_exact_bee_hits: 0
+  max_one_mismatch_bee_hits: 0
+
+gates:
+  require_domain: true
+  require_expression: true
+  require_offtarget: true
+  require_orthology: true

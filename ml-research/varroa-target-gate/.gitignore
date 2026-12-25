@@ -1,0 +1,8 @@
+build/
+data/
+*.part
+__pycache__/
+*.pyc
+.DS_Store
+
+inputs/vjacob_translated_cds.faa

@@ -1,0 +1,8 @@
+query	uniprot	model	plddt	very_high	sequence_identity	pdb	status
+XP_022651582.1	A0A7M7JS53	AF-A0A7M7JS53-F1	94.88	90.2	100.0	./raw/structures/A0A7M7JS53.pdb	ok
+XP_022651583.1	A0A7M7JS53	AF-A0A7M7JS53-F1	94.88	90.2	100.0	./raw/structures/A0A7M7JS53.pdb	ok
+XP_022651584.1	A0A7M7JS53	AF-A0A7M7JS53-F1	94.88	90.2	100.0	./raw/structures/A0A7M7JS53.pdb	ok
+XP_022655372.1	A0A7M7JQ00	AF-A0A7M7JQ00-F1	90.12	74.0	100.0	./raw/structures/A0A7M7JQ00.pdb	ok
+XP_022655373.1	A0A7M7JQ00	AF-A0A7M7JQ00-F1	90.12	74.0	100.0	./raw/structures/A0A7M7JQ00.pdb	ok
+XP_086838354.1							no_uniprot_mapping
+XP_086840075.1							no_uniprot_mapping

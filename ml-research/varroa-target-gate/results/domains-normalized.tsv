@@ -1,0 +1,43 @@
+query	analysis	signature	description	start	stop	evalue	interpro	interpro_description
+XP_022655373.1	Gene3D	G3DSA:3.40.50.1110	SGNH hydrolase	5	250	1.1E-60	IPR036514	SGNH hydrolase superfamily
+XP_022655373.1	PANTHER	PTHR14209	ISOAMYL ACETATE-HYDROLYZING ESTERASE 1	7	241	6.4E-50	IPR045136	Isoamyl acetate-hydrolyzing esterase Iah1-like
+XP_022655373.1	MobiDBLite	mobidb-lite	consensus disorder prediction	246	265	-	-	-
+XP_022655373.1	Pfam	PF13472	GDSL-like Lipase/Acylhydrolase family	12	216	3.0E-18	IPR013830	SGNH hydrolase-type esterase domain
+XP_022655373.1	SUPERFAMILY	SSF52266	SGNH hydrolase	7	228	5.5E-35	-	-
+XP_022655373.1	CDD	cd01838	Isoamyl_acetate_hydrolase_like	9	226	3.87067E-70	-	-
+XP_086840075.1	Gene3D	G3DSA:3.40.50.1110	SGNH hydrolase	5	250	1.1E-60	IPR036514	SGNH hydrolase superfamily
+XP_086840075.1	PANTHER	PTHR14209	ISOAMYL ACETATE-HYDROLYZING ESTERASE 1	7	241	6.4E-50	IPR045136	Isoamyl acetate-hydrolyzing esterase Iah1-like
+XP_086840075.1	MobiDBLite	mobidb-lite	consensus disorder prediction	246	265	-	-	-
+XP_086840075.1	Pfam	PF13472	GDSL-like Lipase/Acylhydrolase family	12	216	3.0E-18	IPR013830	SGNH hydrolase-type esterase domain
+XP_086840075.1	SUPERFAMILY	SSF52266	SGNH hydrolase	7	228	5.5E-35	-	-
+XP_086840075.1	CDD	cd01838	Isoamyl_acetate_hydrolase_like	9	226	3.87067E-70	-	-
+XP_022655372.1	Gene3D	G3DSA:3.40.50.1110	SGNH hydrolase	5	250	1.1E-60	IPR036514	SGNH hydrolase superfamily
+XP_022655372.1	PANTHER	PTHR14209	ISOAMYL ACETATE-HYDROLYZING ESTERASE 1	7	241	6.4E-50	IPR045136	Isoamyl acetate-hydrolyzing esterase Iah1-like
+XP_022655372.1	MobiDBLite	mobidb-lite	consensus disorder prediction	246	265	-	-	-
+XP_022655372.1	Pfam	PF13472	GDSL-like Lipase/Acylhydrolase family	12	216	3.0E-18	IPR013830	SGNH hydrolase-type esterase domain
+XP_022655372.1	SUPERFAMILY	SSF52266	SGNH hydrolase	7	228	5.5E-35	-	-
+XP_022655372.1	CDD	cd01838	Isoamyl_acetate_hydrolase_like	9	226	3.87067E-70	-	-
+XP_086838354.1	Gene3D	G3DSA:3.40.30.10	Glutaredoxin	34	239	8.4E-75	IPR036249	Thioredoxin-like superfamily
+XP_086838354.1	SUPERFAMILY	SSF52833	Thioredoxin-like	34	243	8.11E-38	IPR036249	Thioredoxin-like superfamily
+XP_086838354.1	FunFam	G3DSA:3.40.30.10:FF:000096	Glutathione S-transferase kappa	32	239	8.0E-76	-	-
+XP_086838354.1	PANTHER	PTHR42943	GLUTATHIONE S-TRANSFERASE KAPPA	30	244	8.4E-67	IPR051924	Glutathione S-transferase Kappa/NadH
+XP_086838354.1	PIRSF	PIRSF006386	HCCAis_GSTk	32	242	2.6E-53	IPR014440	HCCA isomerase/glutathione S-transferase kappa
+XP_086838354.1	Pfam	PF01323	DSBA-like thioredoxin domain	35	235	6.1E-39	IPR001853	DSBA-like thioredoxin domain
+XP_022651584.1	FunFam	G3DSA:3.40.30.10:FF:000096	Glutathione S-transferase kappa	5	212	5.3E-76	-	-
+XP_022651584.1	Pfam	PF01323	DSBA-like thioredoxin domain	8	208	4.0E-39	IPR001853	DSBA-like thioredoxin domain
+XP_022651584.1	SUPERFAMILY	SSF52833	Thioredoxin-like	7	216	7.03E-38	IPR036249	Thioredoxin-like superfamily
+XP_022651584.1	PANTHER	PTHR42943	GLUTATHIONE S-TRANSFERASE KAPPA	3	217	5.6E-67	IPR051924	Glutathione S-transferase Kappa/NadH
+XP_022651584.1	Gene3D	G3DSA:3.40.30.10	Glutaredoxin	7	212	5.6E-75	IPR036249	Thioredoxin-like superfamily
+XP_022651584.1	PIRSF	PIRSF006386	HCCAis_GSTk	5	215	1.8E-53	IPR014440	HCCA isomerase/glutathione S-transferase kappa
+XP_022651583.1	FunFam	G3DSA:3.40.30.10:FF:000096	Glutathione S-transferase kappa	5	212	5.3E-76	-	-
+XP_022651583.1	Pfam	PF01323	DSBA-like thioredoxin domain	8	208	4.0E-39	IPR001853	DSBA-like thioredoxin domain
+XP_022651583.1	SUPERFAMILY	SSF52833	Thioredoxin-like	7	216	7.03E-38	IPR036249	Thioredoxin-like superfamily
+XP_022651583.1	PANTHER	PTHR42943	GLUTATHIONE S-TRANSFERASE KAPPA	3	217	5.6E-67	IPR051924	Glutathione S-transferase Kappa/NadH
+XP_022651583.1	Gene3D	G3DSA:3.40.30.10	Glutaredoxin	7	212	5.6E-75	IPR036249	Thioredoxin-like superfamily
+XP_022651583.1	PIRSF	PIRSF006386	HCCAis_GSTk	5	215	1.8E-53	IPR014440	HCCA isomerase/glutathione S-transferase kappa
+XP_022651582.1	FunFam	G3DSA:3.40.30.10:FF:000096	Glutathione S-transferase kappa	5	212	5.3E-76	-	-
+XP_022651582.1	Pfam	PF01323	DSBA-like thioredoxin domain	8	208	4.0E-39	IPR001853	DSBA-like thioredoxin domain
+XP_022651582.1	SUPERFAMILY	SSF52833	Thioredoxin-like	7	216	7.03E-38	IPR036249	Thioredoxin-like superfamily
+XP_022651582.1	PANTHER	PTHR42943	GLUTATHIONE S-TRANSFERASE KAPPA	3	217	5.6E-67	IPR051924	Glutathione S-transferase Kappa/NadH
+XP_022651582.1	Gene3D	G3DSA:3.40.30.10	Glutaredoxin	7	212	5.6E-75	IPR036249	Thioredoxin-like superfamily
+XP_022651582.1	PIRSF	PIRSF006386	HCCAis_GSTk	5	215	1.8E-53	IPR014440	HCCA isomerase/glutathione S-transferase kappa
