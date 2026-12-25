@@ -45,11 +45,14 @@ If any of those fail, reject it. If esterase fails in the bench assay, GST-kappa
 
 ## What to read first
 
-1. `reports/stage1-5-report.md` — current decision and rationale.
-2. `RUN_LEDGER.md` — how the result changed under review.
-3. `reports/grounding-audit.md` — machine-checkable internal consistency.
-4. `reviews/` — adversarial model reviews, kept for traceability, not authority.
-5. `reports/stage1-report.md` — Stage 1 gate and positive-control details.
+1. `BRIEF.md` — one-page decision summary.
+2. `reports/stage1-5-report.md` — current decision and rationale.
+3. `reports/stage2-bench-assay-plan.md` — what a credible blinded bench test would require.
+4. `protocols/stage2-bench-assay/PROTOCOL.md` — lab-facing protocol, randomization code, target lock, and data dictionary.
+5. `RUN_LEDGER.md` — how the result changed under review.
+6. `reports/grounding-audit.md` — machine-checkable internal consistency.
+7. `reviews/` — adversarial model reviews, kept for traceability, not authority.
+8. `reports/stage1-report.md` — Stage 1 gate and positive-control details.
 
 ## Reviewer note
 

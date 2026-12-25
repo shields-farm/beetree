@@ -22,6 +22,8 @@ Do not read this as evidence that the candidates are safe, effective, selective,
 - `BRIEF.md` — high-level project brief and decision summary for reviewers.
 - `RUN_LEDGER.md` — decision trail: prompts, models, reversals, costs, and what each review changed.
 - `reports/stage1-report.md`, `reports/stage1-5-report.md` — Stage 1 and Stage 1.5 evidence reports.
+- `reports/stage2-bench-assay-plan.md` — draft blinded bench-assay design, controls, endpoints, and stop rules.
+- `protocols/stage2-bench-assay/` — lab-facing protocol, target lock, randomization code, and data dictionary.
 - `scripts/fetch_inputs.py` — download and verify public inputs.
 - `scripts/verify_grounding.py` — check internal consistency of committed outputs.
 - `MANIFEST.sha256` — hashes for everything committed in this directory.
@@ -40,7 +42,7 @@ python3 scripts/fetch_inputs.py   # downloads and verifies ~100 MB of public dat
 python3 scripts/verify_grounding.py
 ```
 
-Expected: `64/64 checks passed`.
+Expected: `69/69 checks passed`.
 
 ## Reproduce from scratch
 

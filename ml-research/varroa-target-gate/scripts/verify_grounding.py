@@ -220,6 +220,16 @@ consensus = list(csv.DictReader(consensus_path.open(), delimiter="\t")) if conse
 check("stage 1.5 consensus check", len(consensus) > 0 and all(r["consensus_check"] == "exact" for r in consensus), f"{sum(r['consensus_check'] == 'exact' for r in consensus)}/{len(consensus)} exact")
 stage15 = (ROOT / "reports" / "stage1-5-report.md").read_text() if (ROOT / "reports" / "stage1-5-report.md").exists() else ""
 check("stage 1.5 report names the provisional lead", "esterase" in stage15 and "GST-kappa" in stage15 and "Stage 2" in stage15, "esterase/GST-kappa present")
+plan15 = (ROOT / "reports" / "stage2-bench-assay-plan.md").read_text() if (ROOT / "reports" / "stage2-bench-assay-plan.md").exists() else ""
+check("stage 2 bench plan covers blinding and controls", "blinded" in plan15 and "Non-targeting dsRNA" in plan15 and "Vadescana" in plan15, "blinding/controls present")
+protocol = (ROOT / "protocols" / "stage2-bench-assay" / "PROTOCOL.md").read_text() if (ROOT / "protocols" / "stage2-bench-assay" / "PROTOCOL.md").exists() else ""
+check("stage 2 protocol covers allocation and analysis", "Blinding and randomization" in protocol and "Decision rule" in protocol and "randomization.py" in protocol, "protocol sections present")
+target_md = (ROOT / "protocols" / "stage2-bench-assay" / "TARGET.md").read_text() if (ROOT / "protocols" / "stage2-bench-assay" / "TARGET.md").exists() else ""
+check("stage 2 target document has the locked sequence", "c28be8f6f61188a136f5d6514e784d65c136a38d18850a7ef99aa79d9c1b3613" in target_md and "250 nt" in target_md, "sequence/hash present")
+shortlist = list(csv.DictReader((ROOT / "results" / "stage1-5-shortlist.tsv").open(), delimiter="\t")) if (ROOT / "results" / "stage1-5-shortlist.tsv").exists() else []
+check("stage 1.5 shortlist", len(shortlist) == 40 and all(r["contains_all_isoforms"] == "yes" for r in shortlist), f"{len(shortlist)} rows")
+carbon_v3 = (ROOT / "reviews" / "protocol-carbon-review-v3.md").read_text() if (ROOT / "reviews" / "protocol-carbon-review-v3.md").exists() else ""
+check("protocol Carbon v3 verdict recorded", "**SUPPORT**" in carbon_v3, "SUPPORT")
 
 # 7. Positive control: known vadescana active sequence
 vc_path = ROOT / "results" / "vadescana-control.tsv"
