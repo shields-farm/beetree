@@ -19,7 +19,9 @@ Do not read this as evidence that the candidates are safe, effective, selective,
 - `results/` — derived tables used by the report.
 - `reports/` — the report, PDF, and grounding audit.
 - `reviews/` — external model red-team reviews. These are evidence of review, not measurement. Review prompts are in `reviews/prompts/`.
+- `BRIEF.md` — high-level project brief and decision summary for reviewers.
 - `RUN_LEDGER.md` — decision trail: prompts, models, reversals, costs, and what each review changed.
+- `reports/stage1-report.md`, `reports/stage1-5-report.md` — Stage 1 and Stage 1.5 evidence reports.
 - `scripts/fetch_inputs.py` — download and verify public inputs.
 - `scripts/verify_grounding.py` — check internal consistency of committed outputs.
 - `MANIFEST.sha256` — hashes for everything committed in this directory.
@@ -38,7 +40,7 @@ python3 scripts/fetch_inputs.py   # downloads and verifies ~100 MB of public dat
 python3 scripts/verify_grounding.py
 ```
 
-Expected: `60/60 checks passed`.
+Expected: `64/64 checks passed`.
 
 ## Reproduce from scratch
 

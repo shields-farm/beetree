@@ -73,9 +73,9 @@ m8 = ROOT / "raw" / "queries-vs-GSE100554.m8"
 best = {}
 for line in m8.read_text().splitlines():
     p = line.split("\t")
-    if len(p) < 14:
+    if len(p) < 15:
         continue
-    key = (float(p[10]), -float(p[9]))
+    key = (float(p[2]), float(p[10]), -float(p[9]))
     if p[0] not in best or key > best[p[0]][0]:
         best[p[0]] = (key, p)
 check("expression m8 present", m8.exists(), m8.relative_to(ROOT).as_posix())
@@ -209,6 +209,17 @@ seed_rows = list(csv.DictReader(seed_path.open(), delimiter="\t")) if seed_path.
 check("seed-annotated mismatch rows", len(seed_rows) == 11, f"{len(seed_rows)} rows")
 check("GST hits are seed-region mismatches", sum(r["guide_region"] == "seed" for r in seed_rows) == 8, "8 seed")
 check("esterase hits are 3-prime mismatches", sum(r["guide_region"] == "3p_half" for r in seed_rows) == 3, "3 3p_half")
+
+rep_path = ROOT / "results" / "expression-replicates.tsv"
+rep = list(csv.DictReader(rep_path.open(), delimiter="\t")) if rep_path.exists() else []
+check("expression replicates table", len(rep) == 280, f"{len(rep)} rows")
+rep_summary = list(csv.DictReader((ROOT / "results" / "expression-replicates-summary.tsv").open(), delimiter="\t"))
+check("expression replicate summary", len(rep_summary) == 70, f"{len(rep_summary)} rows")
+consensus_path = ROOT / "results" / "stage1-5-consensus-check.tsv"
+consensus = list(csv.DictReader(consensus_path.open(), delimiter="\t")) if consensus_path.exists() else []
+check("stage 1.5 consensus check", len(consensus) > 0 and all(r["consensus_check"] == "exact" for r in consensus), f"{sum(r['consensus_check'] == 'exact' for r in consensus)}/{len(consensus)} exact")
+stage15 = (ROOT / "reports" / "stage1-5-report.md").read_text() if (ROOT / "reports" / "stage1-5-report.md").exists() else ""
+check("stage 1.5 report names the provisional lead", "esterase" in stage15 and "GST-kappa" in stage15 and "Stage 2" in stage15, "esterase/GST-kappa present")
 
 # 7. Positive control: known vadescana active sequence
 vc_path = ROOT / "results" / "vadescana-control.tsv"
