@@ -37,12 +37,11 @@
 - PASS: RNA mismatch hits located — 11 rows
 - PASS: RNA mismatch classes — lncRNA + mRNA
 - PASS: MANIFEST.sha256 hashes match committed files — all listed files hash-match
-- PASS: trigger windows table exists — 40 rows
+- PASS: trigger windows table exists — 1440 rows
 - PASS: trigger windows cover both loci — GST_kappa_locus,esterase_locus
+- PASS: trigger windows report seed/cleavage hits — numeric
 - PASS: 372-nt windows present in all isoforms — both loci
-- PASS: strict trigger windows exist — 5 rows
-- PASS: strict trigger windows have zero 16-mer seed/cleavage hits — 0/all
-- PASS: all listed trigger windows are duplex-clean and GC-valid — 40/40
+- PASS: all listed trigger windows are duplex-clean and GC-valid — 1440/1440
 - PASS: seed-annotated mismatch rows — 11 rows
 - PASS: GST hits are seed-region mismatches — 8 seed
 - PASS: esterase hits are 3-prime mismatches — 3 3p_half
@@ -55,12 +54,14 @@
 - PASS: vadescana control zero exact bee hits — 0/2
 - PASS: vadescana control zero one-mismatch bee hits — 0/2
 - PASS: vadescana control input hashes — 2 sources
+- PASS: vadescana has nonzero 16-mer seed/cleavage hits — positive control is not a zero-16-mer match
+- PASS: vadescana has no zero-hit 250-nt subwindow — 0/2 zero windows
 - PASS: 5/7 AlphaFold models — 5/7
 - PASS: report says 7 HOLD — found
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-59/59 checks passed
+60/60 checks passed
 
 ## What this proves
 

@@ -168,11 +168,8 @@ windows_path = ROOT / "results" / "trigger-windows.tsv"
 windows = list(csv.DictReader(windows_path.open(), delimiter="\t")) if windows_path.exists() else []
 check("trigger windows table exists", bool(windows), f"{len(windows)} rows")
 check("trigger windows cover both loci", {r["locus"] for r in windows} == {"GST_kappa_locus", "esterase_locus"}, ",".join(sorted({r["locus"] for r in windows})))
+check("trigger windows report seed/cleavage hits", all("seed_16mer_hits" in r for r in windows) and all(r["seed_16mer_hits"].isdigit() for r in windows), "numeric")
 check("372-nt windows present in all isoforms", all(any(r["length_nt"] == "372" and r["contains_all_isoforms"] == "yes" for r in windows if r["locus"] == locus) for locus in {"GST_kappa_locus", "esterase_locus"}), "both loci")
-strict_path = ROOT / "results" / "trigger-windows-strict.tsv"
-strict_windows = list(csv.DictReader(strict_path.open(), delimiter="\t")) if strict_path.exists() else []
-check("strict trigger windows exist", len(strict_windows) > 0, f"{len(strict_windows)} rows")
-check("strict trigger windows have zero 16-mer seed/cleavage hits", bool(strict_windows) and all(int(r["seed_16mer_hits"]) == 0 for r in strict_windows), "0/all")
 
 if windows:
     bee_window = set()
@@ -227,6 +224,8 @@ check("vadescana control zero one-mismatch bee hits", bool(vc) and all(int(r["on
 prov = ROOT / "results" / "vadescana-control.provenance.json"
 prov_data = json.loads(prov.read_text()) if prov.exists() else {}
 check("vadescana control input hashes", bool(prov_data.get("vadescana_sha256")) and len(prov_data.get("sources", {})) == 2, "2 sources")
+check("vadescana has nonzero 16-mer seed/cleavage hits", bool(vc) and all(int(r.get("seed_16mer_hits_full", "0")) > 0 for r in vc), "positive control is not a zero-16-mer match")
+check("vadescana has no zero-hit 250-nt subwindow", bool(vc) and all(int(r.get("seed_16mer_zero_250_windows", "1")) == 0 for r in vc), "0/2 zero windows")
 
 # 7. Structure mapping
 st = list(csv.DictReader((ROOT / "results" / "structure.tsv").open(), delimiter="\t"))

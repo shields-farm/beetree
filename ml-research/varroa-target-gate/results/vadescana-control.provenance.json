@@ -8,6 +8,10 @@
       "bee_spike_one_mm": 20,
       "exact_hits": 0,
       "one_mismatch_hits": 0,
+      "seed_16mer_hits_250_max": 14,
+      "seed_16mer_hits_250_min": 6,
+      "seed_16mer_hits_full": 14,
+      "seed_16mer_zero_250_windows": 0,
       "sha256": "e7eab8f3e59eb5b6ccff5f5e3f71f299d61a54afe802b3f2d5fdade241a4e393"
     },
     "GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz": {
@@ -18,6 +22,10 @@
       "bee_spike_one_mm": 20,
       "exact_hits": 0,
       "one_mismatch_hits": 0,
+      "seed_16mer_hits_250_max": 16,
+      "seed_16mer_hits_250_min": 8,
+      "seed_16mer_hits_full": 16,
+      "seed_16mer_zero_250_windows": 0,
       "sha256": "fbb821988480a681da1595ddddfd40d0ba4796dfb077283ee488ad36eff56baf"
     }
   },
