@@ -13,6 +13,7 @@ Do not read this as evidence that the candidates are safe, effective, selective,
 - `target_gate/` / `target_gate.py` — the gate implementation.
 - `configs/varroa_v4.yaml` — the exact gate configuration.
 - `inputs/` — small inputs committed to git (`targets.faa`, gzipped `vjacob_translated_cds.faa`).
+- `controls/vadescana/` — the known Norroa active-ingredient sequence as a positive control; it passes the same off-target screen with 0 exact / 0 one-mismatch hits.
 - `data/` — downloaded on demand by `scripts/fetch_inputs.py`; not committed.
 - `raw/` — raw provider outputs from the run being audited (InterProScan, MMseqs m8 files, AlphaFold/UniProt metadata).
 - `results/` — derived tables used by the report.
@@ -36,7 +37,7 @@ python3 scripts/fetch_inputs.py   # downloads and verifies ~100 MB of public dat
 python3 scripts/verify_grounding.py
 ```
 
-Expected: `36/36 checks passed`.
+Expected: `49/49 checks passed`.
 
 ## Reproduce from scratch
 
@@ -57,7 +58,10 @@ make reproduce
 | Expression | detectable in all 10 adult stages; phoretic: 44.8 CPM GST, 123.1 CPM esterase |
 | Orthology | 7/7 locus-level *V. jacobsoni* reciprocal hits; strict same-accession RBH 2/7 |
 | dsRNA full transcriptome | 0 exact; 1–2 one-mismatch 21-mers per candidate |
+| Positive control: vadescana | 0 exact / 0 one-mismatch in bee CDS and full transcriptome |
 | Gate | **7 HOLD** |
+
+The vadescana control is important: the screen is not so strict that the known commercial RNAi active ingredient fails it. The candidates are held because the whole-CDS scan finds one-mismatch windows, not because the screen rejects every sequence.
 
 ## Important provenance notes
 

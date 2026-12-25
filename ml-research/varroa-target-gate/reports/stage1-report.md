@@ -22,6 +22,12 @@ This is a computational kill filter, not a target validation. It can only reject
 
 Carbon also flagged the 3 ADVANCE / 4 REJECT → 7 ADVANCE flip in `provenance.json`. That was a domain-regex bug fix (the GST pattern missed the kappa label), not a threshold change: the query hash was unchanged, and the gate thresholds were unchanged. It is still an audit gap that the provenance record does not include the code diff, so the flip is explained but not independently reproducible from the JSON alone.
 
+A second medium-effort Carbon pass (`reviews/stage1-carbon-review-v3.md`) reached the same practical conclusion: whole-CDS HOLD is scientifically justified, but the comparison to the 372-nt vadescana trigger must not be described as a like-for-like assay. Carbon also argued that a designed 250–400-nt trigger window may still be viable even though the whole CDS is not; that is a follow-up experiment, not a Stage-1 pass.
+
+## Known RNAi positive control
+
+Vadescana, the active ingredient in Norroa, is a 372-nt dsRNA matching *V. destructor* calmodulin-like (`XM_022799184.1`). Both strands of the disclosed duplex return **0 exact / 0 one-mismatch** hits in both honey-bee CDS and the full honey-bee transcriptome. The control also runs a bee 40-nt spike-in: it detects 20 exact hits and 20 one-mismatch hits on each strand, so the 0/0 result is not an artifact of a silently broken screen. This is a positive control for the off-target *matcher*: the screen can clear a real, sequence-specific 372-nt RNAi trigger. It is **not** evidence that a whole gene CDS should pass the gate, and it is not an efficacy comparison. Whole-candidate-CDS scans are a different, stricter design unit than a designed 250–400-nt trigger.
+
 ## What each gate means
 
 - **Domain:** InterProScan5/Pfam/PANTHER/PIRSF/Gene3D supports the expected protein family. A RefSeq label alone is not evidence.
@@ -132,6 +138,8 @@ Carbon also flagged the 3 ADVANCE / 4 REJECT → 7 ADVANCE flip in `provenance.j
 - `results/structure.tsv` — AlphaFold DB model metadata
 - `results/dsrna-offtarget-rna.tsv` — 21-mer screen against full bee transcriptome
 - `results/dsrna-candidate-windows-rna.tsv` — clean candidate windows
-- `provenance.json` — inputs, hashes, commands
+- `MANIFEST.sha256` — hashes for every committed data, script, report, and control file
+- `controls/vadescana/` — disclosed Norroa/vadescana control and `results/vadescana-control.provenance.json`
+- `scripts/verify_grounding.py` — internal consistency audit
 
-Generated: 2026-12-24T16:24:32+00:00
+Generated: 2026-12-24T16:50:26+00:00

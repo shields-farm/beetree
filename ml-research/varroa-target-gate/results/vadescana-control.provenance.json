@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz": {
+      "bee_kmers": 18110000,
+      "bee_spike_exact": 20,
+      "bee_spike_minus_exact": 20,
+      "bee_spike_minus_one_mm": 20,
+      "bee_spike_one_mm": 20,
+      "exact_hits": 0,
+      "one_mismatch_hits": 0,
+      "sha256": "e7eab8f3e59eb5b6ccff5f5e3f71f299d61a54afe802b3f2d5fdade241a4e393"
+    },
+    "GCF_003254395.2_Amel_HAv3.1_rna_from_genomic.fna.gz": {
+      "bee_kmers": 33422089,
+      "bee_spike_exact": 20,
+      "bee_spike_minus_exact": 20,
+      "bee_spike_minus_one_mm": 20,
+      "bee_spike_one_mm": 20,
+      "exact_hits": 0,
+      "one_mismatch_hits": 0,
+      "sha256": "fbb821988480a681da1595ddddfd40d0ba4796dfb077283ee488ad36eff56baf"
+    }
+  },
+  "vadescana_length": 372,
+  "vadescana_sha256": "e91a2848703a07d3db1ba2b5581f0c014c4ce4d8281cda30a6dc26674cbd7aaf",
+  "xm_022799184_1_sha256": "e3ea7081022dabf3830787e3ebb90e5c77e758229a5685d3780cf02a3c45c626"
+}

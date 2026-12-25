@@ -18,6 +18,10 @@
 - PASS: 10 stages per query — 10/10
 - PASS: phoretic adult-bee rows exist — 7/7
 - PASS: phoretic CPM above 10 — XP_022651582.1:44.8, XP_022651583.1:44.8, XP_022651584.1:44.8, XP_022655372.1:123.1, XP_022655373.1:123.1, XP_086838354.1:44.8, XP_086840075.1:123.1
+- PASS: expression.tsv has 70 query-stage rows — 70 rows
+- PASS: report repeats phoretic CPM and percentile — 44.783/93.1 and 123.110/97.3 present
+- PASS: dsRNA candidate-window file exists — 70 rows
+- PASS: dsRNA candidate windows cover 7 accessions — 7 accessions
 - PASS: 7 V. jacobsoni ortholog rows — 7 rows
 - PASS: 7/7 locus-level V. jacobsoni hits — 7/7
 - PASS: strict same-accession RBH is 2/7 — 2/7
@@ -32,12 +36,21 @@
 - PASS: dsrna-offtarget-rna.tsv: one-mismatch hits are disclosed — values [1, 2]
 - PASS: RNA mismatch hits located — 11 rows
 - PASS: RNA mismatch classes — lncRNA + mRNA
+- PASS: vadescana control rows — 2 rows
+- PASS: vadescana control bee set is large — both >10M
+- PASS: vadescana control exact spike detected — 20/20
+- PASS: vadescana control one-mismatch spike detected — 20/20
+- PASS: vadescana control minus-strand exact spike detected — 20/20
+- PASS: vadescana control minus-strand one-mismatch spike detected — 20/20
+- PASS: vadescana control zero exact bee hits — 0/2
+- PASS: vadescana control zero one-mismatch bee hits — 0/2
+- PASS: vadescana control input hashes — 2 sources
 - PASS: 5/7 AlphaFold models — 5/7
 - PASS: report says 7 HOLD — found
 - PASS: report says 0 ADVANCE — found
 - PASS: report has no undefined — clean
 
-36/36 checks passed
+49/49 checks passed
 
 ## What this proves
 

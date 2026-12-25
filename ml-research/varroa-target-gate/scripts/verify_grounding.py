@@ -92,6 +92,13 @@ check("10 stages per query", all(int(r["n_stages"]) == 10 for r in summ.values()
 phoretic = {q: next((x for x in expr if x["query"] == q and "phoretic mites" in x["stage"] and "artificially" not in x["stage"]), None) for q in summ}
 check("phoretic adult-bee rows exist", all(v is not None for v in phoretic.values()), "7/7")
 check("phoretic CPM above 10", all(float(v["mean_cpm"]) >= 10 for v in phoretic.values() if v), ", ".join(f"{q}:{float(v['mean_cpm']):.1f}" for q,v in phoretic.items() if v))
+check("expression.tsv has 70 query-stage rows", len(expr) == 70, f"{len(expr)} rows")
+report_text_for_expression = (ROOT / "reports" / "stage1-report.md").read_text()
+check("report repeats phoretic CPM and percentile", all(s in report_text_for_expression for s in ["44.783", "93.1", "123.110", "97.3"]), "44.783/93.1 and 123.110/97.3 present")
+windows_path = ROOT / "results" / "dsrna-candidate-windows-rna.tsv"
+windows = list(csv.DictReader(windows_path.open(), delimiter="\t")) if windows_path.exists() else []
+check("dsRNA candidate-window file exists", bool(windows), f"{len(windows)} rows")
+check("dsRNA candidate windows cover 7 accessions", len({r["protein_id"] for r in windows}) == 7, f"{len({r['protein_id'] for r in windows})} accessions")
 
 # 4. Orthology and controls
 orth = list(csv.DictReader((ROOT / "results" / "orthologs.tsv").open(), delimiter="\t"))
@@ -125,7 +132,22 @@ hits = list(csv.DictReader(rna_hits.open(), delimiter="\t")) if rna_hits.exists(
 check("RNA mismatch hits located", len(hits) == 11, f"{len(hits)} rows")
 check("RNA mismatch classes", {("lncRNA" if "ncRNA" in h["bee_transcript"] else "mRNA") for h in hits} == {"lncRNA", "mRNA"}, "lncRNA + mRNA")
 
-# 6. Structure mapping
+# 6. Positive control: known vadescana active sequence
+vc_path = ROOT / "results" / "vadescana-control.tsv"
+vc = list(csv.DictReader(vc_path.open(), delimiter="\t")) if vc_path.exists() else []
+check("vadescana control rows", len(vc) == 2, f"{len(vc)} rows")
+check("vadescana control bee set is large", bool(vc) and all(int(r["bee_kmers"]) > 10_000_000 for r in vc), "both >10M")
+check("vadescana control exact spike detected", bool(vc) and all(int(r["bee_spike_exact"]) >= 20 for r in vc), "20/20")
+check("vadescana control one-mismatch spike detected", bool(vc) and all(int(r["bee_spike_one_mm"]) >= 20 for r in vc), "20/20")
+check("vadescana control minus-strand exact spike detected", bool(vc) and all(int(r["bee_spike_minus_exact"]) >= 20 for r in vc), "20/20")
+check("vadescana control minus-strand one-mismatch spike detected", bool(vc) and all(int(r["bee_spike_minus_one_mm"]) >= 20 for r in vc), "20/20")
+check("vadescana control zero exact bee hits", bool(vc) and all(int(r["exact_hits"]) == 0 for r in vc), "0/2")
+check("vadescana control zero one-mismatch bee hits", bool(vc) and all(int(r["one_mismatch_hits"]) == 0 for r in vc), "0/2")
+prov = ROOT / "results" / "vadescana-control.provenance.json"
+prov_data = json.loads(prov.read_text()) if prov.exists() else {}
+check("vadescana control input hashes", bool(prov_data.get("vadescana_sha256")) and len(prov_data.get("sources", {})) == 2, "2 sources")
+
+# 7. Structure mapping
 st = list(csv.DictReader((ROOT / "results" / "structure.tsv").open(), delimiter="\t"))
 check("5/7 AlphaFold models", sum(1 for r in st if r["status"] == "ok") == 5, f"{sum(1 for r in st if r['status'] == 'ok')}/7")
 
