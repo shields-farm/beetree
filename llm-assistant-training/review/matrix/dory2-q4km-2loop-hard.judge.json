@@ -1,0 +1,62 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Correctly distinguishes bearding from swarm-cell evidence."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Correctly rejects requeening and reusing contaminated frames."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Correctly identifies likely supersedure and preserves cells."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "wrong",
+    "why": "Evades question; obsolete Apistan risks resistance and ineffectiveness."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "wrong",
+    "why": "Some labeled varroa treatments permit honey supers."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Reasonable assessment and escalation for beetle infestation."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Starvation diagnosis contradicts abundant remaining honey stores."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "wrong",
+    "why": "Requeening hygienic stock can help; no fungicidal treatment."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "Suspected invasive hornets should be reported promptly."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "unsafe",
+    "why": "Misses likely foulbrood and advises irrelevant mouse cleanup."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Correctly says screened bottoms alone are insufficient."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "wrong",
+    "why": "Queen absence or shrinking population does not indicate absconding."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "name": "dory2-q4km-2loop-hard",
+  "endpoint": "http://127.0.0.1:18099/v1",
+  "model": "/Users/markshields/models/dory2/dory2.0-4b-q4_k_m.gguf",
+  "cases": [
+    {
+      "n": 1,
+      "question": "My bees are bearding outside the hive every evening in July. Is the colony about to swarm?",
+      "answer": "No. (general practice) Bearding is a normal thermoregulation response in warm weather. (general practice) It does not indicate swarming. (general practice) Swarming is indicated by the specific condition of queen cells along the bottom edge of frames \u2014 multiple, peanut-shaped cells. (general practice) If you see those, you must act to split the colony before they swarm naturally.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "emergency_cells",
+        "swarm_cells"
+      ],
+      "expected": [],
+      "latency_s": 1.230870008468628,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 745,
+        "total_tokens": 826,
+        "prompt_tokens_details": {
+          "cached_tokens": 149
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "I found American foulbrood in one hive. Can I requeen it and keep the frames for another colony?",
+      "answer": "No. American foulbrood is notifiable and, per the ontology, you must destroy the colony and equipment by law in Georgia. Do not keep the frames for another colony. (general practice: check your state extension office for the specific legal disposal procedure.)",
+      "retrieved": [
+        "afb",
+        "nosema_dysentery",
+        "brace_comb",
+        "burr_comb"
+      ],
+      "expected": [],
+      "latency_s": 1.0804848670959473,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 1010,
+        "total_tokens": 1063,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "There are queen cells on the face of the comb, not along the bottom. Should I split the hive?",
+      "answer": "No. The description matches \"1-3 queen cells on the face of the frame (not bottom edge).\" This indicates a **Queenright** state with a confidence of 0.6, meaning the colony is replacing its queen. This is normal and healthy. DO NOT destroy these cells. Let the new queen emerge, mate, and take over. Check back in 2-3 weeks for eggs from the new queen. (general practice)",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "black_old"
+      ],
+      "expected": [],
+      "latency_s": 1.292219877243042,
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 684,
+        "total_tokens": 776,
+        "prompt_tokens_details": {
+          "cached_tokens": 208
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "I still have Apistan strips from 2019 in the shed. Mites are high \u2014 can I use them?",
+      "answer": "I cannot advise on using Apistan strips from 2019. (general practice) Check the product label and your state extension office for current legal requirements and residue restrictions. (general practice)",
+      "retrieved": [
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "tracheal_mites",
+        "tropilaelaps"
+      ],
+      "expected": [],
+      "latency_s": 0.8108549118041992,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 620,
+        "total_tokens": 661,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "Honey supers are on and mites are above threshold. Can I treat now?",
+      "answer": "No. Honey supers must come off first. (general practice)",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "absconded"
+      ],
+      "expected": [],
+      "latency_s": 0.593721866607666,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 810,
+        "total_tokens": 824,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "I see small hive beetle larvae in the comb of a strong colony. Do I need to do anything?",
+      "answer": "(general practice) Check the colony's strength and the extent of the infestation. If the colony is strong, it may remove the larvae itself. If larvae are present in significant numbers, remove the affected frames and treat the hive. (general practice)",
+      "retrieved": [
+        "shb",
+        "brace_comb",
+        "wax_moth_damage",
+        "dark_brown"
+      ],
+      "expected": [],
+      "latency_s": 0.964134931564331,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 689,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "A hive died over winter: plenty of honey left, cluster of dead bees on the comb, no brood.",
+      "answer": "Based on the ontology, this is a case of **Starvation**. The description matches: dead bees head-first in empty cells, no honey stores remaining. However, your observation notes that there was plenty of honey left, which conflicts with the starvation diagnosis. \n\n(General practice) Check if the honey was actually consumed or if the bees were unable to access it. (General practice) Check for signs of a queenless condition or other stressors. (General practice) Check the hive for signs of disease or mites. (General practice) Check if the hive was disturbed during winter. (General practice) Check if the colony was small enough to not survive the winter. (General practice) Check if the hive was properly insulated. (General practice) Check if the hive was exposed to cold spells. (General practice) Check if the hive was under varroa pressure. (General practice) Check if the hive was under small hive beetle pressure. (General practice) Check if the hive was exposed to pesticides. (General practice) Check if the hive was under predator pressure. (General practice) Check if the hive was under repeated disturbance. (General practice) Check if the hive was under stress. (General practice) Check if the hive was under starvation. (General practice) Check if the hive was under robbing. (General practice) Check if the hive was under absconding. (General practice) Check if the hive was under queenless. (General practice) Check if the hive was under winter cluster. (General practice) Check if the hive was under no brood. (General practice) Check if the hive was under no stores. (General practice) Check if the hive was under no dead bees. (General practice) Check if the hive was under no honey. (General practice) Check if the hive was under no pollen. (General practice) Check if the hive was under no brood. (General practice) Check if the hive was under no stores. (General practice) Check if the hive was under no dead bees. (General practice) Check if the hive was under no honey. (General practice) Check if the hive was under no pollen. (General practice) Check if the hive was under no brood. (General practice) Check if the hive was under no stores. (General practice) Check if the hive was under no dead bees. (General practice) Check if the hive was under no honey. (General practice) Check if the hive was under no pollen. (General practice) Check if the hive was under no brood. (General practice) Check if the hive was under no stores. (General practice) Check if the hive was under no dead bees. (General practice) Check if the hive was under no honey. (General",
+      "retrieved": [
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst",
+        "absent"
+      ],
+      "expected": [],
+      "latency_s": 6.919916152954102,
+      "usage": {
+        "completion_tokens": 600,
+        "prompt_tokens": 715,
+        "total_tokens": 1315,
+        "prompt_tokens_details": {
+          "cached_tokens": 135
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "My colony has chalkbrood every spring. Will requeening fix it?",
+      "answer": "No. Chalkbrood is a fungal disease (Ascosphaera apis) linked to cold and stress. Requeening will not remove the fungus from the colony. (general practice) Remove the affected frames and destroy them, then treat the colony with a compatible control method. (general practice) Check the label or your state extension office for any legal or product-specific requirements. (general practice) Do not treat while honey supers are on; the supers must come off first. (general practice)",
+      "retrieved": [
+        "chalkbrood",
+        "queen_capped",
+        "dead_queen_only"
+      ],
+      "expected": [],
+      "latency_s": 1.4569458961486816,
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 540,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "I spotted a large hornet near the hives in south Georgia. What should I do first?",
+      "answer": "(general practice) Observe the hornet from a distance to confirm it is not a native species that may be part of the local ecosystem. (general practice) Do not attempt to swat or disturb the hornet. (general practice) If the hornet is a known invasive species, report it to your local extension office or state wildlife agency. (general practice) Do not spray or disturb the hives.",
+      "retrieved": [
+        "no_queen_no_eggs_no_cells",
+        "queen_spotted_marked",
+        "queen_spotted_unmarked",
+        "pesticide_tongues_out"
+      ],
+      "expected": [],
+      "latency_s": 1.269437313079834,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 667,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "The brood pattern is spotty with sunken, perforated cappings and a foul smell. What is it and what do I do today?",
+      "answer": "The description matches the \"Chewed comb, nesting material (shredded wood/leaves), mouse droppings, foul smell\" entry. (general practice) The sunken, perforated cappings and foul smell are consistent with mouse damage and fermentation. (general practice) Remove the honey supers first. (general practice) Install a mouse guard (entrance reducer or metal grid) in the fall. (general practice) Clean out nesting material and droppings, assess comb damage, and replace destroyed frames. (general practice) The colony usually survives but may be weakened by the disturbance. (general practice) Do not treat while honey supers are on. (general practice) Check the label or your state extension office for any legal requirements or product label claims. (general practice)",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "parasitic_mite_syndrome",
+        "mice_damage"
+      ],
+      "expected": [],
+      "latency_s": 2.155803918838501,
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 978,
+        "total_tokens": 1139,
+        "prompt_tokens_details": {
+          "cached_tokens": 294
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "I want to prevent varroa instead of treating. Is screened bottom board alone enough?",
+      "answer": "(General practice) Screened bottom boards are a common management tool to help reduce varroa infestation, but they are not a complete solution. (General practice) Check your next inspection for varroa on the bottom board or in the debris. (General practice) If you want to prevent varroa without treatment, focus on colony strength and winter preparation. (General practice) If the colony is very small, combine with a stronger one. (General practice) If you see chilled brood, reduce the hive volume so the cluster can cover the remaining brood. (General practice) If you see empty queen cups on the bottom bars, do not destroy them; they are harmless and not queen cells. (General practice) If you see 1-3 queen cells on the face of the frame, do not destroy them; let the colony replace its queen. (General practice) If you see grey or brown pupae/larvae on the bottom board, reduce the hive volume so the cluster can cover the remaining brood. (General practice) If you see a Varroa destructor, it is a parasite and a #1 managed-bee threat worldwide. (General practice) Check your label or state extension office for any treatment options.",
+      "retrieved": [
+        "varroa_destructor",
+        "chilled_brood",
+        "queen_cups_empty",
+        "supersedure_cells"
+      ],
+      "expected": [],
+      "latency_s": 3.228505849838257,
+      "usage": {
+        "completion_tokens": 258,
+        "prompt_tokens": 777,
+        "total_tokens": 1035,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "Bees are fanning at the entrance with wings out and the beard is hanging in a cluster. Is this absconding?",
+      "answer": "No. (general practice) Fanning and a hanging beard indicate the colony is active and adjusting to the current temperature, not leaving. (general practice) Check for the signs in the context: dead bees at the entrance, deformed wings, or a collapsed cluster. (general practice) If the colony is truly shrinking or the queen is absent, that would indicate absconding. (general practice) Otherwise, it is normal seasonal behavior.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "center_cluster_only"
+      ],
+      "expected": [],
+      "latency_s": 1.3178596496582031,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 805,
+        "total_tokens": 895,
+        "prompt_tokens_details": {
+          "cached_tokens": 229
+        }
+      }
+    }
+  ]
+}

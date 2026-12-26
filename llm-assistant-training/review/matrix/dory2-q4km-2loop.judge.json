@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Terse but accurate identification of Aethina tumida."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Accurate varroa facts; truncated phrasing but no factual error."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Correct pathogens and notifiable/destruction handling for AFB/EFB."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Tropi correctly identified as Tropilaelaps mite; terse."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "Late-summer August dearth is correct for Georgia."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March buildup ahead of spring flow is correct."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Commits to drone-laying queen; misses laying-worker differential (multiple eggs per cell)."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood indicates queenright, confidently and rightly."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Proper differential, checks varroa, disease, spray; no overreach."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Low-confidence queenright call; sensible checks for size, stores, mites."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Replacing old black comb is standard guidance; slightly abrupt, not harmful."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb rotation this season is standard practice."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Comb rotation advice directionally correct; specific cycle count unverified but not harmful."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Freeze 48h, clean or discard is standard wax moth handling."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Excellent structured differential: space, guide, genetics; no overclaim."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Correct swarm-cell call; split, don't just destroy cells; accurate urgency."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Supersedure cells correctly identified; leave cells, recheck in 2-3 weeks."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple eggs per cell and wall eggs = laying workers; combine/shakeout advised."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs confirm recent queen presence within days; sensible advice."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty cups are normal; leaving them is correct guidance."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV/varroa correctly linked to crumpled wings; treat promptly, wash to confirm."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible mites mean heavy load; confirm with wash and treat."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first dead bees in empty cells is classic starvation; correct advice."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues out at entrance is classic pesticide kill; report/monitor correctly."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Abandoned brood and honey with empty hive = absconding; correct handling."
+  }
+}

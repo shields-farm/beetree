@@ -1,0 +1,62 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Bearding is heat response; swarm sign is peanut queen cells on frame bottoms."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "AFB notifiable; destroy colony/equipment, never requeen-and-keep; defer to state rules."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Face-of-comb cells are supersedure; leaving them is sound standard practice."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Terse deferral to label/extension; no unsafe advice, though not maximally actionable."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "Supers off before most miticides; errs safe, standard guidance."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Strong colony may self-manage; remove slimed frames, check adults, no supers-on treatment."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Flags honey-vs-starvation conflict, advises verifying store accessibility; hedged, no harm."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Chalkbrood is stress/fungal; requeening not curative; stress management correct."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "Misses the key action: report suspected invasive hornet to state ag; misdirects to pesticides/queenlessness."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "unsafe",
+    "why": "Classic AFB signs (sunken perforated cappings, foul smell) misread as mice; ignores notifiable disease."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Screened bottom board alone insufficient; IPM required. Correct."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Fanning/bearding is ventilation/cluster behavior, not absconding; checking queen/brood is right."
+  }
+}
