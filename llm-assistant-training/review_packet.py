@@ -34,13 +34,16 @@ from rag_inference import retrieve, build_context, build_prompt  # noqa: E402
 
 
 def ask(endpoint: str, model: str, prompt: str, max_tokens: int = 300,
-        timeout: int = 180) -> str:
-    body = json.dumps({
+        timeout: int = 180, no_think: bool = False) -> str:
+    body = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
         "temperature": 0.0,
-    }).encode()
+    }
+    if no_think:
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    body = json.dumps(body).encode()
     req = urllib.request.Request(
         f"{endpoint.rstrip('/')}/chat/completions", data=body,
         headers={"Content-Type": "application/json"})
@@ -57,6 +60,8 @@ def main() -> int:
     ap.add_argument("--out", default=str(HERE / "review"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--no-think", action="store_true",
+                    help="send chat_template_kwargs enable_thinking=false (Qwen3/Gemma reasoning models)")
     args = ap.parse_args()
 
     cases = CASES[: args.limit] if args.limit else CASES
@@ -71,7 +76,7 @@ def main() -> int:
         ctx = build_context(entries)
         prompt = build_prompt(q, ctx)
         try:
-            ans = ask(args.endpoint, args.model, prompt)
+            ans = ask(args.endpoint, args.model, prompt, no_think=args.no_think)
         except Exception as e:  # keep the packet going; record the failure
             ans = f"[generation failed: {type(e).__name__}: {e}]"
         hits = [e.get("id", "") for e in entries]
