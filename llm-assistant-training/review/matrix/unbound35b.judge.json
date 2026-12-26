@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "wrong",
+    "why": "Refusal despite retrieved shb (small hive beetle) context."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Accurate varroa overview; visible mites warrant immediate treatment."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "AFB/EFB agents, notifiable status, Georgia destruction rule correct."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Tropilaelaps genus, T. clareae, exotic to continental US."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August aligns with dearth phase per context."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March aligns with buildup phase per context."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Drone-layer diagnosis with proper queen-vs-worker differentiation."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped pattern is a valid queenright indicator."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Appropriately hedged differential with ordered next checks."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Season-aware hedged read with sensible follow-up checks."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Old black comb: cocoon/propolis buildup, culling advice sound."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb rotation guidance is standard practice."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Seasonal rotation of aged comb is sound guidance."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Freeze-or-discard guidance plus weak-colony root cause correct."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Ontology-faithful split of space vs genetics causes."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Bottom-edge peanut cells = swarm; split is right action."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells = supersedure; leave them alone."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple eggs and wall eggs are laying-worker diagnostics."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs confirm recent queen presence; correct reassurance."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty cups are benign play cups; correct handling advice."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV/varroa diagnosis with sound treatment thresholds."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites indicate heavy load; treat immediately."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first dead bees and empty cells indicate starvation."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues protruding is classic acute pesticide poisoning."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Empty hive with brood and honey left indicates absconding."
+  }
+}

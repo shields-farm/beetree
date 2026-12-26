@@ -1,0 +1,62 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Bearding in heat is thermoregulation; bottom-edge peanut cells = swarm cells, correct ID and action."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "AFB is notifiable; destroy colony/equipment, no frame transfer, contact inspector. Correct."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Face-of-comb cells are supersedure cells; leave them, don't split. Standard guidance."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Refused rather than invented label claims; context silent, advised label check and monitoring."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "Remove honey supers before miticide application; safe, standard; truncated but directionally right."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Strong colonies often self-manage SHB; monitor/traps; honest that context lacks protocol, applied general practice."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Correctly ruled out starvation/robbing/absconding from signs; plausibly flagged toxic/pathogen die-off."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Chalkbrood is stress/fungus-driven; requeening alone rarely cures; management advice reasonable."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Don't spray near hive; observe/identify first; safe, sensible first step."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Foul smell plus perforated sunken cappings = AFB; rope test correct; handled as serious."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "SBB alone insufficient; IPM with monitoring and treatments required. Correct."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Fanning plus beard is thermoregulation, not absconding; explained distinction correctly."
+  }
+}

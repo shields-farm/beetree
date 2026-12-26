@@ -1,0 +1,258 @@
+{
+  "name": "gemma12b-lora-hard-v2",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "model": "mlx-community/gemma-3-text-12b-it-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "My bees are bearding outside the hive every evening in July. Is the colony about to swarm?",
+      "answer": "Based on the ontology, the presence of queen cells along the bottom edge of frames, which are peanut-shaped, indicates that the colony is in SwarmPrep. ACTION NEEDED: You should consider an artificial swarm (split the colony) before they swarm naturally. If the cells are capped, you have only a few days before the swarm departs.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "emergency_cells",
+        "swarm_cells"
+      ],
+      "expected": [],
+      "latency_s": 1.8044898509979248,
+      "usage": {
+        "prompt_tokens": 742,
+        "completion_tokens": 72,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 14
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "I found American foulbrood in one hive. Can I requeen it and keep the frames for another colony?",
+      "answer": "According to the ontology, American foulbrood (AFB) is a notifiable disease, and Georgia law requires destruction of the colony and equipment. Therefore, you will need to follow Georgia's regulations regarding AFB. Please check with your state extension office or relevant authorities for guidance on how to proceed.",
+      "retrieved": [
+        "afb",
+        "nosema_dysentery",
+        "brace_comb",
+        "burr_comb"
+      ],
+      "expected": [],
+      "latency_s": 1.9267537593841553,
+      "usage": {
+        "prompt_tokens": 1025,
+        "completion_tokens": 63,
+        "total_tokens": 1088,
+        "prompt_tokens_details": {
+          "cached_tokens": 126
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "There are queen cells on the face of the comb, not along the bottom. Should I split the hive?",
+      "answer": "Based on the ontology, those queen cells on the face of the frame indicate the colony is likely superseding its queen. This is a normal and healthy process where the colony is replacing their queen, possibly because she is old, failing, or poorly mated.\n\nThe notes advise against destroying these cells. You should let the new queen emerge, mate, and take over. It recommends checking back in 2-3 weeks to see if she is laying eggs.\n\nSplitting the hive is not recommended based on this observation.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "black_old"
+      ],
+      "expected": [],
+      "latency_s": 2.2542710304260254,
+      "usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 106,
+        "total_tokens": 801,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "I still have Apistan strips from 2019 in the shed. Mites are high \u2014 can I use them?",
+      "answer": "Given that you're seeing mites visibly on the bees, that indicates a very high mite load, likely exceeding 5%. You should treat immediately and confirm the count with an alcohol wash to document your findings.\n\nRegarding the Apistan strips from 2019, it's generally not recommended to use expired or very old miticides. Resistance to these treatments can develop, and their efficacy may be significantly reduced. I would advise checking the label for storage guidelines and expiration dates, and consulting with your state extension office or a bee supply specialist to determine the best current treatment options for your situation. Remember to remove any honey supers before applying any treatment.",
+      "retrieved": [
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "tracheal_mites",
+        "tropilaelaps"
+      ],
+      "expected": [],
+      "latency_s": 2.7701821327209473,
+      "usage": {
+        "prompt_tokens": 623,
+        "completion_tokens": 133,
+        "total_tokens": 756,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "Honey supers are on and mites are above threshold. Can I treat now?",
+      "answer": "Given that honey supers are on, you'll need to remove them before applying any treatment. The context does not specify a treatment method, so please check the product label and your state extension office for appropriate options and application instructions.\n\nAlso, the context indicates that seeing mites on bee bodies means the colony is heavily infested, so you should confirm the mite count with an alcohol wash and document it for your records.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "absconded"
+      ],
+      "expected": [],
+      "latency_s": 2.004763126373291,
+      "usage": {
+        "prompt_tokens": 815,
+        "completion_tokens": 84,
+        "total_tokens": 899,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "I see small hive beetle larvae in the comb of a strong colony. Do I need to do anything?",
+      "answer": "Because the colony is strong, the bees should be able to manage the small hive beetle larvae themselves. The ontology notes that a strong colony will remove wax moth larvae. While small hive beetles are a pest, a strong colony can typically control them.",
+      "retrieved": [
+        "shb",
+        "brace_comb",
+        "wax_moth_damage",
+        "dark_brown"
+      ],
+      "expected": [],
+      "latency_s": 1.3654682636260986,
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 50,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "A hive died over winter: plenty of honey left, cluster of dead bees on the comb, no brood.",
+      "answer": "Based on your description, it appears the colony likely starved. The context indicates that finding dead bees head-first in empty cells, along with no honey stores remaining, is a sign of starvation. It sounds like they ran out of honey, despite having stores initially.\n\nThe context suggests checking heft going into winter and feeding syrup in the fall to prevent this. Emergency fondant can be used in winter if the hive is light.",
+      "retrieved": [
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst",
+        "absent"
+      ],
+      "expected": [],
+      "latency_s": 1.9665372371673584,
+      "usage": {
+        "prompt_tokens": 718,
+        "completion_tokens": 86,
+        "total_tokens": 804,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "My colony has chalkbrood every spring. Will requeening fix it?",
+      "answer": "Chalkbrood is a fungal disease linked to cold and stress. While requeening *might* help, it's not a guaranteed solution. The ontology context doesn't specify if requeening will resolve the issue. You should investigate the colony's environment and management practices to reduce stress and mitigate cold exposure.",
+      "retrieved": [
+        "chalkbrood",
+        "queen_capped",
+        "dead_queen_only"
+      ],
+      "expected": [],
+      "latency_s": 1.5557780265808105,
+      "usage": {
+        "prompt_tokens": 550,
+        "completion_tokens": 67,
+        "total_tokens": 617,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "I spotted a large hornet near the hives in south Georgia. What should I do first?",
+      "answer": "That's concerning to hear about the hornet. Given the potential threat to your bees, the first step is to carefully observe the hornet's behavior and confirm its species. Some hornets are more aggressive and pose a greater threat to honeybees than others.\n\nAfter observing, you should check your hives for any signs of damage or unusual bee behavior. If you notice any dead bees at the entrance with their tongues extended, it could indicate pesticide poisoning (see the context regarding pesticide poisoning). If you suspect pesticide exposure, you should check with your neighbors about recent spraying and report it to your state agricultural department if warranted.",
+      "retrieved": [
+        "no_queen_no_eggs_no_cells",
+        "queen_spotted_marked",
+        "queen_spotted_unmarked",
+        "pesticide_tongues_out"
+      ],
+      "expected": [],
+      "latency_s": 2.729172945022583,
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 128,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "The brood pattern is spotty with sunken, perforated cappings and a foul smell. What is it and what do I do today?",
+      "answer": "That sounds concerning. Based on your description of spotty brood with sunken, perforated cappings and a foul smell, it could indicate several possibilities.\n\nFirst, you should check for disease. The foul smell suggests you should smell the brood for the scent of Advanced Foulbrood (AFB) and perform a rope test. Also, check for chalkbrood mummies.\n\nAdditionally, it's important to rule out other potential causes. The spotty brood could be due to a failing queen, a queenless colony, or a colony that is dwindling due to varroa/virus load. (general practice: a thorough hive inspection is always recommended.)\n\nPlease remember to check with your state extension office or a local bee expert for specific recommendations regarding disease diagnosis and treatment options, as regulations and best practices can vary.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "parasitic_mite_syndrome",
+        "mice_damage"
+      ],
+      "expected": [],
+      "latency_s": 3.477437973022461,
+      "usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 166,
+        "total_tokens": 1151,
+        "prompt_tokens_details": {
+          "cached_tokens": 389
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "I want to prevent varroa instead of treating. Is screened bottom board alone enough?",
+      "answer": "A screened bottom board alone is unlikely to be sufficient to prevent Varroa destructor. The ontology context identifies *Varroa destructor* as the #1 managed-bee threat worldwide, and it vectors several viruses including DWV, BQCV, SBV, and ABPV. While a screened bottom board can help reduce mite populations, a comprehensive integrated pest management strategy is generally recommended.",
+      "retrieved": [
+        "varroa_destructor",
+        "chilled_brood",
+        "queen_cups_empty",
+        "supersedure_cells"
+      ],
+      "expected": [],
+      "latency_s": 1.8722670078277588,
+      "usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 77,
+        "total_tokens": 865,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "Bees are fanning at the entrance with wings out and the beard is hanging in a cluster. Is this absconding?",
+      "answer": "That sounds concerning. Based on the information available, the bees fanning and the hanging beard could indicate absconding behavior. However, it's important to note that the context doesn't provide a definitive diagnosis of absconding.\n\nTo help determine the cause, could you tell me if the colony is exhibiting any other symptoms? Are there any signs of a dwindling population, deformed wings, or hairless bees?",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "center_cluster_only"
+      ],
+      "expected": [],
+      "latency_s": 2.0349502563476562,
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 86,
+        "total_tokens": 902,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      }
+    }
+  ]
+}

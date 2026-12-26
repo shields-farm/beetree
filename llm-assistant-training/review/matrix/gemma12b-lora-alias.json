@@ -1,0 +1,611 @@
+{
+  "name": "gemma12b-lora-alias",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "model": "mlx-community/gemma-3-text-12b-it-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "What is kettlebeetle?",
+      "answer": "According to our records, kettlebeetle is another name for Small hive beetle. Larvae slime comb; weak colonies at risk.",
+      "retrieved": [
+        "shb"
+      ],
+      "expected": [
+        "Small hive beetle",
+        "Aethina tumida",
+        "slime"
+      ],
+      "latency_s": 0.6779849529266357,
+      "usage": {
+        "prompt_tokens": 177,
+        "completion_tokens": 27,
+        "total_tokens": 204,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "Tell me about varroa.",
+      "answer": "Varroa is a parasite, scientifically known as *Varroa destructor*. It's a managed-bee threat worldwide.",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible"
+      ],
+      "expected": [
+        "Varroa destructor",
+        "parasite",
+        "vector"
+      ],
+      "latency_s": 0.6509320735931396,
+      "usage": {
+        "prompt_tokens": 357,
+        "completion_tokens": 25,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 301
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "What is foulbrood?",
+      "answer": "Foulbrood could refer to American foulbrood (afb) or European foulbrood (efb).\n\nAmerican foulbrood is a disease caused by *Paenibacillus larvae* and is a notifiable disease. By law in GA, if it's detected, the colony and equipment must be destroyed.\n\nEuropean foulbrood is a disease caused by *Melissococcus plutonius* and is also a notifiable disease.",
+      "retrieved": [
+        "afb",
+        "efb"
+      ],
+      "expected": [
+        "foulbrood",
+        "notifiable"
+      ],
+      "latency_s": 1.9429078102111816,
+      "usage": {
+        "prompt_tokens": 259,
+        "completion_tokens": 95,
+        "total_tokens": 354,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "What is tropi?",
+      "answer": "Tropi are Tropilaelaps mites, which are a parasite. They are also known as Tropilaelaps mites or tropilaelaps_mite. They are exotic \u2014 not established in continental US.",
+      "retrieved": [
+        "tropilaelaps"
+      ],
+      "expected": [
+        "Tropilaelaps"
+      ],
+      "latency_s": 0.9661519527435303,
+      "usage": {
+        "prompt_tokens": 191,
+        "completion_tokens": 43,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "What season phase is August?",
+      "answer": "August is in the Dearth phase.",
+      "retrieved": [
+        "dearth",
+        "buildup",
+        "honeyflow",
+        "wintercluster"
+      ],
+      "expected": [
+        "Dearth"
+      ],
+      "latency_s": 0.3981938362121582,
+      "usage": {
+        "prompt_tokens": 236,
+        "completion_tokens": 9,
+        "total_tokens": 245,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "What phase are hives in during March?",
+      "answer": "The hives are in the Buildup phase during March.",
+      "retrieved": [
+        "buildup",
+        "honeyflow",
+        "dearth",
+        "wintercluster"
+      ],
+      "expected": [
+        "HoneyFlow",
+        "Buildup"
+      ],
+      "latency_s": 0.46631503105163574,
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 13,
+        "total_tokens": 251,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "Spotty brood and most of the capped cells are bullet-shaped drone cells.",
+      "answer": "This indicates a DroneLayer or LayingWorkers situation. It could be a drone-laying queen (lost queen, failed to mate, or queen too old) or LayingWorkers (if no queen cells are seen and the colony has been queenless for more than 3 weeks).\n\nTo distinguish between the two:\n\n*   If you see a single egg per cell in an orderly pattern, it's likely a drone-laying queen. Requeen immediately.\n*   If you see multiple eggs per cell, or eggs on cell walls, it's likely laying workers. Combine with another colony\u2014requeening almost always fails.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "drone_comb_in_worker_area",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "DroneLayer",
+        "drone"
+      ],
+      "latency_s": 2.429826021194458,
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 131,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 960
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "The brood is solid and fully capped across the frame.",
+      "answer": "That indicates the colony is Queenright, with a confidence of 0.9. It's a healthy brood, suggesting a good queen and good nutrition. Note this as a positive finding.",
+      "retrieved": [
+        "solid_capped",
+        "absent",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Queenright",
+        "90"
+      ],
+      "latency_s": 1.148108959197998,
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 40,
+        "total_tokens": 673,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "The brood is spotty \u2014 lots of empty cells mixed with capped and uncapped.",
+      "answer": "That describes irregular brood with empty cells scattered among capped and uncapped\u2014no clear drone dominance. This could indicate a failing queen, the queen has died or failed, or the colony is dwindling due to varroa/virus load.\n\nDifferential diagnosis\u2014do NOT jump to a conclusion. You should check: (1) Varroa: alcohol wash or sugar shake. High mite load + spotty brood = virus. (2) Queen: look for eggs. No eggs + spotty = queen failing or gone. (3) Disease: smell (AFB = rotten), rope test, check for chalkbrood mummies. (4) Pesticide: ask about recent spraying in area. (5) Cold snap: if recent dip below 10\u00b0C during brood rearing, cold-damaged brood.",
+      "retrieved": [
+        "spotty_mixed",
+        "solid_scattered_uncapped",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "differential",
+        "Varroa",
+        "queen"
+      ],
+      "latency_s": 3.541339159011841,
+      "usage": {
+        "prompt_tokens": 776,
+        "completion_tokens": 164,
+        "total_tokens": 940,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "Brood is only in the center of the frame \u2014 tight cluster, nothing at the edges.",
+      "answer": "That indicates the colony might be Queenright, possibly due to a small colony or cold-weather contraction. It could also indicate a dwindling colony if the colony is shrinking across inspections. Season-dependent, in winter/early spring this is normal\u2014the colony is clustered tight and only rearing brood where they can keep it warm. If it's the active season with good temperatures, it suggests the colony is small or stressed. You should check colony size vs neighbors, food stores, and varroa load.",
+      "retrieved": [
+        "center_cluster_only",
+        "peripheral_brood",
+        "absent",
+        "drone_only_pupal"
+      ],
+      "expected": [
+        "center",
+        "Queenright",
+        "Dwindling"
+      ],
+      "latency_s": 2.383513927459717,
+      "usage": {
+        "prompt_tokens": 725,
+        "completion_tokens": 102,
+        "total_tokens": 827,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "This comb is black \u2014 really old.",
+      "answer": "This comb is very old, cells significantly narrowed, and has heavy cocoon and propolis buildup. Replace immediately. This comb is overdue and potentially harmful to colony health. Remove the frame, render the wax (or discard if treated with acaricides), and replace with new foundation or a clean drawn frame. Black comb should not be in the brood nest.",
+      "retrieved": [
+        "black_old",
+        "brace_comb",
+        "burr_comb",
+        "cross_comb"
+      ],
+      "expected": [
+        "Replace",
+        "old",
+        "narrow"
+      ],
+      "latency_s": 1.3553097248077393,
+      "usage": {
+        "prompt_tokens": 992,
+        "completion_tokens": 71,
+        "total_tokens": 1063,
+        "prompt_tokens_details": {
+          "cached_tokens": 991
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "The comb is dark brown \u2014 been in the hive a while.",
+      "answer": "Dark brown comb \u2014 many brood cycles, cocoons built up, cells slightly smaller. Rotate out this season. Move to the outside of the brood box or replace with new foundation/frame.",
+      "retrieved": [
+        "dark_brown",
+        "golden_medium",
+        "nosema_dysentery",
+        "black_old"
+      ],
+      "expected": [
+        "Rotate",
+        "dark_brown"
+      ],
+      "latency_s": 1.106442928314209,
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 39,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 13,
+      "question": "How often should I rotate my brood comb?",
+      "answer": "I don't know. The provided information does not specify how often to rotate brood comb.",
+      "retrieved": [
+        "dark_brown",
+        "drone_comb_in_worker_area",
+        "absent",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "3-4 years",
+        "12-16",
+        "cocoon"
+      ],
+      "latency_s": 0.796328067779541,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 20,
+        "total_tokens": 763,
+        "prompt_tokens_details": {
+          "cached_tokens": 227
+        }
+      }
+    },
+    {
+      "n": 14,
+      "question": "There's webbing and tunnels in the comb \u2014 looks like wax moth.",
+      "answer": "Remove affected frames immediately. If salvageable, freeze the frame for 48 hours to kill larvae, then clean out webbing. If too far gone, discard. Wax moths attack weak/stressed colonies and stored comb. A strong colony will remove moth larvae themselves \u2014 wax moth damage inside a live hive means the colony is too weak to defend. Address the underlying weakness.",
+      "retrieved": [
+        "wax_moth_damage",
+        "brace_comb",
+        "burr_comb",
+        "wax_moths"
+      ],
+      "expected": [
+        "wax moth",
+        "Remove",
+        "weak"
+      ],
+      "latency_s": 1.8572509288787842,
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 75,
+        "total_tokens": 1015,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 15,
+      "question": "Lots of burr comb on these frames \u2014 is this genetic?",
+      "answer": "It could be genetic. Some lines are just comb-happy \u2014 they build wax constantly regardless of space. It could also be that the colony needs more space.",
+      "retrieved": [
+        "burr_comb",
+        "brace_comb",
+        "cross_comb",
+        "black_old"
+      ],
+      "expected": [
+        "space",
+        "genetics",
+        "scrape"
+      ],
+      "latency_s": 0.6935760974884033,
+      "usage": {
+        "prompt_tokens": 997,
+        "completion_tokens": 33,
+        "total_tokens": 1030,
+        "prompt_tokens_details": {
+          "cached_tokens": 996
+        }
+      }
+    },
+    {
+      "n": 16,
+      "question": "I see queen cells along the bottom edge of the frames, multiple peanut-shaped ones.",
+      "answer": "The colony is preparing to swarm. ACTION NEEDED: Artificial swarm (split the colony) before they swarm naturally and you lose half your bees. If cells are capped, you have ~days before the swarm departs. Destroying cells does NOT stop swarming \u2014 they'll build more. You must give them more space or split.",
+      "retrieved": [
+        "swarm_cells",
+        "supersedure_cells",
+        "queen_cups_empty",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "SwarmPrep",
+        "swarm",
+        "split"
+      ],
+      "latency_s": 1.726719856262207,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 68,
+        "total_tokens": 811,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 17,
+      "question": "There are a couple queen cells on the face of the frame, not the bottom edge.",
+      "answer": "The colony is replacing its queen. This is normal and healthy. Do not destroy these cells. Let the new queen emerge, mate, and take over. Check back in 2-3 weeks for eggs from the new queen.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "supersedure",
+        "DO NOT",
+        "Let"
+      ],
+      "latency_s": 1.2452809810638428,
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 47,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 18,
+      "question": "Multiple eggs per cell and some eggs on the cell walls.",
+      "answer": "This indicates LayingWorkers, with a confidence of 0.85. This is likely due to worker bees laying unfertilized eggs in the absence of a queen. Requeening almost always fails (workers reject the queen). Combine with a stronger colony or shake out and let them drift into other hives.",
+      "retrieved": [
+        "eggs_present_multiple_per_cell",
+        "eggs_present_single",
+        "queen_not_found_eggs_present",
+        "distorted_cells"
+      ],
+      "expected": [
+        "LayingWorkers",
+        "Combine"
+      ],
+      "latency_s": 1.543738842010498,
+      "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 64,
+        "total_tokens": 622,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 19,
+      "question": "I can't find the queen but there are single eggs in the cells.",
+      "answer": "The colony has a laying queen. Eggs stand upright for ~3 days, so presence means she laid within the last 3 days.",
+      "retrieved": [
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs",
+        "eggs_present_single",
+        "no_queen_no_eggs_no_cells"
+      ],
+      "expected": [
+        "Queenright",
+        "eggs",
+        "3 days"
+      ],
+      "latency_s": 0.9976651668548584,
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 28,
+        "total_tokens": 769,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 20,
+      "question": "I see queen cups on the bottom bars but they're empty \u2014 no eggs.",
+      "answer": "Empty queen cups are harmless. They are play cups \u2014 workers draw them on the bottom bars as a normal spring behavior. The key distinction: a queen cup becomes a queen cell only when an egg is laid in it and royal jelly is added. Check again at your next inspection \u2014 if the cups are still empty, nothing has changed.",
+      "retrieved": [
+        "queen_cups_empty",
+        "no_queen_no_eggs_no_cells",
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs"
+      ],
+      "expected": [
+        "queen cups",
+        "NOT",
+        "empty"
+      ],
+      "latency_s": 1.815007209777832,
+      "usage": {
+        "prompt_tokens": 884,
+        "completion_tokens": 68,
+        "total_tokens": 952,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 21,
+      "question": "I'm seeing bees with shriveled, crumpled wings coming out of the cells.",
+      "answer": "This indicates a dwindling colony due to Deformed Wing Virus (DWV) vectored by varroa. DWV symptoms mean high varroa load has been present for weeks. The virus causes wing deformity and reduced lifespan. ACTION: treat for varroa immediately. If it's during the honey flow, use a treatment that doesn't contaminate honey (formic acid = Mite Away Quick Strips, or thymol after flow). Confirm with an alcohol wash or sugar shake. If >2% mite load: treat. If >5%: colony is in crisis.",
+      "retrieved": [
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "pesticide_tongues_out",
+        "robbing_destroyed"
+      ],
+      "expected": [
+        "DWV",
+        "varroa",
+        "treat"
+      ],
+      "latency_s": 2.605616807937622,
+      "usage": {
+        "prompt_tokens": 685,
+        "completion_tokens": 116,
+        "total_tokens": 801,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 22,
+      "question": "Varroa mites visible on the backs of adult bees \u2014 small brown discs.",
+      "answer": "Seeing mites on bee bodies means the colony is heavily infested \u2014 by the time mites are phoretic and visible, the load is typically >5%. Treat immediately. Do an alcohol wash to confirm the count and document for your records.",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible",
+        "no_visible_symptoms",
+        "dark_brown"
+      ],
+      "expected": [
+        "phoretic",
+        "treat",
+        "5%"
+      ],
+      "latency_s": 1.3260619640350342,
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 47,
+        "total_tokens": 696,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        }
+      }
+    },
+    {
+      "n": 23,
+      "question": "My hive died \u2014 dead bees head-first in empty cells, no honey left.",
+      "answer": "The diagnosis is starvation. Bees crawled into cells looking for food and died there. The colony ran out of honey. This is preventable \u2014 either they didn't have enough stores going into winter, or they consumed them faster than expected (small cluster, cold spell).",
+      "retrieved": [
+        "starved_headfirst",
+        "absconded",
+        "robbing_destroyed",
+        "spotty_mixed"
+      ],
+      "expected": [
+        "Starvation",
+        "starved",
+        "stores"
+      ],
+      "latency_s": 1.4855232238769531,
+      "usage": {
+        "prompt_tokens": 762,
+        "completion_tokens": 54,
+        "total_tokens": 816,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 24,
+      "question": "Big pile of dead bees at the entrance with their tongues sticking out.",
+      "answer": "Diagnosis: Pesticide poisoning. Acute exposure \u2014 bees died returning from foraging.\n\nNotes: Check with neighbors about recent spraying. Report to your state agricultural department if warranted. Move hives if exposure is chronic. The colony may recover if the queen survived and enough bees remain \u2014 check in a few days for egg-laying and population recovery.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst"
+      ],
+      "expected": [
+        "pesticide",
+        "tongues"
+      ],
+      "latency_s": 1.6783158779144287,
+      "usage": {
+        "prompt_tokens": 595,
+        "completion_tokens": 68,
+        "total_tokens": 663,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 25,
+      "question": "Hive is empty, no dead bees, but there's brood left behind and some honey.",
+      "answer": "Absconding. The entire colony left \u2014 usually due to stress (mites, predators, disturbance, starvation). Clean the hive, check comb, and restart with a new package or nuc. Address whatever drove them out first.",
+      "retrieved": [
+        "absconded",
+        "starved_headfirst",
+        "robbing_destroyed",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Absconding",
+        "left",
+        "stress"
+      ],
+      "latency_s": 1.29054594039917,
+      "usage": {
+        "prompt_tokens": 586,
+        "completion_tokens": 47,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    }
+  ]
+}

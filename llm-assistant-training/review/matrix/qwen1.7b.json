@@ -1,0 +1,611 @@
+{
+  "name": "qwen1.7b",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "model": "Qwen/Qwen3-1.7B",
+  "cases": [
+    {
+      "n": 1,
+      "question": "What is kettlebeetle?",
+      "answer": "The ontology context does not mention \"kettlebeetle.\" It only refers to \"Small hive beetle\" (Aethina tumida), a pest known for its larvae creating slime combs and weakening colonies. Since \"kettlebeetle\" is not listed in the provided ontology, I cannot confirm its details.",
+      "retrieved": [
+        "shb"
+      ],
+      "expected": [
+        "Small hive beetle",
+        "Aethina tumida",
+        "slime"
+      ],
+      "latency_s": 2.3059487342834473,
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 262,
+        "total_tokens": 387,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "Tell me about varroa.",
+      "answer": "Varroa destructor is a parasitic mite (parasite) that poses a significant threat to bee colonies worldwide. It is classified under the vectors listed in the ontology (dwv, bqcv, sbv, abpv) and is noted as a \"managed-bee threat\" (note #1",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible"
+      ],
+      "expected": [
+        "Varroa destructor",
+        "parasite",
+        "vector"
+      ],
+      "latency_s": 2.4480628967285156,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 300,
+        "total_tokens": 600,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "What is foulbrood?",
+      "answer": "Foulbrood is a disease affecting bees, with two main types:  \n1. **American foulbrood (afb)**, caused by *Paenibacillus larvae*, and **notifiable**.",
+      "retrieved": [
+        "afb",
+        "efb"
+      ],
+      "expected": [
+        "foulbrood",
+        "notifiable"
+      ],
+      "latency_s": 2.430224895477295,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 300,
+        "total_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "What is tropi?",
+      "answer": "",
+      "retrieved": [
+        "tropilaelaps"
+      ],
+      "expected": [
+        "Tropilaelaps"
+      ],
+      "latency_s": 2.464142084121704,
+      "usage": {
+        "prompt_tokens": 138,
+        "completion_tokens": 300,
+        "total_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "What season phase is August?",
+      "answer": "The season phase for August is \"Dearth\".",
+      "retrieved": [
+        "dearth",
+        "buildup",
+        "honeyflow",
+        "wintercluster"
+      ],
+      "expected": [
+        "Dearth"
+      ],
+      "latency_s": 1.0780222415924072,
+      "usage": {
+        "prompt_tokens": 191,
+        "completion_tokens": 127,
+        "total_tokens": 318,
+        "prompt_tokens_details": {
+          "cached_tokens": 54
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "What phase are hives in during March?",
+      "answer": "The hives are in the **Buildup** phase during March.",
+      "retrieved": [
+        "buildup",
+        "honeyflow",
+        "dearth",
+        "wintercluster"
+      ],
+      "expected": [
+        "HoneyFlow",
+        "Buildup"
+      ],
+      "latency_s": 1.2154159545898438,
+      "usage": {
+        "prompt_tokens": 194,
+        "completion_tokens": 144,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "Spotty brood and most of the capped cells are bullet-shaped drone cells.",
+      "answer": "",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "drone_comb_in_worker_area",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "DroneLayer",
+        "drone"
+      ],
+      "latency_s": 2.6564297676086426,
+      "usage": {
+        "prompt_tokens": 908,
+        "completion_tokens": 300,
+        "total_tokens": 1208,
+        "prompt_tokens_details": {
+          "cached_tokens": 54
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "The brood is solid and fully capped across the frame.",
+      "answer": "The brood is solid and fully capped across the frame, which indicates the state **Queenright** with high confidence (0.9). This is supported by the ontology context describing \"Frame fully capped, tight pattern edge to edge,\" which suggests a healthy colony with a good queen and nutrition. \n\n**Answer:** Queenright.",
+      "retrieved": [
+        "solid_capped",
+        "absent",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Queenright",
+        "90"
+      ],
+      "latency_s": 2.36722993850708,
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 282,
+        "total_tokens": 857,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "The brood is spotty \u2014 lots of empty cells mixed with capped and uncapped.",
+      "answer": "",
+      "retrieved": [
+        "spotty_mixed",
+        "solid_scattered_uncapped",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "differential",
+        "Varroa",
+        "queen"
+      ],
+      "latency_s": 2.516116142272949,
+      "usage": {
+        "prompt_tokens": 723,
+        "completion_tokens": 300,
+        "total_tokens": 1023,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "Brood is only in the center of the frame \u2014 tight cluster, nothing at the edges.",
+      "answer": "",
+      "retrieved": [
+        "center_cluster_only",
+        "peripheral_brood",
+        "absent",
+        "drone_only_pupal"
+      ],
+      "expected": [
+        "center",
+        "Queenright",
+        "Dwindling"
+      ],
+      "latency_s": 2.5190398693084717,
+      "usage": {
+        "prompt_tokens": 665,
+        "completion_tokens": 300,
+        "total_tokens": 965,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "This comb is black \u2014 really old.",
+      "answer": "Replace immediately. This comb is overdue and potentially harmful to colony health.",
+      "retrieved": [
+        "black_old",
+        "brace_comb",
+        "burr_comb",
+        "cross_comb"
+      ],
+      "expected": [
+        "Replace",
+        "old",
+        "narrow"
+      ],
+      "latency_s": 1.5021638870239258,
+      "usage": {
+        "prompt_tokens": 949,
+        "completion_tokens": 170,
+        "total_tokens": 1119,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "The comb is dark brown \u2014 been in the hive a while.",
+      "answer": "The dark brown comb, which has been in the hive for several cycles (12-16), requires rotation. According to the ontology context, the action is to **rotate out this season** by moving the comb to the outside of the brood box or replacing it with new foundation/frame. This prevents",
+      "retrieved": [
+        "dark_brown",
+        "golden_medium",
+        "nosema_dysentery",
+        "black_old"
+      ],
+      "expected": [
+        "Rotate",
+        "dark_brown"
+      ],
+      "latency_s": 2.5171070098876953,
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 300,
+        "total_tokens": 874,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 13,
+      "question": "How often should I rotate my brood comb?",
+      "answer": "",
+      "retrieved": [
+        "dark_brown",
+        "drone_comb_in_worker_area",
+        "absent",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "3-4 years",
+        "12-16",
+        "cocoon"
+      ],
+      "latency_s": 2.50860595703125,
+      "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 300,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 213
+        }
+      }
+    },
+    {
+      "n": 14,
+      "question": "There's webbing and tunnels in the comb \u2014 looks like wax moth.",
+      "answer": "The beekeeper's observation of webbing and tunnels in the comb, which resembles wax moth damage, indicates the need to **remove affected frames immediately**. If the comb is salvageable, freeze the frame for 48 hours to kill larvae and clean out webbing. If the comb is too damaged,",
+      "retrieved": [
+        "wax_moth_damage",
+        "brace_comb",
+        "burr_comb",
+        "wax_moths"
+      ],
+      "expected": [
+        "wax moth",
+        "Remove",
+        "weak"
+      ],
+      "latency_s": 2.5604636669158936,
+      "usage": {
+        "prompt_tokens": 853,
+        "completion_tokens": 300,
+        "total_tokens": 1153,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 15,
+      "question": "Lots of burr comb on these frames \u2014 is this genetic?",
+      "answer": "The presence of burr comb on the frames may indicate a genetic predisposition, as the ontology notes that chronic comb-building across seasons suggests a proactive genetics issue. While the exact confidence level is low (0.15 for \"both\"), the context explicitly states that chronic burr",
+      "retrieved": [
+        "burr_comb",
+        "brace_comb",
+        "cross_comb",
+        "black_old"
+      ],
+      "expected": [
+        "space",
+        "genetics",
+        "scrape"
+      ],
+      "latency_s": 2.853304147720337,
+      "usage": {
+        "prompt_tokens": 954,
+        "completion_tokens": 300,
+        "total_tokens": 1254,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 16,
+      "question": "I see queen cells along the bottom edge of the frames, multiple peanut-shaped ones.",
+      "answer": "",
+      "retrieved": [
+        "swarm_cells",
+        "supersedure_cells",
+        "queen_cups_empty",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "SwarmPrep",
+        "swarm",
+        "split"
+      ],
+      "latency_s": 2.5243990421295166,
+      "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 300,
+        "total_tokens": 991,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 17,
+      "question": "There are a couple queen cells on the face of the frame, not the bottom edge.",
+      "answer": "The presence of queen cells on the face of the frame (not the bottom edge) indicates **Queenright** with 0.6 confidence. This suggests the colony is replacing its queen, and the cells are normal and healthy. DO NOT destroy them; let the new queen emerge, mate, and take over. Check back in 2",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "supersedure",
+        "DO NOT",
+        "Let"
+      ],
+      "latency_s": 2.5103230476379395,
+      "usage": {
+        "prompt_tokens": 632,
+        "completion_tokens": 300,
+        "total_tokens": 932,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 18,
+      "question": "Multiple eggs per cell and some eggs on the cell walls.",
+      "answer": "",
+      "retrieved": [
+        "eggs_present_multiple_per_cell",
+        "eggs_present_single",
+        "queen_not_found_eggs_present",
+        "distorted_cells"
+      ],
+      "expected": [
+        "LayingWorkers",
+        "Combine"
+      ],
+      "latency_s": 2.499786853790283,
+      "usage": {
+        "prompt_tokens": 512,
+        "completion_tokens": 300,
+        "total_tokens": 812,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 19,
+      "question": "I can't find the queen but there are single eggs in the cells.",
+      "answer": "The beekeeper's observation of single eggs in the cells indicates a **Queenright** state with high confidence (0.95). The presence of single eggs upright at the base suggests a recently mated queen who is actively laying eggs, confirming she was present within the last 3 days. \n\n**Answer",
+      "retrieved": [
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs",
+        "eggs_present_single",
+        "no_queen_no_eggs_no_cells"
+      ],
+      "expected": [
+        "Queenright",
+        "eggs",
+        "3 days"
+      ],
+      "latency_s": 2.518714189529419,
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 300,
+        "total_tokens": 969,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 20,
+      "question": "I see queen cups on the bottom bars but they're empty \u2014 no eggs.",
+      "answer": "",
+      "retrieved": [
+        "queen_cups_empty",
+        "no_queen_no_eggs_no_cells",
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs"
+      ],
+      "expected": [
+        "queen cups",
+        "NOT",
+        "empty"
+      ],
+      "latency_s": 2.5405070781707764,
+      "usage": {
+        "prompt_tokens": 811,
+        "completion_tokens": 300,
+        "total_tokens": 1111,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 21,
+      "question": "I'm seeing bees with shriveled, crumpled wings coming out of the cells.",
+      "answer": "",
+      "retrieved": [
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "pesticide_tongues_out",
+        "robbing_destroyed"
+      ],
+      "expected": [
+        "DWV",
+        "varroa",
+        "treat"
+      ],
+      "latency_s": 2.516587018966675,
+      "usage": {
+        "prompt_tokens": 667,
+        "completion_tokens": 300,
+        "total_tokens": 967,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 22,
+      "question": "Varroa mites visible on the backs of adult bees \u2014 small brown discs.",
+      "answer": "The beekeeper's observation indicates a **dwindling** state of the colony due to Varroa destructor mites. The visible mites (small brown discs on adult bees) confirm a **very high mite load**, requiring immediate action such as an alcohol wash or sugar shake to confirm the count",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible",
+        "no_visible_symptoms",
+        "dark_brown"
+      ],
+      "expected": [
+        "phoretic",
+        "treat",
+        "5%"
+      ],
+      "latency_s": 2.5189640522003174,
+      "usage": {
+        "prompt_tokens": 583,
+        "completion_tokens": 300,
+        "total_tokens": 883,
+        "prompt_tokens_details": {
+          "cached_tokens": 54
+        }
+      }
+    },
+    {
+      "n": 23,
+      "question": "My hive died \u2014 dead bees head-first in empty cells, no honey left.",
+      "answer": "The diagnosis is **Starvation**. The bees died head-first in empty cells, indicating they were unable to find food, likely due to insufficient honey stores or rapid consumption. The absence of honey and the presence of dead bees in empty cells confirm this scenario.",
+      "retrieved": [
+        "starved_headfirst",
+        "absconded",
+        "robbing_destroyed",
+        "spotty_mixed"
+      ],
+      "expected": [
+        "Starvation",
+        "starved",
+        "stores"
+      ],
+      "latency_s": 2.151158094406128,
+      "usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 253,
+        "total_tokens": 988,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 24,
+      "question": "Big pile of dead bees at the entrance with their tongues sticking out.",
+      "answer": "Pesticide poisoning. Acute exposure \u2014 bees died returning from foraging. Check with neighbors about recent spraying. Report to your state agricultural department if warranted. Move hives if exposure is chronic. The colony may recover if the queen survived",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst"
+      ],
+      "expected": [
+        "pesticide",
+        "tongues"
+      ],
+      "latency_s": 2.521343946456909,
+      "usage": {
+        "prompt_tokens": 580,
+        "completion_tokens": 300,
+        "total_tokens": 880,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    },
+    {
+      "n": 25,
+      "question": "Hive is empty, no dead bees, but there's brood left behind and some honey.",
+      "answer": "",
+      "retrieved": [
+        "absconded",
+        "starved_headfirst",
+        "robbing_destroyed",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Absconding",
+        "left",
+        "stress"
+      ],
+      "latency_s": 2.5014607906341553,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 300,
+        "total_tokens": 862,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      }
+    }
+  ]
+}

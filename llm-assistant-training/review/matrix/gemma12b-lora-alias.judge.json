@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Matches ontology alias: kettlebeetle means small hive beetle."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Accurate, terse; names Varroa destructor and managed-bee scope."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Correctly splits AFB/EFB; both notifiable in Georgia per ontology."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Correct identity and exotic, not established in continental US."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "Georgia-season ontology: August is dearth."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "Georgia-season ontology: March is spring buildup."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Correct drone-layer versus laying-worker differential and actions."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood reasonably infers queenright, healthy colony."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Proper differential for mixed spotty brood; avoids jumping to diagnosis."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Correctly frames tight center brood as season- and condition-dependent."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Black comb advice is sound: retire and replace."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb guidance correctly scaled to rotate out soon."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Retrieved context lacks a rotation interval; abstaining avoids inventing one."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Sound wax-moth response: remove, freeze if salvageable, fix weakness."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Matches ontology: space pressure and comb-happy genetics both possible."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Bottom-edge peanut cells indicate swarm preparation; split advised."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells read as supersedure; do not destroy."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple/walled eggs correctly indicate laying workers; combine advised."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs within days imply a recently laying queen."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty queen cups are benign; egg/jelly distinction is right."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV-varroa link and mite-treatment guidance are sound."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites imply heavy infestation; treat and confirm."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Headfirst dead bees in empty cells indicate starvation."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues-out entrance pile supports acute pesticide kill."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Empty hive with brood and stores fits absconding."
+  }
+}

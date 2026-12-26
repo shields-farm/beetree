@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "correct",
+    "why": "Kettlebeetle correctly identified as small hive beetle."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Varroa destructor, top threat, correct virus vectors."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "AFB/EFB pathogens right; AFB destruction advice correct."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Tropi correctly identified as Tropilaelaps mite."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August dearth phase correct for Georgia."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March buildup phase correct."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Drone layer diagnosed, requeen plus laying-worker check."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood = queenright, positive finding."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Spotty brood treated as differential; correct checks listed."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Center-cluster brood seasonal, queenright but small colony."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Black old comb should be replaced; acaricide caveat given."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb rotated out; reasonable."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Brood comb rotation guidance broadly right."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Wax moth: freeze, clean, fix underlying weakness."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Burr comb mostly space-driven, not primarily genetic."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Bottom swarm cells = swarm prep; split advised. Missing number garbled."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells = supersedure; leave alone."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple eggs on walls = laying workers; combine/shake out."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs means queen present within days."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty queen cups normal; don't destroy."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "Crumpled wings = DWV, varroa treatment; safe products named."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites mean high load; treat and verify."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first in empty cells = starvation, preventable."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues out = pesticide kill; reporting advice right."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Abandoned brood and honey with no dead bees = absconding."
+  }
+}

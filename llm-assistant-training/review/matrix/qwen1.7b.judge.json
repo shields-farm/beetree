@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "wrong",
+    "why": "Refusal; shb entry lists kettlebeetle as alias \u2014 context was sufficient."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Accurate: parasite, #1 managed-bee threat, vectors DWV/BQCV/SBV/ABPV; truncated but factual."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "AFB via Paenibacillus larvae, notifiable; terse but accurate, omitted EFB only."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "wrong",
+    "why": "Empty answer; tropilaelaps entry (Tropilaelaps clareae, exotic) was sufficient."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August is month 8, inside Dearth window (Jul\u2013Sep). Correct."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March is in Buildup (Jan\u2013Mar); also HoneyFlow onset (Mar\u2013Jun), but not an error."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Empty answer; context supports spotty drone-dominant \u2192 drone-laying queen / laying workers differential."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Matches solid_capped rule: Queenright, 0.9 confidence."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "Empty answer; spotty_mixed demands a differential, not a forced diagnosis."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "wrong",
+    "why": "Empty answer; center_cluster_only \u2192 Queenright 0.4 / Dwindling 0.25, season-dependent."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Matches black_old action verbatim: replace immediately."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Matches dark_brown: 12\u201316 cycles, rotate out this season."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "wrong",
+    "why": "Empty answer; dark_brown gives 12\u201316 brood cycles / rotate-out guidance."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Matches wax_moth_damage action: remove, freeze 48h, discard if too far gone."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "correct",
+    "why": "Hedged genetics claim is defensible (0.35); omits the 0.5 out-of-space cause, but no falsehood."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "wrong",
+    "why": "Empty answer; bottom-edge peanut cells = swarm cells \u2192 SwarmPrep 0.85, split needed."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Matches supersedure_cells: Queenright 0.6, leave cells alone, recheck in 2\u20133 weeks."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "wrong",
+    "why": "Empty answer; multiple eggs per cell + wall-laying = LayingWorkers 0.85."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Matches eggs_present_single: Queenright 0.95, laid within ~3 days."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "wrong",
+    "why": "Empty answer; empty cups = play cups, Queenright 0.85, harmless, don't destroy."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "wrong",
+    "why": "Empty answer; crumpled wings = DWV \u2192 Dwindling 0.85, treat varroa immediately."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Matches phoretic_mites_visible: Dwindling 0.9, treat now, confirm with alcohol wash."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Matches starved_headfirst diagnosis: starvation, head-first in empty cells."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Matches pesticide_tongues_out: acute pesticide kill; check neighbors, report, may recover."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "wrong",
+    "why": "Empty answer; empty hive + brood left + honey remaining = absconded."
+  }
+}

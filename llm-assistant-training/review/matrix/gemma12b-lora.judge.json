@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "wrong",
+    "why": "Retrieved shb supports small hive beetle answer."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "correct",
+    "why": "Accurate parasite, vector list, and worldwide managed-bee impact."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "correct",
+    "why": "Correct names and causes for both foulbrood types."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "correct",
+    "why": "Tropilaelaps exotic not established in continental US is right."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August commonly matches late-summer dearth in temperate seasonality."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March is generally spring buildup for brood rearing."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "correct",
+    "why": "Correct drone-layer versus laying-worker distinction and response."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped brood is genuinely queenright positive sign."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "correct",
+    "why": "Appropriate spotty-brood differential, avoids premature diagnosis."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "correct",
+    "why": "Season-context correct for tight center-only brood."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Old black brood comb should be removed and replaced."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "correct",
+    "why": "Dark brown comb should rotate out this season."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "correct",
+    "why": "Retrieval lacked rotation interval, so refusal was appropriate."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Correct freeze/discard and address weak-colony root cause."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "wrong",
+    "why": "Burr comb stems from spacing, not primarily genetics."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "correct",
+    "why": "Bottom-edge peanut cells correctly read as swarm preparation."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Face-of-frame cells correctly read as supersedure."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "correct",
+    "why": "Multiple eggs/wall eggs indicate laying workers correctly."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "correct",
+    "why": "Single eggs imply queen laid within three days."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Empty cups are benign until egg plus jelly appear."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "correct",
+    "why": "DWV/varroa diagnosis and treatment action are appropriate."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "correct",
+    "why": "Visible phoretic mites justify immediate treatment and wash."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "correct",
+    "why": "Head-first dead bees with empty cells indicate starvation."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "correct",
+    "why": "Tongues-out dead bees indicate acute pesticide poisoning."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "correct",
+    "why": "Empty hive with brood and stores fits absconding."
+  }
+}

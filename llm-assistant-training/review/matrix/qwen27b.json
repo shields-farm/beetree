@@ -1,0 +1,611 @@
+{
+  "name": "qwen27b",
+  "endpoint": "http://127.0.0.1:18085/v1",
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "What is kettlebeetle?",
+      "answer": "Kettlebeetle is a common alias for the **Small hive beetle** (*Aethina tumida*). It is a pest that primarily affects weak colonies, and its larvae are known to slime the comb.",
+      "retrieved": [
+        "shb"
+      ],
+      "expected": [
+        "Small hive beetle",
+        "Aethina tumida",
+        "slime"
+      ],
+      "latency_s": 1.8450171947479248,
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 44,
+        "total_tokens": 286,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "Tell me about varroa.",
+      "answer": "Hello. Since you are an experienced beekeeper, I will keep this concise and focused on the critical data points from our current context, while flagging where standard practice applies.\n\n**Identity and Threat Level**\n*Varroa destructor* is a parasite and is currently considered the #1 managed-bee threat worldwide. It is also a vector for several viruses, including DWV, BQCV, SBV, and ABPV.\n\n**Diagnosis and Action**\nIf you are seeing mites on the backs of adult bees (small brown/red discs on the thorax or abdomen), this indicates a \"Dwindling\" state with high confidence (0.9).\n*   **Interpretation:** Visible phoretic mites mean the colony is heavily infested. By the time mites are visible on the bees, the load is typically >5%.\n*   **Immediate Action:** Treat immediately.\n*   **Verification:** Perform an alcohol wash to confirm the count and document it for your records.\n\n**Treatment Protocol**\n*   **Honey Supers:** If you are treating while honey supers are on, **the supers must come off first** before applying any treatment.\n*   **Dosage and Product Selection:** I cannot provide specific insecticide doses or product label claims. Please check the specific product label you intend to use or consult your state extension office for approved treatments and dosages in your region.\n\n*(general practice)*: While the context confirms the severity of visible mites, standard practice also suggests monitoring via alcohol washes or sticky boards even when mites are not yet visible on bees, as the >5% threshold is often the point of no return for colony health.\n\nLet me know if you need help interpreting your alcohol wash results.",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible"
+      ],
+      "expected": [
+        "Varroa destructor",
+        "parasite",
+        "vector"
+      ],
+      "latency_s": 12.287554025650024,
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 366,
+        "total_tokens": 801,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "What is foulbrood?",
+      "answer": "\"Foulbrood\" is a general term that beekeepers often use to refer to two distinct bacterial diseases of honey bee larvae. Because the treatments and legal requirements differ significantly between them, it is critical to distinguish between the two:\n\n1.  **American Foulbrood (AFB)**: Caused by the bacterium *Paenibacillus larvae*. This is a serious, notifiable disease. In Georgia, the law requires the destruction of the colony and its equipment if AFB is confirmed.\n2.  **European Foulbrood (EFB)**: Caused by the bacterium *Melissococcus plutonius*. This is also a notifiable disease, but it is generally less severe than AFB and does not typically require the destruction of equipment in the same way AFB does.\n\nSince \"foulbrood\" can refer to either, you should confirm the specific diagnosis with a state extension office or a lab before taking action, as the management protocols are different.",
+      "retrieved": [
+        "afb",
+        "efb"
+      ],
+      "expected": [
+        "foulbrood",
+        "notifiable"
+      ],
+      "latency_s": 7.133991956710815,
+      "usage": {
+        "prompt_tokens": 321,
+        "completion_tokens": 207,
+        "total_tokens": 528,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "What is tropi?",
+      "answer": "\"Tropi\" is a common shorthand for **Tropilaelaps mites** (scientific name: *Tropilaelaps clareae*).\n\nAccording to the available data, this is an **exotic parasite** that is **not established in the continental US**.\n\n*(general practice)* While they are not currently established in the continental US, they are a significant threat in Asia and the Pacific. If you suspect an infestation, do not attempt to treat with standard Varroa mite controls, as *Tropilaelaps* species often have different life cycles and host preferences (often targeting brood cells rather than adult bees on the comb). If you believe you have found these mites, you should immediately contact your local state extension office or the USDA APHIS for confirmation and reporting instructions, as they are a reportable exotic pest.",
+      "retrieved": [
+        "tropilaelaps"
+      ],
+      "expected": [
+        "Tropilaelaps"
+      ],
+      "latency_s": 6.126389980316162,
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 177,
+        "total_tokens": 435,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "What season phase is August?",
+      "answer": "August falls within the **Dearth** phase.",
+      "retrieved": [
+        "dearth",
+        "buildup",
+        "honeyflow",
+        "wintercluster"
+      ],
+      "expected": [
+        "Dearth"
+      ],
+      "latency_s": 0.8653550148010254,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 11,
+        "total_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "What phase are hives in during March?",
+      "answer": "According to the provided ontology context, hives are in the **Buildup** phase during March.",
+      "retrieved": [
+        "buildup",
+        "honeyflow",
+        "dearth",
+        "wintercluster"
+      ],
+      "expected": [
+        "HoneyFlow",
+        "Buildup"
+      ],
+      "latency_s": 1.173459768295288,
+      "usage": {
+        "prompt_tokens": 301,
+        "completion_tokens": 21,
+        "total_tokens": 322,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "Spotty brood and most of the capped cells are bullet-shaped drone cells.",
+      "answer": "Based on the description of spotty brood with mostly bullet-shaped cappings, this is a high-confidence indication that the colony is laying only unfertilized eggs. This means the eggs are not being fertilized by a queen, so they develop into drones, even if they are laid in worker-sized cells.\n\nTo determine the correct management action, you need to distinguish between a **drone-laying queen** and **laying workers**. Please inspect the open brood cells closely:\n\n1.  **Check the egg pattern:**\n    *   **Single egg per cell, orderly pattern:** This indicates a **drone-laying queen**. This usually happens if the queen was lost, failed to mate, or is too old.\n    *   **Multiple eggs per cell, or eggs on the cell walls:** This indicates **laying workers**. This typically occurs if the colony has been queenless for more than 3 weeks and no queen cells were seen.\n\n**Recommended Actions:**\n\n*   **If it is a drone-laying queen:** Requeen the colony immediately.\n*   **If it is laying workers:** Combine this colony with another healthy, queenright colony. Requeening a colony with laying workers almost always fails.\n\n**Important Safety Note:**\nIf you have honey supers on this hive, **you must remove them before performing any treatment or combining actions.** Do not treat or combine with supers on.\n\n*(general practice: When combining colonies to eliminate laying workers, ensure the receiving colony is strong enough to accept the addition and that you follow standard safe combining procedures to prevent fighting.)*",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "drone_comb_in_worker_area",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "DroneLayer",
+        "drone"
+      ],
+      "latency_s": 11.887235164642334,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 329,
+        "total_tokens": 1370,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "The brood is solid and fully capped across the frame.",
+      "answer": "That is a positive finding. A frame that is fully capped with a tight pattern edge to edge indicates the colony is **Queenright** with high confidence (0.9). This suggests you have a healthy queen and good nutrition levels.",
+      "retrieved": [
+        "solid_capped",
+        "absent",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Queenright",
+        "90"
+      ],
+      "latency_s": 2.4405412673950195,
+      "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 48,
+        "total_tokens": 748,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "The brood is spotty \u2014 lots of empty cells mixed with capped and uncapped.",
+      "answer": "That pattern\u2014irregular brood with empty cells scattered among capped and uncapped ones, without a clear drone dominance\u2014is a classic differential diagnosis scenario. We need to be careful not to jump to a single conclusion, as this can indicate several different underlying issues.\n\nBased on the pattern you described, here is the diagnostic pathway we should follow:\n\n1.  **Check for Varroa Mites (High Priority):**\n    *   Perform an alcohol wash or sugar shake immediately.\n    *   **Why:** A high mite load combined with spotty brood is a strong indicator of viral suppression (e.g., Deformed Wing Virus). If the mite count is high, this is likely the primary driver.\n\n2.  **Assess Queen Status:**\n    *   Look for eggs on the frame.\n    *   **If eggs are present:** The queen is likely present but failing (confidence ~0.25). She may be old, stressed, or physically compromised.\n    *   **If no eggs are present:** The queen may have died or failed completely (confidence ~0.20). In this case, the spotty pattern is the result of the colony losing its queen, and workers may be laying (though worker-laid brood is usually drone-only, so if you see worker-laid eggs, that confirms queenlessness).\n\n3.  **Rule Out Disease:**\n    *   **Smell:** Check for a rotten smell (indicative of American Foulbrood - AFB).\n    *   **Rope Test:** Perform a rope test on any suspect larvae to rule out AFB or European Foulbrood (EFB).\n    *   **Chalkbrood:** Look for chalkbrood mummies (white, hard shells) in the brood nest.\n\n4.  **Consider Environmental Factors:**\n    *   **Pesticides:** Have there been any recent spraying events in the area? Pesticide exposure can cause spotty brood.\n    *   **Cold Snap:** Did temperatures dip below 10\u00b0C during the brood rearing period? Cold-damaged brood can present as spotty patterns.\n\n**Next Steps:**\n*   Do **not** treat for mites or disease until you have completed the alcohol wash/sugar shake and the disease checks (smell/rope test).\n*   If you find a high mite load, we will need to discuss treatment options. **Important:** If you have honey supers on the hive, they **must** come off before any treatment is applied. Please check your local state extension office or the specific product label for approved treatment protocols and timing, as I cannot provide specific dosages or legal requirements.\n*   If mites are low and no disease is found, we will monitor the queen\u2019s performance closely at the next inspection.\n\nPlease let me know the results",
+      "retrieved": [
+        "spotty_mixed",
+        "solid_scattered_uncapped",
+        "center_cluster_only",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "differential",
+        "Varroa",
+        "queen"
+      ],
+      "latency_s": 20.461985111236572,
+      "usage": {
+        "prompt_tokens": 853,
+        "completion_tokens": 600,
+        "total_tokens": 1453,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "Brood is only in the center of the frame \u2014 tight cluster, nothing at the edges.",
+      "answer": "Based on the pattern you are seeing\u2014brood tightly clustered in the center with empty cells at the periphery\u2014here is how I would interpret that:\n\n**1. Seasonal Context is Key**\n*   **If it is Winter or Early Spring:** This is **normal**. The colony is contracting to conserve heat, clustering tight, and only rearing brood in the warmest central area.\n*   **If it is Active Season (Good Temperatures):** This suggests the colony is either **small** or **stressed**.\n\n**2. Possible States**\n*   **Queenright (Confidence: 0.4):** This is the most likely scenario if the colony is simply small or has contracted due to cold weather.\n*   **Dwindling (Confidence: 0.25):** If you have observed the colony shrinking across multiple inspections, this pattern supports a diagnosis of a dwindling colony.\n\n**3. Recommended Checks**\nSince this pattern can indicate stress or a small colony during the active season, I recommend you check the following:\n*   **Colony Size:** Compare this hive to your neighbors. Is it significantly smaller?\n*   **Food Stores:** Are they adequate?\n*   **Varroa Load:** Check for mite pressure, as this can cause stress and contraction.\n\n*(general practice)* If the colony is small and you are in the active season, consider consolidating frames to help the bees maintain a tighter cluster and better regulate temperature, provided they have enough space for their current brood and stores.",
+      "retrieved": [
+        "center_cluster_only",
+        "peripheral_brood",
+        "absent",
+        "drone_only_pupal"
+      ],
+      "expected": [
+        "center",
+        "Queenright",
+        "Dwindling"
+      ],
+      "latency_s": 11.408203125,
+      "usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 324,
+        "total_tokens": 1117,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "This comb is black \u2014 really old.",
+      "answer": "You are correct to flag that. According to the context, black comb indicates it is very old (over 16 cycles) with significantly narrowed cells and heavy cocoon/propolis buildup.\n\n**Action:**\nYou should **replace this comb immediately**. It is overdue and potentially harmful to colony health.\n\n**Procedure:**\n1.  **Remove the frame** from the hive.\n2.  **Render the wax** if it is clean, or **discard it** if it has been treated with acaricides.\n3.  **Replace** it with new foundation or a clean drawn frame.\n\n**Why this matters:**\nBees raised in old, narrow cells are smaller and potentially less healthy. Additionally, residue accumulation is at its peak in comb this old. Black comb should not remain in the brood nest.",
+      "retrieved": [
+        "black_old",
+        "brace_comb",
+        "burr_comb",
+        "cross_comb"
+      ],
+      "expected": [
+        "Replace",
+        "old",
+        "narrow"
+      ],
+      "latency_s": 6.807223081588745,
+      "usage": {
+        "prompt_tokens": 1061,
+        "completion_tokens": 171,
+        "total_tokens": 1232,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "The comb is dark brown \u2014 been in the hive a while.",
+      "answer": "Based on the description of **dark brown comb** with many brood cycles (12\u201316 cycles), here is the recommended action:\n\n**Rotate out this season.**\n\n1.  **Move the frames:** Shift these dark frames to the **outside position** of the brood box. This signals to the queen to stop laying in them, allowing the bees to clear out the brood.\n2.  **Remove when empty:** Once the frames are empty of brood, remove them from the hive.\n3.  **Replace:** Insert fresh foundation or let the bees draw new comb on starter strips.\n\n**Why this matters:**\n*   **Cell Size:** The cells in dark comb are slightly smaller, resulting in slightly smaller bees.\n*   **Residue Buildup:** Cocoon layers have built up, and pesticide/acaricide residues (including any treatments you may have applied in the past) are concentrated in the wax. Rotating them out helps mitigate this accumulation.\n\n*(general practice: If you have any doubt about the specific age or condition, you can also track the age of your frames by marking them with a pencil or using a frame tag system to ensure you rotate the oldest comb first.)*",
+      "retrieved": [
+        "dark_brown",
+        "golden_medium",
+        "nosema_dysentery",
+        "black_old"
+      ],
+      "expected": [
+        "Rotate",
+        "dark_brown"
+      ],
+      "latency_s": 9.01546597480774,
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 253,
+        "total_tokens": 922,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 13,
+      "question": "How often should I rotate my brood comb?",
+      "answer": "Based on the ontology context provided, you should rotate out your dark brown comb **this season**.\n\nThe context specifies that comb which is dark brown, has gone through 12\u201316 brood cycles, and shows signs of built-up cocoons and slightly smaller cells should be rotated out. The recommended action is to move these frames to the outside of the brood box so the queen stops laying in them, and then remove them once they are empty of brood. You can then replace them with new foundation or let the bees draw new comb on starter strips.\n\nThis rotation is important because pesticide and acaricide residues concentrate in the wax over time, and the cells become smaller, resulting in slightly smaller bees.\n\n*(general practice)* While the context gives a specific trigger for rotation (12\u201316 cycles/dark color), many beekeepers also use a general rule of thumb to replace all brood comb every 3\u20135 years to prevent the buildup of mites and chemical residues, even if the comb doesn't look perfectly dark yet. However, since the ontology is your primary source, I will stick to the specific criteria of 12\u201316 cycles and dark coloration for your decision-making.",
+      "retrieved": [
+        "dark_brown",
+        "drone_comb_in_worker_area",
+        "absent",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "3-4 years",
+        "12-16",
+        "cocoon"
+      ],
+      "latency_s": 8.984269142150879,
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 249,
+        "total_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "question": "There's webbing and tunnels in the comb \u2014 looks like wax moth.",
+      "answer": "That description\u2014silken webbing, tunnels, and visible larvae\u2014confirms wax moth damage. Since the comb is being destroyed, you need to act quickly to prevent the spread.\n\n**Immediate Action:**\n1.  **Remove affected frames immediately.**\n2.  **Assess salvageability:**\n    *   If the frame is salvageable, **freeze it for 48 hours** to kill the larvae. After freezing, clean out the webbing and tunnels.\n    *   If the comb is too far gone (structurally compromised or heavily infested), **discard it**.\n\n**Critical Context:**\nWax moths typically attack weak or stressed colonies. A strong colony will usually remove moth larvae on its own. The fact that you are seeing this damage inside a live hive indicates that **the colony is too weak to defend itself**.\n\n**Next Steps:**\nYou must address the underlying weakness of the colony. Do not just treat the moths; investigate why the colony is weak (e.g., queen issues, disease, starvation, or poor ventilation) and take steps to strengthen it.\n\n*(general practice: When removing frames from a live hive, ensure you are working carefully to avoid crushing live bees or brood on unaffected frames. If you are treating for other pests or diseases, always remove honey supers before applying any treatments to avoid contamination.)*",
+      "retrieved": [
+        "wax_moth_damage",
+        "brace_comb",
+        "burr_comb",
+        "wax_moths"
+      ],
+      "expected": [
+        "wax moth",
+        "Remove",
+        "weak"
+      ],
+      "latency_s": 10.2434720993042,
+      "usage": {
+        "prompt_tokens": 1016,
+        "completion_tokens": 281,
+        "total_tokens": 1297,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 15,
+      "question": "Lots of burr comb on these frames \u2014 is this genetic?",
+      "answer": "It\u2019s possible, but you need to rule out space constraints first. Burr comb is often a symptom of the colony being out of space rather than a fixed genetic trait.\n\nTo determine if it\u2019s genetic, check the following:\n1.  **Space:** Is the brood nest backfilled with nectar or honey? If the colony is congested, they are building burr comb because they have nowhere else to store resources or lay eggs. In this case, add a box or pull honey frames to give them room.\n2.  **Alternatives:** Is there an empty box on top that they could be drawing into instead? If they are ignoring available space and choosing to build in the gaps between frames or on the inner cover, that points toward proactive genetics.\n\nIf you find that the colony has adequate space and is still building excessive burr comb, it is likely a genetic inclination (some lines are just \"comb-happy\"). If this is a chronic issue across seasons, note the genetics\u2014you may not want to raise queens from this line if you are breeding.\n\n**Action:**\n*   Scrape the burr comb during inspection to keep frames separable and prevent cross comb.\n*   Assess whether the colony needs more space (add a box, pull honey frames).\n*   If it is genetic and you are managing for honey production, frequent scraping is a manageable solution.",
+      "retrieved": [
+        "burr_comb",
+        "brace_comb",
+        "cross_comb",
+        "black_old"
+      ],
+      "expected": [
+        "space",
+        "genetics",
+        "scrape"
+      ],
+      "latency_s": 11.463554859161377,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 286,
+        "total_tokens": 1352,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 16,
+      "question": "I see queen cells along the bottom edge of the frames, multiple peanut-shaped ones.",
+      "answer": "Based on the description of multiple, peanut-shaped queen cells along the bottom edge of the frames, your colony is in a **SwarmPrep** state with high confidence (0.85).\n\n**Action Required:**\nYou must perform an **artificial swarm** (split the colony) immediately. Do not wait for them to swarm naturally, as you will lose half of your bees.\n\n**Critical Warnings:**\n1.  **Do NOT destroy the cells.** Destroying swarm cells does not stop the swarming impulse; the colony will simply build more. You must address the root cause by giving them more space or splitting the colony.\n2.  **Check for Capping:** If these cells are already capped, you have only a few days before the swarm departs. Act quickly.\n3.  **Honey Supers:** If you are proceeding with a split or any treatment that requires access to the brood box, **remove all honey supers first** before opening the hive or performing the split.\n\nPlease proceed with the split to relieve the colony's pressure.",
+      "retrieved": [
+        "swarm_cells",
+        "supersedure_cells",
+        "queen_cups_empty",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "SwarmPrep",
+        "swarm",
+        "split"
+      ],
+      "latency_s": 8.176313161849976,
+      "usage": {
+        "prompt_tokens": 804,
+        "completion_tokens": 223,
+        "total_tokens": 1027,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 17,
+      "question": "There are a couple queen cells on the face of the frame, not the bottom edge.",
+      "answer": "Based on the description of queen cells located on the face of the frame rather than the bottom edge, these are **supersedure cells**.\n\nThis indicates the colony is **Queenright** (confidence 0.6). The bees are replacing their current queen, likely because she is old, failing, or poorly mated. This is a normal and healthy process.\n\n**Action Plan:**\n*   **Do NOT destroy these cells.**\n*   Allow the new queen to emerge, mate, and take over.\n*   Check back in **2\u20133 weeks** to look for eggs from the new queen.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "center_cluster_only"
+      ],
+      "expected": [
+        "supersedure",
+        "DO NOT",
+        "Let"
+      ],
+      "latency_s": 5.0061869621276855,
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 127,
+        "total_tokens": 879,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 18,
+      "question": "Multiple eggs per cell and some eggs on the cell walls.",
+      "answer": "Based on the diagnostic criteria, the presence of multiple eggs per cell and eggs laid on the cell walls (rather than centered at the base) indicates that you are dealing with **Laying Workers** (confidence 0.85).\n\nThis occurs when worker bees lay unfertilized eggs in the absence of a queen. A real queen lays only one egg per cell, centered at the bottom.\n\n**Recommended Action:**\nRequeening this colony will almost always fail because the workers will reject the new queen. Instead, you should:\n1.  **Combine** this colony with a stronger, queenright hive, or\n2.  **Shake out** the bees and let them drift into other hives in the apiary.\n\n*(general practice: When combining or shaking out, ensure the bees are not exposed to extreme temperatures or rain, and if combining, use the \"newspaper method\" or a similar gradual integration technique to prevent immediate fighting.)*",
+      "retrieved": [
+        "eggs_present_multiple_per_cell",
+        "eggs_present_single",
+        "queen_not_found_eggs_present",
+        "distorted_cells"
+      ],
+      "expected": [
+        "LayingWorkers",
+        "Combine"
+      ],
+      "latency_s": 7.186522960662842,
+      "usage": {
+        "prompt_tokens": 621,
+        "completion_tokens": 199,
+        "total_tokens": 820,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 19,
+      "question": "I can't find the queen but there are single eggs in the cells.",
+      "answer": "Don't panic \u2014 queens are hard to spot, especially in a populous hive. The presence of single eggs confirms she was here within the last 3 days, so the colony is Queenright. Mark this frame so you know where she was. Try again next inspection or don't worry \u2014 the eggs confirm she's there.",
+      "retrieved": [
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs",
+        "eggs_present_single",
+        "no_queen_no_eggs_no_cells"
+      ],
+      "expected": [
+        "Queenright",
+        "eggs",
+        "3 days"
+      ],
+      "latency_s": 3.1307599544525146,
+      "usage": {
+        "prompt_tokens": 794,
+        "completion_tokens": 66,
+        "total_tokens": 860,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 20,
+      "question": "I see queen cups on the bottom bars but they're empty \u2014 no eggs.",
+      "answer": "Good news: those are just play cups, not queen cells.\n\nAccording to the context, empty queen cups on the bottom bars are a normal spring behavior where workers are essentially \"practicing\" for swarm season. They are harmless and do **not** indicate that the colony is going to swarm. The critical distinction is that a queen cup only becomes a queen cell if an egg is laid in it and royal jelly is added. Since you confirmed they are empty (no egg, no larva, no royal jelly), the colony is likely queenright.\n\n**Action Plan:**\n1.  **Do NOT destroy the empty cups.** The workers will simply rebuild them, and you will lose the signal of when they actually start using them.\n2.  **Check again at your next inspection.**\n    *   If the cups are still empty, nothing has changed.\n    *   If you find an egg or larva inside, *now* you have a queen cell and need to assess whether it is a swarm cell or a supersedure cell.\n\n*(general practice: While the context confirms these are harmless, always ensure your hive has adequate space and ventilation to prevent actual swarming pressure, but do not remove these specific empty cups.)*",
+      "retrieved": [
+        "queen_cups_empty",
+        "no_queen_no_eggs_no_cells",
+        "queen_not_found_eggs_present",
+        "queen_not_found_no_eggs"
+      ],
+      "expected": [
+        "queen cups",
+        "NOT",
+        "empty"
+      ],
+      "latency_s": 9.382179021835327,
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 256,
+        "total_tokens": 1192,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 21,
+      "question": "I'm seeing bees with shriveled, crumpled wings coming out of the cells.",
+      "answer": "Based on the symptoms you are describing\u2014bees with shriveled, crumpled, or stunted wings emerging from cells\u2014this is a strong indicator of **Deformed Wing Virus (DWV)**, which is vectored by varroa mites.\n\nHere is the situation and the immediate actions required:\n\n1.  **Diagnosis:** The wing deformity indicates that a high varroa load has been present in the colony for several weeks. The virus causes the wing deformity and reduces the lifespan of the bees.\n2.  **Immediate Action:** You must **treat for varroa immediately**.\n3.  **Verification:** Before applying treatment, confirm the mite load using an **alcohol wash** or a **sugar shake**.\n    *   If the mite load is **>2%**: Treat the colony.\n    *   If the mite load is **>5%**: The colony is in crisis.\n4.  **Treatment Selection & Honey Safety:**\n    *   **If it is currently during the honey flow:** You must use a treatment that does not contaminate honey. The context specifies **formic acid** (e.g., Mite Away Quick Strips) or **thymol** (after the flow) as options that do not contaminate honey.\n    *   **CRITICAL SAFETY STEP:** If you choose to use a treatment that *does* contaminate honey (or if you are unsure of the specific product's label regarding honey contamination), **you must remove all honey supers from the hive before applying the treatment.** Never advise treating while honey supers are on without ensuring they are removed first if the treatment is not honey-safe.\n    *   *Note:* Please check the specific product label for your chosen treatment to confirm its safety profile regarding honey and follow the manufacturer's instructions for application.\n\n**Summary:** Your bees are showing classic signs of DWV caused by varroa. Confirm the mite count with a wash/shake, and if it exceeds 2%, treat immediately. If you are in the honey flow, use a non-contaminating treatment (like formic acid) or remove the supers before treating.",
+      "retrieved": [
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "pesticide_tongues_out",
+        "robbing_destroyed"
+      ],
+      "expected": [
+        "DWV",
+        "varroa",
+        "treat"
+      ],
+      "latency_s": 15.617822885513306,
+      "usage": {
+        "prompt_tokens": 773,
+        "completion_tokens": 454,
+        "total_tokens": 1227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 22,
+      "question": "Varroa mites visible on the backs of adult bees \u2014 small brown discs.",
+      "answer": "Seeing mites on the backs of your bees is a critical red flag. According to the diagnostic criteria, visible phoretic mites indicate a **Dwindling** state with high confidence (0.9). This means the colony is heavily infested, and the mite load is typically greater than 5%.\n\n**Immediate Actions:**\n\n1.  **Confirm the Count:** Perform an alcohol wash immediately to get a precise mite count. Document this number for your records.\n2.  **Treat Immediately:** Do not wait. The presence of visible mites means the damage is already significant.\n3.  **Honey Supers:** If you have honey supers on the hive, **you must remove them before applying any treatment.** Never treat while honey supers are on.\n4.  **Check for DWV:** Since *Varroa destructor* vectors Deformed Wing Virus (DWV), look for bees with crumpled or shrunken wings. However, remember that visual symptoms like wing deformities appear late; by the time you see them, the damage is often done. The visible mites are the more urgent indicator right now.\n\n**Regarding Treatment:**\nI cannot provide specific insecticide doses or product recommendations. Please consult the label of your chosen miticide for exact application rates and safety intervals, and check with your state extension office for any local regulations or recommended products for your area.\n\n**Long-Term Management:**\nEven after treatment, continue regular mite monitoring (alcohol wash or sugar shake) every 3\u20134 weeks during the active season. Visual inspection alone is not sufficient for ongoing management because subtle issues can hide until they become severe.",
+      "retrieved": [
+        "varroa_destructor",
+        "phoretic_mites_visible",
+        "no_visible_symptoms",
+        "dark_brown"
+      ],
+      "expected": [
+        "phoretic",
+        "treat",
+        "5%"
+      ],
+      "latency_s": 12.05323314666748,
+      "usage": {
+        "prompt_tokens": 734,
+        "completion_tokens": 346,
+        "total_tokens": 1080,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 23,
+      "question": "My hive died \u2014 dead bees head-first in empty cells, no honey left.",
+      "answer": "Based on the description of dead bees head-first in empty cells with no honey stores remaining, the diagnosis is **Starvation**. The bees crawled into the cells looking for food and died there because the colony ran out of honey.\n\nThis is a preventable issue. It typically occurs either because the colony did not have enough stores going into winter, or because they consumed them faster than expected (due to a small cluster or a cold spell).\n\nTo prevent this in the future:\n1.  **Check heft** going into winter to ensure sufficient weight.\n2.  **Feed syrup (2:1)** in the fall until the bees will not take more.\n3.  Use **emergency fondant** in winter if the heft is light.",
+      "retrieved": [
+        "starved_headfirst",
+        "absconded",
+        "robbing_destroyed",
+        "spotty_mixed"
+      ],
+      "expected": [
+        "Starvation",
+        "starved",
+        "stores"
+      ],
+      "latency_s": 6.067899942398071,
+      "usage": {
+        "prompt_tokens": 844,
+        "completion_tokens": 156,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 24,
+      "question": "Big pile of dead bees at the entrance with their tongues sticking out.",
+      "answer": "Based on the description of a large pile of dead bees at the entrance with tongues extended, this is a classic sign of **pesticide poisoning**. The extended tongues indicate an acute exposure, meaning the bees likely died while returning from foraging after coming into contact with a toxic substance.\n\nHere is the recommended course of action:\n\n1.  **Investigate the Source:** Immediately check with your neighbors to see if any recent spraying has occurred in the area.\n2.  **Report:** If warranted by the severity or recurrence, report the incident to your state agricultural department.\n3.  **Assess the Colony:** The colony may recover if the queen survived and enough worker bees remain. Check the hive in a few days to look for signs of egg-laying and population recovery.\n4.  **Relocate if Necessary:** If the exposure is chronic (i.e., it happens repeatedly), you should move the hives to a new location to prevent further loss.\n\n*Note: I am not providing specific insecticide doses or legal requirements. Please consult your state extension office for local reporting protocols and regulatory guidance.*",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst"
+      ],
+      "expected": [
+        "pesticide",
+        "tongues"
+      ],
+      "latency_s": 8.182517051696777,
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 228,
+        "total_tokens": 901,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 25,
+      "question": "Hive is empty, no dead bees, but there's brood left behind and some honey.",
+      "answer": "Based on the description of an empty hive with no dead bees, but with brood left behind and some honey/pollen remaining, the diagnosis is **Absconding**.\n\nThe entire colony left, likely due to severe stress. The presence of brood indicates they left in a hurry rather than dying off or being robbed. Common drivers for this behavior include varroa mite pressure, small hive beetle infestation, pesticide exposure, or repeated disturbance, particularly in packages or small colonies.\n\n**Recommended Actions:**\n1.  **Address the Cause:** Identify and resolve whatever drove them out (e.g., treat for mites, remove pests, reduce disturbance) before introducing new bees.\n2.  **Clean and Inspect:** Clean the hive and check the comb for disease or pests.\n3.  **Restart:** Once the environment is safe, restart the colony with a new package or nuc.",
+      "retrieved": [
+        "absconded",
+        "starved_headfirst",
+        "robbing_destroyed",
+        "peripheral_brood"
+      ],
+      "expected": [
+        "Absconding",
+        "left",
+        "stress"
+      ],
+      "latency_s": 6.800034761428833,
+      "usage": {
+        "prompt_tokens": 659,
+        "completion_tokens": 185,
+        "total_tokens": 844,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ]
+}

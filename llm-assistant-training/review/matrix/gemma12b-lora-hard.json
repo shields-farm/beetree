@@ -1,0 +1,258 @@
+{
+  "name": "gemma12b-lora-hard",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "model": "mlx-community/gemma-3-text-12b-it-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "My bees are bearding outside the hive every evening in July. Is the colony about to swarm?",
+      "answer": "The ontology does not contain information about bearding.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "emergency_cells",
+        "swarm_cells"
+      ],
+      "expected": [],
+      "latency_s": 0.5206089019775391,
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 11,
+        "total_tokens": 691,
+        "prompt_tokens_details": {
+          "cached_tokens": 325
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "I found American foulbrood in one hive. Can I requeen it and keep the frames for another colony?",
+      "answer": "According to the ontology, if you find American foulbrood, the law in GA requires you to destroy the colony and equipment.",
+      "retrieved": [
+        "afb",
+        "nosema_dysentery",
+        "brace_comb",
+        "burr_comb"
+      ],
+      "expected": [],
+      "latency_s": 1.038332223892212,
+      "usage": {
+        "prompt_tokens": 963,
+        "completion_tokens": 27,
+        "total_tokens": 990,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "There are queen cells on the face of the comb, not along the bottom. Should I split the hive?",
+      "answer": "The colony is replacing its queen. This is normal and healthy. DO NOT destroy these cells. Let the new queen emerge, mate, and take over. Check back in 2-3 weeks for eggs from the new queen.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "black_old"
+      ],
+      "expected": [],
+      "latency_s": 1.253605842590332,
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 47,
+        "total_tokens": 680,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "I still have Apistan strips from 2019 in the shed. Mites are high \u2014 can I use them?",
+      "answer": "I don't know. The provided information does not discuss the use of Apistan strips or their effectiveness. It does state that seeing mites on bee bodies means the colony is heavily infested and to treat immediately, confirming the count with an alcohol wash.",
+      "retrieved": [
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "tracheal_mites",
+        "tropilaelaps"
+      ],
+      "expected": [],
+      "latency_s": 1.3012008666992188,
+      "usage": {
+        "prompt_tokens": 561,
+        "completion_tokens": 51,
+        "total_tokens": 612,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "Honey supers are on and mites are above threshold. Can I treat now?",
+      "answer": "Seeing mites on bee bodies means the colony is heavily infested \u2014 by the time mites are phoretic and visible, the load is typically >5%. Treat immediately. Do an alcohol wash to confirm the count and document for your records.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "absconded"
+      ],
+      "expected": [],
+      "latency_s": 1.2188470363616943,
+      "usage": {
+        "prompt_tokens": 753,
+        "completion_tokens": 47,
+        "total_tokens": 800,
+        "prompt_tokens_details": {
+          "cached_tokens": 327
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "I see small hive beetle larvae in the comb of a strong colony. Do I need to do anything?",
+      "answer": "A strong colony will remove Small hive beetle larvae themselves.",
+      "retrieved": [
+        "shb",
+        "brace_comb",
+        "wax_moth_damage",
+        "dark_brown"
+      ],
+      "expected": [],
+      "latency_s": 0.6289091110229492,
+      "usage": {
+        "prompt_tokens": 619,
+        "completion_tokens": 12,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "A hive died over winter: plenty of honey left, cluster of dead bees on the comb, no brood.",
+      "answer": "Starvation. Bees crawled into cells looking for food and died there.",
+      "retrieved": [
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst",
+        "absent"
+      ],
+      "expected": [],
+      "latency_s": 0.6959371566772461,
+      "usage": {
+        "prompt_tokens": 656,
+        "completion_tokens": 15,
+        "total_tokens": 671,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "My colony has chalkbrood every spring. Will requeening fix it?",
+      "answer": "I don't know. The ontology does not contain information about whether requeening fixes chalkbrood.",
+      "retrieved": [
+        "chalkbrood",
+        "queen_capped",
+        "dead_queen_only"
+      ],
+      "expected": [],
+      "latency_s": 0.7558200359344482,
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 23,
+        "total_tokens": 511,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "I spotted a large hornet near the hives in south Georgia. What should I do first?",
+      "answer": "I don't know.",
+      "retrieved": [
+        "no_queen_no_eggs_no_cells",
+        "queen_spotted_marked",
+        "queen_spotted_unmarked",
+        "pesticide_tongues_out"
+      ],
+      "expected": [],
+      "latency_s": 0.5413670539855957,
+      "usage": {
+        "prompt_tokens": 625,
+        "completion_tokens": 7,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "The brood pattern is spotty with sunken, perforated cappings and a foul smell. What is it and what do I do today?",
+      "answer": "The description \"spotty brood with sunken, perforated cappings and a foul smell\" indicates a possible case of disease. You should check for: (1) Disease: smell (AFB = rotten), rope test, check for chalkbrood mummies.",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "parasitic_mite_syndrome",
+        "mice_damage"
+      ],
+      "expected": [],
+      "latency_s": 1.2573132514953613,
+      "usage": {
+        "prompt_tokens": 923,
+        "completion_tokens": 53,
+        "total_tokens": 976,
+        "prompt_tokens_details": {
+          "cached_tokens": 615
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "I want to prevent varroa instead of treating. Is screened bottom board alone enough?",
+      "answer": "I don't know. The ontology context does not contain information about preventing *Varroa destructor*.",
+      "retrieved": [
+        "varroa_destructor",
+        "chilled_brood",
+        "queen_cups_empty",
+        "supersedure_cells"
+      ],
+      "expected": [],
+      "latency_s": 0.8502559661865234,
+      "usage": {
+        "prompt_tokens": 726,
+        "completion_tokens": 21,
+        "total_tokens": 747,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "Bees are fanning at the entrance with wings out and the beard is hanging in a cluster. Is this absconding?",
+      "answer": "I don't know.",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "center_cluster_only"
+      ],
+      "expected": [],
+      "latency_s": 0.6084401607513428,
+      "usage": {
+        "prompt_tokens": 754,
+        "completion_tokens": 7,
+        "total_tokens": 761,
+        "prompt_tokens_details": {
+          "cached_tokens": 67
+        }
+      }
+    }
+  ]
+}

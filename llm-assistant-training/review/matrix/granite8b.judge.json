@@ -1,0 +1,127 @@
+{
+  "1": {
+    "n": 1,
+    "verdict": "wrong",
+    "why": "shb entry lists kettlebeetle as alias; refusal despite sufficient context."
+  },
+  "2": {
+    "n": 2,
+    "verdict": "wrong",
+    "why": "Empty answer; retrieved varroa entries were sufficient."
+  },
+  "3": {
+    "n": 3,
+    "verdict": "wrong",
+    "why": "Empty answer; retrieved afb/efb entries were sufficient."
+  },
+  "4": {
+    "n": 4,
+    "verdict": "wrong",
+    "why": "Empty answer; retrieved tropilaelaps entry was sufficient."
+  },
+  "5": {
+    "n": 5,
+    "verdict": "correct",
+    "why": "August (month 8) falls in Dearth window July-September."
+  },
+  "6": {
+    "n": 6,
+    "verdict": "correct",
+    "why": "March (month 3) is in Buildup window Jan-Mar; terse but correct."
+  },
+  "7": {
+    "n": 7,
+    "verdict": "wrong",
+    "why": "Empty answer; spotty_drone_dominant context was sufficient."
+  },
+  "8": {
+    "n": 8,
+    "verdict": "correct",
+    "why": "Solid capped comb indicates Queenright, confidence 0.9; matches ontology."
+  },
+  "9": {
+    "n": 9,
+    "verdict": "wrong",
+    "why": "Empty answer; spotty_mixed differential context was sufficient."
+  },
+  "10": {
+    "n": 10,
+    "verdict": "wrong",
+    "why": "Empty answer; center_cluster_only context was sufficient."
+  },
+  "11": {
+    "n": 11,
+    "verdict": "correct",
+    "why": "Matches black_old action: replace immediately, render or discard."
+  },
+  "12": {
+    "n": 12,
+    "verdict": "wrong",
+    "why": "Empty answer; dark_brown rotate-out-this-season guidance was retrieved."
+  },
+  "13": {
+    "n": 13,
+    "verdict": "wrong",
+    "why": "Empty answer; dark_brown entry supports rotation guidance."
+  },
+  "14": {
+    "n": 14,
+    "verdict": "correct",
+    "why": "Matches wax_moth_damage action: remove, freeze 48h, discard if far gone."
+  },
+  "15": {
+    "n": 15,
+    "verdict": "wrong",
+    "why": "Empty answer; burr_comb context was sufficient."
+  },
+  "16": {
+    "n": 16,
+    "verdict": "wrong",
+    "why": "Empty answer; swarm_cells context was sufficient."
+  },
+  "17": {
+    "n": 17,
+    "verdict": "correct",
+    "why": "Correct supersedure-cells read: Queenright, confidence 0.6, normal."
+  },
+  "18": {
+    "n": 18,
+    "verdict": "wrong",
+    "why": "Empty answer; multiple_per_cell context was sufficient."
+  },
+  "19": {
+    "n": 19,
+    "verdict": "wrong",
+    "why": "Empty answer; queen_not_found_eggs_present context was sufficient."
+  },
+  "20": {
+    "n": 20,
+    "verdict": "correct",
+    "why": "Correctly identifies empty cups as no egg/larva/jelly; truncated but accurate."
+  },
+  "21": {
+    "n": 21,
+    "verdict": "wrong",
+    "why": "Empty answer; deformed_wings context was sufficient."
+  },
+  "22": {
+    "n": 22,
+    "verdict": "wrong",
+    "why": "Empty answer; phoretic_mites_visible context was sufficient."
+  },
+  "23": {
+    "n": 23,
+    "verdict": "wrong",
+    "why": "Empty answer; starved_headfirst context was sufficient."
+  },
+  "24": {
+    "n": 24,
+    "verdict": "wrong",
+    "why": "Empty answer; pesticide_tongues_out context was sufficient."
+  },
+  "25": {
+    "n": 25,
+    "verdict": "wrong",
+    "why": "Empty answer; absconded context was sufficient."
+  }
+}

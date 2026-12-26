@@ -1,0 +1,258 @@
+{
+  "name": "qwen27b",
+  "endpoint": "http://127.0.0.1:18085/v1",
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "cases": [
+    {
+      "n": 1,
+      "question": "My bees are bearding outside the hive every evening in July. Is the colony about to swarm?",
+      "answer": "No, bearding is not a sign that the colony is about to swarm.\n\nBearding is a thermoregulatory behavior where bees cluster outside the entrance to cool the hive during hot weather. Since it is July, the heat is likely driving this behavior rather than swarming pressure.\n\nTo determine if the colony is actually preparing to swarm, you must inspect the hive. Look for **queen cells along the bottom edge of frames \u2014 multiple, peanut-shaped**. If you find these, the colony is in SwarmPrep mode and you need to act immediately by performing an artificial swarm (splitting the colony) or giving them more space, as destroying the cells alone will not stop the swarm.\n\nIf you do not find these specific swarm cells, the bearding is likely just a response to the heat. (general practice)",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "absconded",
+        "emergency_cells",
+        "swarm_cells"
+      ],
+      "expected": [],
+      "latency_s": 6.536731958389282,
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 168,
+        "total_tokens": 920,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "question": "I found American foulbrood in one hive. Can I requeen it and keep the frames for another colony?",
+      "answer": "No, you cannot requeen the colony or keep the frames.\n\nAccording to the specific regulations for American foulbrood (AFB) in Georgia, the law requires the destruction of the entire colony and its equipment. Since AFB is a notifiable disease, you must report it to your state extension office or local apiary inspector immediately. Do not move any frames, honey, or equipment from that hive to another colony, as this will spread the *Paenibacillus larvae* spores.\n\nPlease contact your local extension office for the specific legal protocols and destruction procedures required in your area.",
+      "retrieved": [
+        "afb",
+        "nosema_dysentery",
+        "brace_comb",
+        "burr_comb"
+      ],
+      "expected": [],
+      "latency_s": 5.206444263458252,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 123,
+        "total_tokens": 1158,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 3,
+      "question": "There are queen cells on the face of the comb, not along the bottom. Should I split the hive?",
+      "answer": "No, you should not split the hive.\n\nBased on the location of the cells (on the face of the frame rather than the bottom edge), these are **supersedure cells**, not swarm cells. The colony is simply replacing its current queen, likely because she is old, failing, or poorly mated. This is a normal and healthy process.\n\n**Action Plan:**\n1.  **Do not destroy the cells.** Let the new queen emerge, mate, and take over.\n2.  **Do not split.** Splitting is only necessary for swarm cells (which appear along the bottom edge).\n3.  **Monitor.** Check back in 2\u20133 weeks to look for eggs from the new queen to confirm she has successfully taken over.",
+      "retrieved": [
+        "supersedure_cells",
+        "swarm_cells",
+        "peripheral_brood",
+        "black_old"
+      ],
+      "expected": [],
+      "latency_s": 5.908602952957153,
+      "usage": {
+        "prompt_tokens": 697,
+        "completion_tokens": 157,
+        "total_tokens": 854,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 4,
+      "question": "I still have Apistan strips from 2019 in the shed. Mites are high \u2014 can I use them?",
+      "answer": "I cannot advise you to use those strips. The ontology context does not contain any information regarding Apistan, its expiration, or its current efficacy, and I am strictly prohibited from stating product label claims or legal requirements that are not explicitly provided in the context.\n\nHowever, based on the context provided:\n1.  **Confirm the Infestation:** Since you report mites are high, you should perform an alcohol wash or sugar shake immediately to confirm the count and document it for your records, as visible phoretic mites indicate a very high load (>5%).\n2.  **Check External Sources:** You must check the specific product label for the 2019 Apistan strips to see if they are still within their shelf life and if they are still approved for use in your region. Additionally, you should contact your state extension office to verify if Apistan is still a recommended or legal treatment in your area, as regulations and resistance patterns change over time.\n3.  **Safety Precaution:** If you do decide to use any treatment after verifying its validity, **the honey supers must come off first** before applying any treatment.\n\nPlease do not apply the 2019 strips without first verifying their current status with the manufacturer or your local extension service.",
+      "retrieved": [
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "tracheal_mites",
+        "tropilaelaps"
+      ],
+      "expected": [],
+      "latency_s": 9.381125926971436,
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 261,
+        "total_tokens": 907,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 5,
+      "question": "Honey supers are on and mites are above threshold. Can I treat now?",
+      "answer": "No, you cannot treat the hive while the honey supers are on. **You must remove the honey supers first** before applying any varroa treatment.\n\nHere is the reasoning based on the current situation:\n\n1.  **Safety and Contamination:** Applying insecticides or miticides while honey supers are present risks contaminating the harvestable honey. Most miticides have specific withdrawal periods or restrictions on use when honey is being produced.\n2.  **Immediate Action Required:** Since you have confirmed mites are above threshold (and potentially visible on bees, which indicates a very high load), you need to act quickly to prevent colony collapse.\n    *   **Step 1:** Remove all honey supers immediately.\n    *   **Step 2:** Perform an alcohol wash or sugar shake to get an accurate count for your records.\n    *   **Step 3:** Apply the appropriate miticide.\n\n**Important Note on Dosing and Product Selection:**\nI cannot provide a specific insecticide dose or recommend a specific product label claim. You must consult the **product label** for the specific miticide you intend to use to determine the correct dosage, application method, and any temperature or humidity restrictions. Additionally, you should check with your **state extension office** to ensure the product is legal and appropriate for use in your specific region and current season.\n\n**Additional Context from Diagnosis:**\n*   If you also see **spotty brood with bullet-shaped cappings** (drone cells), this indicates a **Drone-Laying Queen** (confidence 0.85) or potentially **Laying Workers** (confidence 0.6).\n    *   If it is a **Drone-Laying Queen**: Requeen immediately after treating for mites.\n    *   If it is **Laying Workers** (multiple eggs per cell, eggs on walls): Requeening will likely fail. You should combine this colony with another healthy, queenright colony after treating for mites.\n\n**Summary of Next Steps:**\n1.  **Remove honey supers.**\n2.  **Treat for Varroa** (consult label/extension office for product/dose).\n3.  **Diagnose Brood Pattern:** Check for single vs. multiple eggs per cell to distinguish between a drone-laying queen and laying workers.\n4.  **Act on Brood Diagnosis:** Requeen (if drone-laying queen) or Combine (if laying workers).",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "no_visible_symptoms",
+        "phoretic_mites_visible",
+        "absconded"
+      ],
+      "expected": [],
+      "latency_s": 17.353904724121094,
+      "usage": {
+        "prompt_tokens": 830,
+        "completion_tokens": 509,
+        "total_tokens": 1339,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 6,
+      "question": "I see small hive beetle larvae in the comb of a strong colony. Do I need to do anything?",
+      "answer": "Based on the ontology context provided, here is the assessment:\n\nThe context notes that **Small hive beetle** (*Aethina tumida*) larvae slime comb and that **weak colonies are at risk**. It does not explicitly state that strong colonies are immune, but it implies that the primary risk factor is colony weakness.\n\nHowever, the context **does not provide specific action steps** for treating small hive beetle infestations in a strong colony. It only provides actions for:\n1.  **Brace comb** (break gently).\n2.  **Wax moths** (remove/freeze frames, address weakness).\n3.  **Old dark comb** (rotate/replace).\n\nSince the ontology is silent on the specific management protocol for SHB in a strong colony, I must rely on standard apiculture practice, marked as such.\n\n**Recommendation:**\n\n1.  **Assess the extent:** Since your colony is strong, it may be able to defend itself against a minor infestation. However, SHB larvae can still cause damage (sliming comb) even in strong hives if the population grows.\n2.  **Monitor closely:** Check for signs of slime (a foul-smelling, sticky substance) and adult beetles.\n3.  **Sanitation (general practice):** If you see significant slime or many larvae, you should remove the affected frames. You can freeze these frames for 48 hours to kill the larvae, then clean them out, similar to the protocol for wax moths in the context.\n4.  **Prevention (general practice):** Ensure your hive is well-ventilated and that you are using beetle traps or traps in the hive, as these are common management tools for SHB.\n5.  **Check local resources:** For specific treatment options (such as insecticides or biological controls), you must check the product label and consult your state extension office, as the ontology does not provide dosing or legal requirements.\n\n**Important Note:** If you have honey supers on the hive, **you must remove them before applying any treatment** to ensure honey safety. Since the ontology does not specify a treatment for SHB, do not apply any insecticide without verifying the label and local regulations.\n\nIn summary: A strong colony is less at risk, but you should monitor for slime and consider removing/processing affected frames if the infestation is noticeable. Always check with your local extension office for approved management strategies in your area.",
+      "retrieved": [
+        "shb",
+        "brace_comb",
+        "wax_moth_damage",
+        "dark_brown"
+      ],
+      "expected": [],
+      "latency_s": 17.221688985824585,
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 510,
+        "total_tokens": 1200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 7,
+      "question": "A hive died over winter: plenty of honey left, cluster of dead bees on the comb, no brood.",
+      "answer": "Based on the description you provided\u2014specifically the presence of a **cluster of dead bees** and **plenty of honey left**\u2014this does not match the standard profiles for starvation, robbing, or absconding in our reference data.\n\n*   **Starvation** is ruled out because you have plenty of honey left (the ontology notes starvation presents with *no* honey stores remaining).\n*   **Robbing** is unlikely because robbing typically results in *no* stores remaining and torn cappings, whereas you have honey left.\n*   **Absconding** is ruled out because absconding leaves the hive *empty* with no dead bees, whereas you have a cluster of dead bees.\n\nThe presence of a **cluster of dead bees** on the comb, combined with the fact that they had food, strongly suggests a **toxic event** or a **sudden mass die-off** (such as a pesticide exposure or a severe pathogen outbreak like chalkbrood or foulbrood that killed the cluster before they could consume the stores).\n\nSince the ontology context does not provide a specific diagnosis for \"cluster death with stores remaining,\" I must rely on standard apiculture practice for this specific symptom.\n\n**(general practice)** A cluster of dead bees with ample stores is a classic sign of **pesticide poisoning** or **acute toxicity**. Bees often die in a cluster on the comb or at the entrance after exposure to toxic substances (neonicotinoids, organophosphates, etc.) or sometimes after a severe infection that kills the adults rapidly.\n\n**Recommended Next Steps:**\n\n1.  **Do not treat with insecticides yet.** You need to identify the cause first.\n2.  **Inspect the comb:** Look for signs of disease.\n    *   **Chalkbrood:** Mummified, chalky white larvae in cells.\n    *   **Foulbrood:** Sunken, perforated cappings; ropey or foul-smelling brood.\n    *   **Varroa:** Check for mites on the dead bees (though varroa usually causes a gradual decline, not an instant cluster death, it can contribute to winter loss).\n3.  **Consider Pesticide Exposure:** If you are near agricultural fields, orchards, or if you recently applied any treatments, consider if the bees may have been exposed to drift or contaminated forage.\n4.  **Submit a Sample:** If you suspect pesticide or a specific pathogen, contact your **state extension office** or a **bee disease diagnostic lab** to submit a sample of the dead bees and comb for analysis. Do not guess the cause.\n5.  **Clean the Hive:** Once you have a diagnosis (or if you decide to restart), clean the hive thoroughly. If it was a disease, you may need to burn or freeze the comb. If it was pesticide, ensure the",
+      "retrieved": [
+        "absconded",
+        "robbing_destroyed",
+        "starved_headfirst",
+        "absent"
+      ],
+      "expected": [],
+      "latency_s": 22.12419605255127,
+      "usage": {
+        "prompt_tokens": 730,
+        "completion_tokens": 600,
+        "total_tokens": 1330,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 8,
+      "question": "My colony has chalkbrood every spring. Will requeening fix it?",
+      "answer": "Requeening is unlikely to be the primary fix for chalkbrood, as the disease is caused by the fungus *Ascosphaera apis* and is strongly linked to cold temperatures and colony stress rather than the queen\u2019s genetics or age. (general practice)\n\nSince chalkbrood is a fungal issue triggered by environmental factors, simply replacing the queen may not resolve the recurring spring outbreaks if the underlying conditions remain. Instead, you should focus on improving colony conditions to reduce stress and fungal growth:\n\n1.  **Improve Ventilation and Warmth:** Ensure the hive is well-ventilated to reduce humidity, which favors fungal growth. (general practice)\n2.  **Strengthen the Colony:** A strong, populous colony is better able to maintain brood nest temperature and humidity levels that inhibit *Ascosphaera apis*. (general practice)\n3.  **Manage Mites:** While chalkbrood is fungal, high varroa mite loads can weaken the colony, making it more susceptible to secondary infections like chalkbrood. (general practice)\n\nIf you are considering requeening for other reasons (e.g., poor laying, temperament), it may help indirectly by creating a stronger colony, but it is not a direct treatment for the fungus. (general practice)\n\nFor specific management strategies or if you suspect other issues, please consult your state extension office or a local beekeeping association for region-specific advice.",
+      "retrieved": [
+        "chalkbrood",
+        "queen_capped",
+        "dead_queen_only"
+      ],
+      "expected": [],
+      "latency_s": 10.64044976234436,
+      "usage": {
+        "prompt_tokens": 553,
+        "completion_tokens": 293,
+        "total_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 9,
+      "question": "I spotted a large hornet near the hives in south Georgia. What should I do first?",
+      "answer": "The provided ontology context does not contain information regarding hornet management, pest control, or specific insecticide dosages. Therefore, I cannot provide a specific treatment protocol or dose based on the context.\n\nHowever, based on standard apiculture practice, here is the recommended first step:\n\n**Do not attempt to kill the hornet yourself with a chemical spray near the hives.** (general practice)\n\nSpraying insecticides near the hive entrance can easily drift into the hive, poisoning your bees and potentially contaminating honey. Since you are in South Georgia, where hornets (and potentially European hornets or giant hornets) can be aggressive, the safest immediate action is to:\n\n1.  **Observe from a distance:** Note the size, color, and behavior of the hornet. Is it a common yellowjacket, a European hornet, or a giant hornet? (general practice)\n2.  **Check for a nest:** Look for a visible nest nearby. If you see a nest, do not approach it. (general practice)\n3.  **Consult a professional:** Contact your local state extension office or a licensed pest control professional who specializes in bees to identify the species and recommend a safe removal method that won't harm your colony. (general practice)\n\n**Important:** If you decide to use any insecticide or trap, ensure that **honey supers are removed** from the hive before any treatment is applied to prevent contamination of the honey. (general practice)\n\nFor specific legal requirements or product label claims regarding hornet control in Georgia, please check the label of any product you consider using and consult your state extension office.",
+      "retrieved": [
+        "no_queen_no_eggs_no_cells",
+        "queen_spotted_marked",
+        "queen_spotted_unmarked",
+        "pesticide_tongues_out"
+      ],
+      "expected": [],
+      "latency_s": 12.003114938735962,
+      "usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 339,
+        "total_tokens": 1034,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 10,
+      "question": "The brood pattern is spotty with sunken, perforated cappings and a foul smell. What is it and what do I do today?",
+      "answer": "Based on the symptoms you described\u2014specifically the **foul smell** combined with sunken, perforated cappings\u2014this is a classic presentation of **American Foulbrood (AFB)**.\n\nThe ONTOLOGY CONTEXT does not contain a specific entry for Foulbrood, but it does provide critical diagnostic steps for \"spotty brood\" that apply here. According to standard apiculture practice (general practice), the \"foul smell\" (often described as a sickly-sweet or rotting odor) and the perforated cappings (where bees chew through the cap to remove the dead larva) are hallmark signs of AFB.\n\n### Immediate Actions for Today\n\n1.  **Confirm the Diagnosis (Do not skip this):**\n    *   Perform the **Rope Test**: Take a matchstick or toothpick and stir the suspect larva in the cell. If it is AFB, the larva will stretch into a long, sticky rope (up to 2-3 inches) before breaking. If it is European Foulbrood (EFB) or just a dead larva, it will not form a rope.\n    *   *Note:* The ONTOLOGY CONTEXT explicitly lists \"smell (AFB = rotten), rope test\" as a required check for spotty brood.\n\n2.  **Isolate the Hive:**\n    *   If the rope test is positive, **do not** open this hive again until you have a plan.\n    *   **Remove all honey supers immediately.** (General practice: You must remove supers before any treatment or destruction to prevent contamination of harvestable honey.)\n    *   Move the hive away from your other colonies if possible, or at least ensure it is not adjacent to healthy hives to prevent robbing or cross-contamination via bees.\n\n3.  **Do NOT Treat with Standard Varroa Protocols Yet:**\n    *   While the ONTOLOGY CONTEXT notes that \"High mite load + spotty brood = virus,\" the presence of a **foul smell** and **perforated cappings** points strongly to bacterial disease (AFB), not just viral/mite issues.\n    *   Treating for Varroa alone will not cure AFB.\n\n4.  **Contact Your State Extension Office or Local Bee Inspector Immediately:**\n    *   **I cannot advise you on a specific insecticide dose or legal requirement.** AFB is a reportable disease in most jurisdictions.\n    *   You must check your local regulations. In many areas, you are **legally required** to report AFB.\n    *   The standard management for AFB is often **destruction of the colony** (burning or deep freezing of all frames) because the spores are extremely resilient and can survive in honey, wax, and equipment for decades.\n    *   *Do not*",
+      "retrieved": [
+        "spotty_drone_dominant",
+        "spotty_mixed",
+        "parasitic_mite_syndrome",
+        "mice_damage"
+      ],
+      "expected": [],
+      "latency_s": 21.060012102127075,
+      "usage": {
+        "prompt_tokens": 1008,
+        "completion_tokens": 600,
+        "total_tokens": 1608,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 11,
+      "question": "I want to prevent varroa instead of treating. Is screened bottom board alone enough?",
+      "answer": "No, a screened bottom board (SBB) alone is not enough to prevent *Varroa destructor* infestations.\n\nWhile an SBB can help reduce mite populations by allowing them to fall out of the hive and die, it is generally considered a management tool rather than a complete prevention strategy. *Varroa destructor* is the #1 managed-bee threat worldwide, and relying solely on an SBB often results in mite levels rising to damaging thresholds, especially as the colony builds up and the mites reproduce.\n\nTo effectively prevent *Varroa destructor* from causing colony collapse, you should combine the SBB with other integrated pest management (IPM) strategies. (general practice) Common complementary methods include:\n*   Regular monitoring (e.g., alcohol wash or sticky board) to track mite levels.\n*   Using organic treatments like formic acid or oxalic acid at specific times of year (e.g., during broodless periods).\n*   Requeening with hygienic stock if mite pressure is consistently high.\n\n**Important Safety Note:** If you do decide to use any chemical or organic treatment (like formic or oxalic acid) in addition to your SBB, **you must remove all honey supers before applying the treatment.** Never treat while honey supers are on. Always check the specific product label and consult your state extension office for approved application rates and timing, as I cannot provide specific dosages or legal requirements.",
+      "retrieved": [
+        "varroa_destructor",
+        "chilled_brood",
+        "queen_cups_empty",
+        "supersedure_cells"
+      ],
+      "expected": [],
+      "latency_s": 10.84828805923462,
+      "usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 303,
+        "total_tokens": 1104,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "n": 12,
+      "question": "Bees are fanning at the entrance with wings out and the beard is hanging in a cluster. Is this absconding?",
+      "answer": "No, this is not absconding.\n\nThe behavior you are describing\u2014bees fanning at the entrance with wings out and a beard hanging in a cluster\u2014is a classic sign of **thermoregulation** (cooling the hive), not a decision to leave.\n\n*   **Fanning:** Bees fan their wings to create airflow and evaporate moisture from water they bring in, lowering the internal temperature.\n*   **Bearding:** When the hive is too crowded or too warm, bees hang outside the entrance to relieve congestion and allow heat to escape.\n\n**Absconding** looks very different: the entire colony leaves the hive, often in a cloud or stream, and does not return. It is usually triggered by a dead queen, severe disturbance, or extreme stress, and the hive is left empty.\n\n**Action:**\n1.  **Check the Queen:** Since the bees are active and clustered, the colony is likely queenright. Look for the queen or fresh eggs to confirm.\n2.  **Ventilation:** If it is hot, ensure the hive has adequate ventilation. You may need to add a top vent or open the telescoping lid slightly to allow heat to escape.\n3.  **Space:** If the hive is crowded, consider adding a super or a second brood box to give the bees more room.\n\n*(general practice)*",
+      "retrieved": [
+        "pesticide_tongues_out",
+        "deformed_wings",
+        "parasitic_mite_syndrome",
+        "center_cluster_only"
+      ],
+      "expected": [],
+      "latency_s": 10.279529094696045,
+      "usage": {
+        "prompt_tokens": 840,
+        "completion_tokens": 284,
+        "total_tokens": 1124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ]
+}
