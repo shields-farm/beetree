@@ -261,196 +261,38 @@ same voice, distinct capability set and log — naming it for Ops' sake adds a
 fourth thing to keep consistent without buying isolation that the instance
 boundary already provides.
 
-### 8.0 Deployment placement: agentgateway runs on the microk8s cluster
+### 8. Cost controls: provider-level limits, no extra infrastructure
 
-The gateway is not a compose service on the Studio; it runs as a workload on the
-existing microk8s cluster, and Lorenzo/sandbox Buzz reach it over the tailnet /
-LAN like any other internal service.
+Lorenzo and sandbox Buzz each hold their own provider credentials — a separate
+Ollama API key and, for Lorenzo only, a separate OpenRouter key — in the
+instance's `.env` (gitignored, chmod 600). No keys in the repo, no keys in images.
 
-Decision driver: the gateway is shared infrastructure, not part of either agent's
-lifecycle. Keeping it off the Studio keeps the Studio a workload host and puts the
-policy plane where the rest of the shared services live.
+- **Ollama Cloud — $100/month** carved out of the existing $300 monthly budget.
+  Ollama has no per-key spend cap, so enforcement is a scheduled check against
+  `GET https://ollama.com/api/usage?range=7d&group_by=model` and
+  `GET https://ollama.com/api/balance`, run weekly by the admin side, with a
+  $25/week checkpoint and a flag at 60% of the monthly allowance. This is
+  monitoring, and the ADR says so rather than pretending otherwise.
+- **OpenRouter — $10/month**, per-key credit limit with a monthly reset. That one
+  is provider-enforced and hard: the key returns 402 when spent. Frontier models
+  only, escalation only, and on 402 Lorenzo degrades to the Ollama model and says
+  so — never errors at a collaborator because the frontier budget ran dry.
+- **Sandbox Buzz** gets the Ollama key only. No OpenRouter credential.
+- **Instance-side Hermes caps** (per-session/token limits) so a runaway loop stops
+  in the container rather than discovering the ceiling by spending it.
 
-Two ways to run it there, and the choice is not cosmetic:
+**Explicitly rejected: a model gateway/proxy in front of the providers**
+(agentgateway or equivalent). It is the only way to get a hard per-agent cap on
+Ollama, and it was scoped far enough to prove the cost: a new critical-path
+service, a standalone-vs-Kubernetes deployment decision that changes which budget
+features exist, and an auth redesign (virtual keys vs OIDC) where keyless and
+per-agent dollar caps pull in opposite directions. At two agents and $110/month
+that is more machinery than the spend justifies.
 
-1. **Standalone binary in a plain Deployment + ConfigMap/Secret.** Preserves
-   standalone-mode features — including the per-key **dollar budgets** and
-   **`allowedModels`** fields — without the Kubernetes CRD API. Costs: no
-   declarative `Agentgateway` CRDs, hand-managed config, no integration with
-   cluster-native tooling.
-2. **Kubernetes-native deployment (controller/CRDs).** The idiomatic path, but the
-   Kubernetes API does **not** carry `budgets` or `allowedModels` (per
-   agentgateway docs): you get token-bucket rate limits via local or an external
-   rate-limit server, and you lose the dollar-per-key cap and per-key model
-   allowlist until/unless upstream adds them.
-
-**Requirement before Lorenzo ships:** verify which mode we get in the cluster and
-that the §8 budget mechanics survive it. If mode (1) works, prefer it — it keeps
-§8's enforcement semantics intact. If only mode (2) is viable, §8 must be rewritten
-around token budgets (approximate dollars, drift on cache handling) and the
-OpenRouter cap becomes the only hard dollar wall.
-
-Cluster dependency risks, stated plainly:
-
-- The gateway's availability now inherits the cluster's. The Intel mini's known
-  LAN-dropout history and its dqlite-voter role make its rescheduling story worse
-  than a normal node: if the cluster loses quorum, the gateway goes with it and
-  both agents are blind. Acceptable, with eyes open, because the failure is
-  fail-closed and the gateway is stateless (budget counters in memory or in a
-  rate-limit store — restarts reset them).
-- Deploy with a PodDisruptionBudget-appropriate replica count if the gateway is
-  stateless enough to run 2; if the chosen mode keeps state in a single instance,
-  one replica and fast restart is the honest answer, not fake HA.
-- Secrets (upstream keys) live in a Kubernetes Secret created out-of-band, never
-  in the repo, never in a ConfigMap.
-
-### 8. Cost controls: both providers behind one gateway, per-key budgets enforced
-
-Lorenzo gets his own virtual keys — never the upstream provider credentials —
-behind an **agentgateway** (agentgateway.dev, the Linux-Foundation AI gateway)
-running on the microk8s cluster (see §8.0). Lorenzo and sandbox Buzz both
-point their `base_url` at the gateway; the gateway holds the real Ollama and
-OpenRouter keys and enforces budgets per key.
-
-Why a gateway rather than per-provider honor systems:
-
-- **Ollama has no per-key spend cap.** Without a gateway, "$100/month" on Ollama
-  is a dashboard someone remembers to read. agentgateway's per-key budgets are a
-  hard stop: the request is rejected once the window is spent, no human in the
-  loop. (Per-key **dollar** budgets are standalone-mode only and need model
-  pricing configured to compute realized cost; token budgets work anywhere but
-  approximate dollars. Pick one, say which, in the compose config.)
-- **Model allowlisting per key.** Lorenzo's virtual key can carry an
-  `allowedModels` list that excludes frontier models; the OpenRouter route
-  behind the gateway is the only path to them, and it has its own tiny cap.
-  Sandbox Buzz has no route to the OpenRouter backend at all.
-- **One enforcement point, one audit log.** Token counts, budget rejections, and
-  per-key attribution are emitted by the gateway; the admin persona reads that,
-  not two provider dashboards with different semantics.
-- **Failure behavior is explicit.** Budget exhausted → 429/402 to the agent,
-  which degrades to a clear "budget exhausted, ask Mark" answer instead of a
-  silent hang or an unbounded bill.
-
-Topology:
-
-```
-Studio (containers)                microk8s cluster
-┌────────────┐   LAN/tailnet   ┌────────────────┐
-│ Lorenzo    │ ───────────────►│  agentgateway  │──► Ollama Cloud (working budget)
-│ sandbox    │  virtual keys   │  (virtual keys │──► OpenRouter (frontier, $10/mo cap)
-│ Buzz       │                 │   budgets      │    secrets as k8s Secrets
-└────────────┘                 │   audit log)   │
-                               └────────────────┘
-```
-
-Allocation (unchanged in intent, now enforced):
-
-- **Ollama Cloud — $100/month** of the $300 budget, split across Lorenzo and
-  sandbox Buzz as separate virtual keys against one upstream key (or the
-  upstream key provisioned as a team account if the plan supports it).
-- **OpenRouter — $10/month**, frontier models only, escalation-only, its own
-  per-key budget at the gateway *and* OpenRouter's own per-key monthly limit as
-  a second, independent wall.
-- **Instance-side Hermes caps** still set, so a runaway loop stops at the
-  container before the gateway even sees the traffic. Gateway is the enforcer,
-  Hermes limits are the circuit breaker, provider limits are the backstop.
-
-Known costs of this choice, stated plainly:
-
-- **A new moving part.** agentgateway is one more container that must stay up;
-  if it dies, the agents lose provider access entirely. Mitigation: health
-  check + `restart: unless-stopped`, and accept it — a dead gateway failing
-  closed is preferable to an unmetered one. If it proves flaky in practice, the
-  fallback is per-provider budgets on OpenRouter plus soft monitoring on Ollama
-  (the previous §8 state), not a shrug.
-- **Dollar budgets are estimates.** Token-based caps count what the provider
-  reports (cached-token handling differs per provider); dollar caps need correct
-  pricing tables for each model route. Expect drift of a few percent; reconcile
-  monthly against provider invoices rather than trusting the dashboard to the cent.
-- **Streaming is not interruptible mid-flight.** Budgets reject the *next*
-  request; they cannot recall tokens already streamed. Enforcement granularity is
-  one request.
-- **Standalone mode, not Kubernetes.** Per-key budget fields (`budgets`,
-  `allowedModels`) do not exist in the Kubernetes API — fine here, but it means
-  this config is not portable to a k8s deployment without reworking to rate-limit
-  buckets.
-
-Open question carried forward: whether the $100 Ollama carve-out is a hard
-reallocation or a soft ceiling. With the gateway in place, a hard ceiling is now
-one config line, so the leaning is: set it hard from day one, revisit with a
-month of data.
-
-### 8.1 Lorenzo has zero provider credentials; all model traffic goes through the gateway
-
-"Goes through it for everything" is adopted as a hard rule, not a preference:
-
-- **No provider keys in Lorenzo's or sandbox Buzz's environment or config.**
-  The only reachable model endpoint is the agentgateway base URL with their
-  virtual keys. If a provider key is not held by the gateway, it does not exist
-  inside either container.
-- **All model traffic means all model traffic**: chat completions, tool/function
-  calls, embeddings, reranking, and summarization — for every configured model
-  route (Ollama Cloud and OpenRouter). If a future capability needs a model, a
-  route is added to the gateway; it does not get introduced as a side-channel.
-- **The gateway is the only path that can authenticate upstream.** That is the
-  enforcement — not diligence. Budgets and allowlists hold because the agents
-  have nothing with which to bypass them.
-- **What does not go through the gateway:** A2A traffic (agent-to-agent is not
-  LLM traffic), Slack Socket Mode egress, and Tailscale. The gateway governs
-  model calls, not the whole network.
-- **Degradation behavior is defined, not improvised:** on budget exhaustion
-  (429/402) Lorenzo tells the channel the budget is spent and stops; no silent
-  retry loops, no fallback to an unbudgeted provider, no borrowing from another
-  agent's key.
-- **Hardening option, later:** network-level egress rules on the compose network
-  so the agent containers cannot reach provider API domains at all, making the
-  gateway the only physical path even if a stray key were ever introduced. Not
-  required for v1; worth doing once the topology has settled.
-
-### 8.2 Keyless authentication for agents: what it means and what it costs
-
-Requirement: no long-lived provider credentials inside Lorenzo or sandbox Buzz.
-Three distinct hops, with different answers per hop:
-
-1. **Agent → gateway (agent authentication).** Solvable properly today via
-   `jwtAuth` in strict mode against an issuer's JWKS. Two ways to get there:
-   - **A. External IdP (true keyless).** e.g. Keycloak in the cluster (or
-     Tailscale workload identity if it is verified to fit — not yet confirmed).
-     Agents do a client-credentials grant, get short-lived JWTs, gateway verifies
-     via JWKS. Nothing static on the agents. Cost: a new critical-path dependency
-     (the IdP) on the auth path of both agents, plus JWKS reachability from the
-     gateway.
-   - **B. Short-lived virtual keys (recommended v1).** The gateway issues
-     short-lived virtual keys to agents via a bootstrap credential or sidecar
-     minting process; agents never hold a static provider key — only an
-     auto-rotated gateway credential. Keeps per-key dollar budgets and
-     `allowedModels` fully intact, no new always-on service. Weaker than A on
-     paper (a bootstrap secret exists somewhere) and far stronger in practice
-     than static keys sitting in env files.
-
-2. **Gateway → provider (provider authentication).** Not keyless, and not
-   fixable in our stack: Ollama Cloud and OpenRouter do not do workload identity
-   federation. The provider keys live in a Kubernetes Secret, held only by the
-   gateway. Agents cannot use them; that is the point of §8.1.
-
-3. **Enforcement accounting.** Dollar budgets attach to keys/tokens, not to JWT
-   subjects. Under option A, per-agent dollar enforcement degrades to: token-bucket
-   rate limits keyed on JWT claims, the OpenRouter account-level $10 cap, and
-   after-the-fact reconciliation. Under option B, per-key dollar budgets keep
-   working unchanged.
-
-Recommendation: **B for v1, A as a follow-up** once the cluster/IdP story is
-settled. Either satisfies "agents hold no static provider credentials"; only A is
-strictly "no static credentials of any kind," and it buys that with an extra
-always-on service on the auth path.
-
-Open verifications before either lands:
-- Whether microk8s exposes a usable in-cluster issuer, or whether Keycloak (or
-  equivalent) must be deployed.
-- Whether claims-keyed token buckets behave as needed in the chosen gateway mode
-  (standalone vs k8s — see §8.0; this interacts with the same decision).
-- Where the bootstrap credential for option B lives (cluster Secret, mounted at
-  pod start, never in the agent image or repo).
+Revisit trigger, so this is not a permanent no: two months where Ollama spend
+overruns the checkpoint without a corresponding bump in research output. Then the
+gateway conversation is earned; the earlier analysis lives in this PR's history
+rather than in the current text.
 
 ## Alternatives considered
 
