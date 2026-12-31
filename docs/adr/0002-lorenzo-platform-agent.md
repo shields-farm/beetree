@@ -267,12 +267,15 @@ Lorenzo and sandbox Buzz each hold their own provider credentials — a separate
 Ollama API key and, for Lorenzo only, a separate OpenRouter key — in the
 instance's `.env` (gitignored, chmod 600). No keys in the repo, no keys in images.
 
-- **Ollama Cloud — $100/month** carved out of the existing $300 monthly budget.
-  Ollama has no per-key spend cap, so enforcement is a scheduled check against
-  `GET https://ollama.com/api/usage?range=7d&group_by=model` and
-  `GET https://ollama.com/api/balance`, run weekly by the admin side, with a
-  $25/week checkpoint and a flag at 60% of the monthly allowance. This is
-  monitoring, and the ADR says so rather than pretending otherwise.
+- **Ollama Cloud — no separate cap.** Current total spend across everything is
+  around $111/month against the $300 budget, so a per-agent carve-out would be
+  policy theatre: it would restrict a line item that is not a problem yet, and the
+  number in it would be invented. Instead: separate API keys per agent (free, and
+  the only thing needed for attribution), one shared budget, and a weekly glance
+  at `GET https://ollama.com/api/usage?range=30d&group_by=model` to see the trend
+  and which agent is driving it. If Lorenzo's share ever becomes a material
+  fraction of the total, that is the moment to revisit — not before.
+
 - **OpenRouter — $10/month**, per-key credit limit with a monthly reset. That one
   is provider-enforced and hard: the key returns 402 when spent. Frontier models
   only, escalation only, and on 402 Lorenzo degrades to the Ollama model and says
@@ -289,10 +292,11 @@ features exist, and an auth redesign (virtual keys vs OIDC) where keyless and
 per-agent dollar caps pull in opposite directions. At two agents and $110/month
 that is more machinery than the spend justifies.
 
-Revisit trigger, so this is not a permanent no: two months where Ollama spend
-overruns the checkpoint without a corresponding bump in research output. Then the
-gateway conversation is earned; the earlier analysis lives in this PR's history
-rather than in the current text.
+Revisit trigger, so this is not a permanent no: a month where total Ollama spend
+climbs toward the $300 ceiling, or Lorenzo's attributed share becomes material,
+without a corresponding bump in research output. Then the gateway conversation is
+earned; the earlier analysis lives in this PR's history rather than in the current
+text.
 
 ## Alternatives considered
 
