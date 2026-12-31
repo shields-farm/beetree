@@ -334,6 +334,33 @@ reallocation or a soft ceiling. With the gateway in place, a hard ceiling is now
 one config line, so the leaning is: set it hard from day one, revisit with a
 month of data.
 
+### 8.1 Lorenzo has zero provider credentials; all model traffic goes through the gateway
+
+"Goes through it for everything" is adopted as a hard rule, not a preference:
+
+- **No provider keys in Lorenzo's or sandbox Buzz's environment or config.**
+  The only reachable model endpoint is the agentgateway base URL with their
+  virtual keys. If a provider key is not held by the gateway, it does not exist
+  inside either container.
+- **All model traffic means all model traffic**: chat completions, tool/function
+  calls, embeddings, reranking, and summarization — for every configured model
+  route (Ollama Cloud and OpenRouter). If a future capability needs a model, a
+  route is added to the gateway; it does not get introduced as a side-channel.
+- **The gateway is the only path that can authenticate upstream.** That is the
+  enforcement — not diligence. Budgets and allowlists hold because the agents
+  have nothing with which to bypass them.
+- **What does not go through the gateway:** A2A traffic (agent-to-agent is not
+  LLM traffic), Slack Socket Mode egress, and Tailscale. The gateway governs
+  model calls, not the whole network.
+- **Degradation behavior is defined, not improvised:** on budget exhaustion
+  (429/402) Lorenzo tells the channel the budget is spent and stops; no silent
+  retry loops, no fallback to an unbudgeted provider, no borrowing from another
+  agent's key.
+- **Hardening option, later:** network-level egress rules on the compose network
+  so the agent containers cannot reach provider API domains at all, making the
+  gateway the only physical path even if a stray key were ever introduced. Not
+  required for v1; worth doing once the topology has settled.
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
