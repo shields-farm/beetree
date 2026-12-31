@@ -276,10 +276,13 @@ Lorenzo the researcher) already carry the domain flavour. A themed name here wou
 have to compete with the customer-facing identity, the beekeeper, which is exactly
 the collision to avoid.
 
-Open sub-question: whether Admin gets its own Slack identity in Mark's experience
-(an ops voice he can address) or stays the capability set on the main instance he
-already talks to. Leaning: same instance, same voice — the name is for the ADR and
-the operator's mental model, not necessarily for a fourth bot in a channel.
+**Admin has no Slack identity.** It is not a bot in any channel, has no @handle,
+and never speaks in #bee-ai-research or anywhere else. It is the operator role Mark
+exercises through the main instance and, once it exists, the capability set that
+performs deploys, key rotations, log reads and research-log curation. The name
+exists for the ADR and the mental model, not for a fourth participant. Anything
+Admin does is attributable to Mark, which is the point: there is a human behind
+every privileged action in this stack.
 
 ### 8. Cost controls: provider-level limits, no extra infrastructure
 
