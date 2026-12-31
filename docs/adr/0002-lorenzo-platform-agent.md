@@ -118,6 +118,55 @@ in writing (can be a Slack message from him, captured in the repo):
 
 Until (1)–(4) are answered, Lorenzo ships with the public/ontology corpus only.
 
+### 6. Deployment: separate Hermes instance, Docker on the Intel mini
+
+Lorenzo runs as his own Hermes instance — not a profile on the Mac Studio — packaged
+as a Docker container and hosted on the 2014 Intel Mac mini (Ubuntu 24.04,
+Haswell i5-4278U, x86_64).
+
+Why a separate instance and not a profile on the Mac Studio:
+
+- **Blast radius.** Lorenzo holds research-channel credentials and (eventually)
+  Jamie-approved corpus slices. A separate instance means separate gateway,
+  separate secrets, separate memory DB — a compromise or a bug in the research
+  path cannot read Buzz's product context or Mark's personal agent state,
+  and vice versa.
+- **Lifecycle independence.** Lorenzo can be redeployed, rolled back, or wiped
+  without touching Buzz or the Mac Studio's other services.
+- **Cost accounting.** His tokens, compute, and logs are attributable — Jamie's
+  question about where artifacts live gets a clean answer.
+
+Why the Intel mini is a candidate, and what disqualifies it:
+
+- It is already provisioned (Ubuntu 24.04 bare metal) and otherwise underused.
+- It is x86_64, so the image must build for `linux/amd64` — fine, but not the same
+  arch as the rest of the fleet; do not assume ARM images pull cleanly.
+- **Known issue:** this box previously showed intermittent network drops on this
+  LAN (suspect cable/port/NIC), and it currently serves as a dqlite voter in the
+  microk8s cluster. Before Lorenzo lands there: (a) the network flakiness needs
+  diagnosing or the instance will flap mid-research; (b) taking it out of the
+  cluster or keeping it in is a separate cluster decision — colocating Lorenzo
+  with the voter role is acceptable only if resource headroom and the network fix
+  hold up.
+- The M4 mini is off the table (Claire's machine). The Mac Studio stays the
+  production home of Buzz and the BeeTree app.
+
+Operational requirements for the container:
+
+- Docker with `restart: unless-stopped`; healthcheck hitting the gateway.
+- Secrets via env file on the host (`.env`, gitignored, chmod 600) or Docker
+  secrets — never baked into the image, never in this repo.
+- State (memory DB, research-log working copy) on a mounted volume with backups;
+  the container itself stays stateless.
+- Egress restricted to what's needed: Slack (Socket Mode, outbound only), the
+  model provider API, and GitHub for research-log pushes if that's the chosen home.
+  No inbound ports; Socket Mode means no public URL.
+- Tailscale on the host for admin access; no direct SSH exposure.
+
+Fallback if the Intel mini fails the network/reliability check: a small VPS with
+the same container profile. That is a different cost and data-residency answer
+and needs Mark's explicit sign-off, not a default.
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
@@ -148,7 +197,8 @@ Until (1)–(4) are answered, Lorenzo ships with the public/ontology corpus only
    (`shields-farm/beetree-research-log`). Leaning sibling repo to keep this repo
    product-shaped; decide with Jamie.
 2. Compute and model for Lorenzo: default to the same backend as `/api/chat`, or a
-   stronger reasoning tier given research stakes? Cost cap per month?
+   stronger reasoning tier given research stakes? Cost cap per month? (Deployment
+   target decided — §6 — so this is now a model choice, not a host choice.)
 3. Does Lorenzo get write access to the KG/ontology (propose additions), or
    strictly read?
 4. Does Lorenzo ever speak to customers? (Default: no, categorically.)
