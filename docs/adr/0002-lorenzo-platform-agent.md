@@ -118,13 +118,13 @@ in writing (can be a Slack message from him, captured in the repo):
 
 Until (1)–(4) are answered, Lorenzo ships with the public/ontology corpus only.
 
-### 6. Deployment: separate Hermes instance, Docker on the Intel mini
+### 6. Deployment: separate Hermes instance, Docker on the Mac Studio (v1)
 
-Lorenzo runs as his own Hermes instance — not a profile on the Mac Studio — packaged
-as a Docker container and hosted on the 2014 Intel Mac mini (Ubuntu 24.04,
-Haswell i5-4278U, x86_64).
+Lorenzo runs as his own Hermes instance — not a second profile on the existing
+gateway — packaged as a Docker container and hosted on the Mac Studio
+(`marks-mac-studio.tail98610.ts.net`) alongside Buzz and the BeeTree app.
 
-Why a separate instance and not a profile on the Mac Studio:
+Why a separate *instance* matters even on the same host:
 
 - **Blast radius.** Lorenzo holds research-channel credentials and (eventually)
   Jamie-approved corpus slices. A separate instance means separate gateway,
@@ -132,28 +132,44 @@ Why a separate instance and not a profile on the Mac Studio:
   path cannot read Buzz's product context or Mark's personal agent state,
   and vice versa.
 - **Lifecycle independence.** Lorenzo can be redeployed, rolled back, or wiped
-  without touching Buzz or the Mac Studio's other services.
+  without touching Buzz or the rest of the Studio's services.
 - **Cost accounting.** His tokens, compute, and logs are attributable — Jamie's
   question about where artifacts live gets a clean answer.
 
-Why the Intel mini is a candidate, and what disqualifies it:
+Why the Mac Studio and not the Intel mini:
 
-- It is already provisioned (Ubuntu 24.04 bare metal) and otherwise underused.
-- It is x86_64, so the image must build for `linux/amd64` — fine, but not the same
-  arch as the rest of the fleet; do not assume ARM images pull cleanly.
-- **Known issue:** this box previously showed intermittent network drops on this
-  LAN (suspect cable/port/NIC), and it currently serves as a dqlite voter in the
-  microk8s cluster. Before Lorenzo lands there: (a) the network flakiness needs
-  diagnosing or the instance will flap mid-research; (b) taking it out of the
-  cluster or keeping it in is a separate cluster decision — colocating Lorenzo
-  with the voter role is acceptable only if resource headroom and the network fix
-  hold up.
-- The M4 mini is off the table (Claire's machine). The Mac Studio stays the
-  production home of Buzz and the BeeTree app.
+- The Intel mini (2014, Haswell i5-4278U) has a documented history of dropping off
+  this LAN, and it currently holds a dqlite voter role in the microk8s cluster.
+  A collaborator-facing agent on flaky hardware is a worse failure mode than a
+  collaborator-facing agent sharing hardware with the rest of the stack.
+- The Studio already has the runtime, the backups, the Tailscale path, and the
+  uptime. The marginal cost of one more container is close to zero; the marginal
+  cost of debugging a 2014 box's NIC is not.
+- The Intel mini stays a candidate for later (it is provisioned and cheap), but it
+  is a *second* failure domain with a known defect, not a safer one.
+
+What colocation costs, stated plainly:
+
+- **Fault isolation, not host isolation.** If the Studio reboots or its Docker VM
+  dies, Lorenzo goes down with Buzz. A separate box would have survived that.
+  Accepted for v1: the Studio already carries Buzz and can therefore already take
+  the research channel down with it, only now it is honest about it.
+- **Data residency is unchanged.** From Jamie's standpoint the Studio and the mini
+  are the same answer — both are Mark's house. Moving to the Studio does not weaken
+  the governance position, and it does not improve it. If Jamie ever needs the
+  corpus somewhere else, that is the VPS/external question, not a mini-vs-Studio
+  question.
+- **Resource contention.** The Studio's Docker VM must have an explicit CPU/RAM cap
+  so a research run cannot starve Buzz or the BeeTree server. Set it in compose;
+  do not leave it to the host scheduler.
+
+The separate-instance decision above is unaffected: same host does not mean same
+process, same secrets, or same trust boundary.
 
 Operational requirements for the container:
 
 - Docker with `restart: unless-stopped`; healthcheck hitting the gateway.
+- Explicit CPU/memory limits in the compose file (see contention above).
 - Secrets via env file on the host (`.env`, gitignored, chmod 600) or Docker
   secrets — never baked into the image, never in this repo.
 - State (memory DB, research-log working copy) on a mounted volume with backups;
@@ -163,9 +179,10 @@ Operational requirements for the container:
   No inbound ports; Socket Mode means no public URL.
 - Tailscale on the host for admin access; no direct SSH exposure.
 
-Fallback if the Intel mini fails the network/reliability check: a small VPS with
-the same container profile. That is a different cost and data-residency answer
-and needs Mark's explicit sign-off, not a default.
+Fallback paths, in order, if the Studio container proves inadequate:
+(a) the Intel mini once its network issue is diagnosed and the dqlite question is
+settled; (b) a small VPS with the same container profile — a different cost and
+data-residency answer that needs Mark's explicit sign-off, not a default.
 
 ### 7. Three planes, not two: the admin persona lives on the main instance
 
