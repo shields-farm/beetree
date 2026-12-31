@@ -167,6 +167,50 @@ Fallback if the Intel mini fails the network/reliability check: a small VPS with
 the same container profile. That is a different cost and data-residency answer
 and needs Mark's explicit sign-off, not a default.
 
+### 7. Three planes, not two: the admin persona lives on the main instance
+
+The split is three roles, not two:
+
+1. **Buzz** — product agent. Customer-facing, guarded, ships in the product.
+2. **Lorenzo** — platform/research agent. #bee-ai-research front door. Own
+   instance, own creds, no product or personal scope.
+3. **Admin persona** — lives on the main Hermes instance (Mac Studio), distinct
+   from both. This is the operator: deploys Lorenzo, rotates his tokens, reads his
+   logs, triggers research runs, curates the research log, decides what graduates
+   toward Buzz. Never speaks in #bee-ai-research as Lorenzo, never acts as Buzz.
+
+Why separate from Lorenzo rather than "just give Lorenzo admin rights":
+
+- Admin capability is the highest-privilege thing in this design. Concentrating it
+  inside the most internet-adjacent, channel-facing agent maximizes blast radius.
+  Keeping it on the main instance, behind Mark's existing trust boundary, means a
+  compromise of Lorenzo's Slack identity yields zero admin capability.
+- It keeps an honest audit trail: admin actions (deploys, token rotations, log
+  prunes) originate from one known place.
+
+Wiring: the main instance A2A-peers with Lorenzo over the tailnet, the same
+pattern already proven with the `tom` peer (claire's Mac mini, bearer auth, A2A
+trace via `a2a_call` / persisted contexts). Direction is asymmetric by design:
+
+- **Admin → Lorenzo:** allowed. Task requests (run this analysis, rotate nothing,
+  fetch run artifact X, report health) with bearer auth, scoped allowlist of
+  actions, every call logged on both sides.
+- **Lorenzo → Admin:** never implicit. Lorenzo cannot invoke admin actions on the
+  main instance; if he needs something privileged he asks in-channel or via a
+  request artifact, and the admin persona (or Mark) decides.
+
+What this is not: it is not a third agent persona exposed to Jamie or customers,
+and not a general remote-shell. It is the narrow operations plane for the
+BeeTree agent stack. If it grows past "operate Lorenzo and the research log,"
+that's a smell to revisit, not a feature to build.
+
+Open sub-question: whether the admin persona is a separate named identity in
+Mark's own Slack experience (e.g. an `@beeops`-style ops voice) or simply the
+operator mode of the main instance he already talks to. Leaning: same instance,
+same voice, distinct capability set and log — naming it for Ops' sake adds a
+third thing to keep consistent without buying isolation that the instance
+boundary already provides.
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
