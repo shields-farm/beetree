@@ -276,13 +276,21 @@ Lorenzo the researcher) already carry the domain flavour. A themed name here wou
 have to compete with the customer-facing identity, the beekeeper, which is exactly
 the collision to avoid.
 
-**Admin has no Slack identity.** It is not a bot in any channel, has no @handle,
-and never speaks in #bee-ai-research or anywhere else. It is the operator role Mark
-exercises through the main instance and, once it exists, the capability set that
-performs deploys, key rotations, log reads and research-log curation. The name
-exists for the ADR and the mental model, not for a fourth participant. Anything
-Admin does is attributable to Mark, which is the point: there is a human behind
-every privileged action in this stack.
+**Admin has no Slack identity, but it is addressable.** It is not a bot in any
+channel, has no @handle, and never speaks in #bee-ai-research or anywhere else. It
+is reached two ways, and only two:
+
+- **Mark talks to it** directly, as the operator role inside his own conversation
+  with the main instance.
+- **Sam (the main instance's agent) talks to it over A2A**, as a peer endpoint with
+  a defined capability set — the same mechanism used for the other peers in this
+  stack.
+
+It performs deploys, key rotations, log reads and research-log curation; nothing
+else. Every action is logged with the caller (Mark or Sam) and the request, so a
+privileged change is always attributable to a named principal even though Admin
+itself is not a channel participant. Sam acting through Admin is still Mark-scoped
+— Sam acts on Mark's behalf — but the log distinguishes who initiated.
 
 ### 8. Cost controls: provider-level limits, no extra infrastructure
 
