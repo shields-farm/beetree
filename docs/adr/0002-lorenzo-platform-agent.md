@@ -198,7 +198,7 @@ Fallback paths, in order, if the Studio container proves inadequate:
 settled; (b) a small VPS with the same container profile — a different cost and
 data-residency answer that needs Mark's explicit sign-off, not a default.
 
-### 7. Four roles: Buzz, Hoverfly, Lorenzo, admin
+### 7. Four roles: Buzz, Hoverfly, Lorenzo, Admin
 
 The split is four roles, not two:
 
@@ -214,7 +214,7 @@ The split is four roles, not two:
    production and never answers as the system of record.
 3. **Lorenzo** — platform/research agent. #bee-ai-research front door. Own
    instance, own creds, no product or personal scope.
-4. **Admin persona** — lives on the main Hermes instance (Mac Studio), distinct
+4. **Admin** — lives on the main Hermes instance (Mac Studio), distinct
    from all three. This is the operator: deploys Lorenzo and Hoverfly, rotates
    tokens, reads logs, triggers research runs, curates the research log, decides
    what graduates from Hoverfly toward production.
@@ -269,12 +269,17 @@ a general remote-shell. It is the narrow operations plane for the BeeTree agent
 stack. If it grows past "operate Lorenzo, Hoverfly, and the research log,"
 that's a smell to revisit, not a feature to build.
 
-Open sub-question: whether the admin persona is a separate named identity in
-Mark's own Slack experience (e.g. an `@beeops`-style ops voice) or simply the
-operator mode of the main instance he already talks to. Leaning: same instance,
-same voice, distinct capability set and log — naming it for Ops' sake adds a
-fourth thing to keep consistent without buying isolation that the instance
-boundary already provides.
+Naming: the role is called **Admin** and stays that way. It is deliberately the
+plainest name in the roster, because unlike the others it names a function rather
+than a creature — and because the other three (Buzz the bee, Hoverfly the mimic,
+Lorenzo the researcher) already carry the domain flavour. A themed name here would
+have to compete with the customer-facing identity, the beekeeper, which is exactly
+the collision to avoid.
+
+Open sub-question: whether Admin gets its own Slack identity in Mark's experience
+(an ops voice he can address) or stays the capability set on the main instance he
+already talks to. Leaning: same instance, same voice — the name is for the ADR and
+the operator's mental model, not necessarily for a fourth bot in a channel.
 
 ### 8. Cost controls: provider-level limits, no extra infrastructure
 
