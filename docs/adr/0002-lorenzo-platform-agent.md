@@ -184,24 +184,57 @@ Fallback paths, in order, if the Studio container proves inadequate:
 settled; (b) a small VPS with the same container profile — a different cost and
 data-residency answer that needs Mark's explicit sign-off, not a default.
 
-### 7. Three planes, not two: the admin persona lives on the main instance
+### 7. Four roles: product Buzz, sandbox Buzz, Lorenzo, admin
 
-The split is three roles, not two:
+The split is four roles, not two:
 
-1. **Buzz** — product agent. Customer-facing, guarded, ships in the product.
-2. **Lorenzo** — platform/research agent. #bee-ai-research front door. Own
+1. **Buzz (production)** — the product agent. Customer-facing, guarded, ships in
+   the product. Its job is beekeepers, and it should stop being the thing the
+   research channel pokes at.
+2. **Buzz (sandbox)** — a separate instance running the same product behavior
+   against a seeded/snapshot database (Mark's own hives, fixtures — never customer
+   data), used as the "what would the product say to this?" oracle and as the
+   target for prompt/model iteration before anything ships. Explicitly labeled
+   sandbox; it never represents itself as production and never answers as the
+   system of record.
+3. **Lorenzo** — platform/research agent. #bee-ai-research front door. Own
    instance, own creds, no product or personal scope.
-3. **Admin persona** — lives on the main Hermes instance (Mac Studio), distinct
-   from both. This is the operator: deploys Lorenzo, rotates his tokens, reads his
-   logs, triggers research runs, curates the research log, decides what graduates
-   toward Buzz. Never speaks in #bee-ai-research as Lorenzo, never acts as Buzz.
+4. **Admin persona** — lives on the main Hermes instance (Mac Studio), distinct
+   from all three. This is the operator: deploys Lorenzo and sandbox Buzz, rotates
+   tokens, reads logs, triggers research runs, curates the research log, decides
+   what graduates from sandbox toward production.
 
-Why separate from Lorenzo rather than "just give Lorenzo admin rights":
+Why a second Buzz rather than poking production:
+
+- Iteration on the product agent currently costs production credibility — a bad
+  prompt experiment is visible to whoever is in the channel at the time.
+- The research channel needs a *stable* reference for "what does the shipped
+  product do with this question" that does not move every time someone edits a
+  prompt. A sandbox that gets pinned to a known revision, then diffed, gives that.
+- Production Buzz keeps customer data and customer trust. Research traffic through
+  it is a data-hygiene problem waiting to happen.
+
+Rules that keep four agents from becoming noise:
+
+- **Addressed only.** In #bee-ai-research, sandbox Buzz answers when addressed as
+  sandbox Buzz; Lorenzo answers when addressed as Lorenzo. Neither volunteers
+  commentary on the other's answers. Two agents arguing in a channel Jamie reads
+  is a failure mode, not a feature.
+- **Labels are load-bearing.** Sandbox Buzz's display name and its first line on
+  any answer must identify it as sandbox, non-production. If someone screenshots
+  it, the screenshot has to be honest.
+- **No customer data in the sandbox.** Seeded from Mark's hives and fixtures; a
+  production DB copy is not "a sandbox", it's a leak with a label.
+- **One direction of promotion.** Sandbox → production is a reviewed change.
+  Production never gets pointed back at research traffic.
+
+Why the admin persona is separate from all of them:
 
 - Admin capability is the highest-privilege thing in this design. Concentrating it
-  inside the most internet-adjacent, channel-facing agent maximizes blast radius.
+  inside the most internet-adjacent, channel-facing agents maximizes blast radius.
   Keeping it on the main instance, behind Mark's existing trust boundary, means a
-  compromise of Lorenzo's Slack identity yields zero admin capability.
+  compromise of Lorenzo's or sandbox Buzz's Slack identity yields zero admin
+  capability.
 - It keeps an honest audit trail: admin actions (deploys, token rotations, log
   prunes) originate from one known place.
 
@@ -209,29 +242,33 @@ Wiring: the main instance A2A-peers with Lorenzo over the tailnet, the same
 pattern already proven with the `tom` peer (claire's Mac mini, bearer auth, A2A
 trace via `a2a_call` / persisted contexts). Direction is asymmetric by design:
 
-- **Admin → Lorenzo:** allowed. Task requests (run this analysis, rotate nothing,
+- **Admin → Lorenzo / sandbox Buzz:** allowed. Task requests (run this analysis,
   fetch run artifact X, report health) with bearer auth, scoped allowlist of
   actions, every call logged on both sides.
-- **Lorenzo → Admin:** never implicit. Lorenzo cannot invoke admin actions on the
-  main instance; if he needs something privileged he asks in-channel or via a
-  request artifact, and the admin persona (or Mark) decides.
+- **Lorenzo / sandbox Buzz → Admin:** never implicit. They cannot invoke admin
+  actions on the main instance; if they need something privileged they ask
+  in-channel or via a request artifact, and the admin persona (or Mark) decides.
 
-What this is not: it is not a third agent persona exposed to Jamie or customers,
-and not a general remote-shell. It is the narrow operations plane for the
-BeeTree agent stack. If it grows past "operate Lorenzo and the research log,"
+What this is not: the admin persona is not exposed to Jamie or customers, and not
+a general remote-shell. It is the narrow operations plane for the BeeTree agent
+stack. If it grows past "operate Lorenzo, sandbox Buzz, and the research log,"
 that's a smell to revisit, not a feature to build.
 
 Open sub-question: whether the admin persona is a separate named identity in
 Mark's own Slack experience (e.g. an `@beeops`-style ops voice) or simply the
 operator mode of the main instance he already talks to. Leaning: same instance,
 same voice, distinct capability set and log — naming it for Ops' sake adds a
-third thing to keep consistent without buying isolation that the instance
+fourth thing to keep consistent without buying isolation that the instance
 boundary already provides.
 
 ### 8. Cost controls: two providers, two keys, two different enforcement stories
 
 Lorenzo gets his own credentials per provider — not shared keys — so spend is
-attributable to him and a cap on him cannot starve anyone else.
+attributable to him and a cap on him cannot starve anyone else. The same applies
+to sandbox Buzz: his own Ollama key, drawing from the same $100 carve-out, tracked
+per key. Sandbox Buzz gets no OpenRouter frontier key of its own — escalation
+budget is Lorenzo's, and sandbox experiments that need a frontier model go through
+the admin persona so the spend stays visible.
 
 **Ollama Cloud — the working budget.** $100/month carved out of the existing $300
 monthly Ollama budget. Preference order for the mechanism:
