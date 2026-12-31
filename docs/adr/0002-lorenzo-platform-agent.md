@@ -12,8 +12,13 @@ runs an agentic loop over hive-domain tools, and `integrations/slack/` bridges i
 Slack over Socket Mode. Buzz exists to answer a beekeeper's question about a hive,
 ideally at 2am, with guarded, product-appropriate output.
 
-The research collaboration around BeeTree — Jamie Ellis (University of Florida,
-honey bee research and extension), Brad, and Mark — has no equivalent front door.
+The research collaboration around BeeTree — Jamie Ellis (UGA Bee Program), Brad, and
+Mark — has no equivalent front door. Jamie moved from the University of Florida to
+the University of Georgia on 2026-06-01, where he is Director of the UGA Bee
+Program / Bee Lab and Professor of Entomology, succeeding his former mentor Keith
+Delaplane. The Entomology Department Head is Sonia M. Altizer; Jamie's authority
+covers the Bee Program, not the department, which matters for who can authorize
+what in §5.
 What actually happens today:
 
 - Substantive findings from novel research (e.g. bee genome / varroa protein
@@ -115,6 +120,15 @@ in writing (can be a Slack message from him, captured in the repo):
 3. Attribution and IP — how shared outputs are credited and owned.
 4. Egress — whether outputs may leave the channel/repo at all (e.g. papers,
    preprints, external pre-reads).
+
+Scope of the signer matters here. Jamie (Director, UGA Bee Program; Professor of
+Entomology) can authorize what concerns the Bee Program — lab data he controls,
+students and staff on his projects, and the program's own outputs. Anything that
+would bind the Department of Entomology, the college, or UGA's IP/ research
+compliance apparatus is not his to grant: that escalates to the Department Head
+(Sonia M. Altizer) or the relevant CAES office. The ADR treats Jamie as the
+research counterparty, not as the university's signature authority, and any answer
+that lands beyond his remit gets escalated rather than assumed.
 
 Until (1)–(4) are answered, Lorenzo ships with the public/ontology corpus only.
 
