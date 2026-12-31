@@ -261,11 +261,54 @@ same voice, distinct capability set and log — naming it for Ops' sake adds a
 fourth thing to keep consistent without buying isolation that the instance
 boundary already provides.
 
+### 8.0 Deployment placement: agentgateway runs on the microk8s cluster
+
+The gateway is not a compose service on the Studio; it runs as a workload on the
+existing microk8s cluster, and Lorenzo/sandbox Buzz reach it over the tailnet /
+LAN like any other internal service.
+
+Decision driver: the gateway is shared infrastructure, not part of either agent's
+lifecycle. Keeping it off the Studio keeps the Studio a workload host and puts the
+policy plane where the rest of the shared services live.
+
+Two ways to run it there, and the choice is not cosmetic:
+
+1. **Standalone binary in a plain Deployment + ConfigMap/Secret.** Preserves
+   standalone-mode features — including the per-key **dollar budgets** and
+   **`allowedModels`** fields — without the Kubernetes CRD API. Costs: no
+   declarative `Agentgateway` CRDs, hand-managed config, no integration with
+   cluster-native tooling.
+2. **Kubernetes-native deployment (controller/CRDs).** The idiomatic path, but the
+   Kubernetes API does **not** carry `budgets` or `allowedModels` (per
+   agentgateway docs): you get token-bucket rate limits via local or an external
+   rate-limit server, and you lose the dollar-per-key cap and per-key model
+   allowlist until/unless upstream adds them.
+
+**Requirement before Lorenzo ships:** verify which mode we get in the cluster and
+that the §8 budget mechanics survive it. If mode (1) works, prefer it — it keeps
+§8's enforcement semantics intact. If only mode (2) is viable, §8 must be rewritten
+around token budgets (approximate dollars, drift on cache handling) and the
+OpenRouter cap becomes the only hard dollar wall.
+
+Cluster dependency risks, stated plainly:
+
+- The gateway's availability now inherits the cluster's. The Intel mini's known
+  LAN-dropout history and its dqlite-voter role make its rescheduling story worse
+  than a normal node: if the cluster loses quorum, the gateway goes with it and
+  both agents are blind. Acceptable, with eyes open, because the failure is
+  fail-closed and the gateway is stateless (budget counters in memory or in a
+  rate-limit store — restarts reset them).
+- Deploy with a PodDisruptionBudget-appropriate replica count if the gateway is
+  stateless enough to run 2; if the chosen mode keeps state in a single instance,
+  one replica and fast restart is the honest answer, not fake HA.
+- Secrets (upstream keys) live in a Kubernetes Secret created out-of-band, never
+  in the repo, never in a ConfigMap.
+
 ### 8. Cost controls: both providers behind one gateway, per-key budgets enforced
 
 Lorenzo gets his own virtual keys — never the upstream provider credentials —
 behind an **agentgateway** (agentgateway.dev, the Linux-Foundation AI gateway)
-running in the same compose stack on the Studio. Lorenzo and sandbox Buzz both
+running on the microk8s cluster (see §8.0). Lorenzo and sandbox Buzz both
 point their `base_url` at the gateway; the gateway holds the real Ollama and
 OpenRouter keys and enforces budgets per key.
 
@@ -291,10 +334,13 @@ Why a gateway rather than per-provider honor systems:
 Topology:
 
 ```
-Lorenzo ─┐                      ┌→ Ollama Cloud (working budget)
-sandbox ──┼─► agentgateway ─────┤
-Buzz    ─┘   (virtual keys,     └→ OpenRouter (frontier, $10/mo cap)
-              budgets, audit)
+Studio (containers)                microk8s cluster
+┌────────────┐   LAN/tailnet   ┌────────────────┐
+│ Lorenzo    │ ───────────────►│  agentgateway  │──► Ollama Cloud (working budget)
+│ sandbox    │  virtual keys   │  (virtual keys │──► OpenRouter (frontier, $10/mo cap)
+│ Buzz       │                 │   budgets      │    secrets as k8s Secrets
+└────────────┘                 │   audit log)   │
+                               └────────────────┘
 ```
 
 Allocation (unchanged in intent, now enforced):
