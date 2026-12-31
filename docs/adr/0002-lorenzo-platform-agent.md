@@ -407,6 +407,51 @@ month of data.
   gateway the only physical path even if a stray key were ever introduced. Not
   required for v1; worth doing once the topology has settled.
 
+### 8.2 Keyless authentication for agents: what it means and what it costs
+
+Requirement: no long-lived provider credentials inside Lorenzo or sandbox Buzz.
+Three distinct hops, with different answers per hop:
+
+1. **Agent → gateway (agent authentication).** Solvable properly today via
+   `jwtAuth` in strict mode against an issuer's JWKS. Two ways to get there:
+   - **A. External IdP (true keyless).** e.g. Keycloak in the cluster (or
+     Tailscale workload identity if it is verified to fit — not yet confirmed).
+     Agents do a client-credentials grant, get short-lived JWTs, gateway verifies
+     via JWKS. Nothing static on the agents. Cost: a new critical-path dependency
+     (the IdP) on the auth path of both agents, plus JWKS reachability from the
+     gateway.
+   - **B. Short-lived virtual keys (recommended v1).** The gateway issues
+     short-lived virtual keys to agents via a bootstrap credential or sidecar
+     minting process; agents never hold a static provider key — only an
+     auto-rotated gateway credential. Keeps per-key dollar budgets and
+     `allowedModels` fully intact, no new always-on service. Weaker than A on
+     paper (a bootstrap secret exists somewhere) and far stronger in practice
+     than static keys sitting in env files.
+
+2. **Gateway → provider (provider authentication).** Not keyless, and not
+   fixable in our stack: Ollama Cloud and OpenRouter do not do workload identity
+   federation. The provider keys live in a Kubernetes Secret, held only by the
+   gateway. Agents cannot use them; that is the point of §8.1.
+
+3. **Enforcement accounting.** Dollar budgets attach to keys/tokens, not to JWT
+   subjects. Under option A, per-agent dollar enforcement degrades to: token-bucket
+   rate limits keyed on JWT claims, the OpenRouter account-level $10 cap, and
+   after-the-fact reconciliation. Under option B, per-key dollar budgets keep
+   working unchanged.
+
+Recommendation: **B for v1, A as a follow-up** once the cluster/IdP story is
+settled. Either satisfies "agents hold no static provider credentials"; only A is
+strictly "no static credentials of any kind," and it buys that with an extra
+always-on service on the auth path.
+
+Open verifications before either lands:
+- Whether microk8s exposes a usable in-cluster issuer, or whether Keycloak (or
+  equivalent) must be deployed.
+- Whether claims-keyed token buckets behave as needed in the chosen gateway mode
+  (standalone vs k8s — see §8.0; this interacts with the same decision).
+- Where the bootstrap credential for option B lives (cluster Secret, mounted at
+  pod start, never in the agent image or repo).
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
