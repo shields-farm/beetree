@@ -228,6 +228,54 @@ same voice, distinct capability set and log — naming it for Ops' sake adds a
 third thing to keep consistent without buying isolation that the instance
 boundary already provides.
 
+### 8. Cost controls: two providers, two keys, two different enforcement stories
+
+Lorenzo gets his own credentials per provider — not shared keys — so spend is
+attributable to him and a cap on him cannot starve anyone else.
+
+**Ollama Cloud — the working budget.** $100/month carved out of the existing $300
+monthly Ollama budget. Preference order for the mechanism:
+
+1. An Ollama Cloud team/account of his own with its own credits, if the plan
+   supports it — cleanest separation, provider-enforced by balance.
+2. Otherwise a dedicated API key on Mark's account, with monitoring via
+   `GET https://ollama.com/api/usage?range=7d&group_by=model` and
+   `GET https://ollama.com/api/balance`. Ollama does not offer an OpenRouter-style
+   per-key spend cap, so enforcement here is **monitoring, not blocking**: the
+   admin persona checks weekly, reports spend against the $25/week checkpoint, and
+   flags at 60% of the monthly allowance.
+
+**OpenRouter — escalation only, $10/month.** A dedicated key with a per-key credit
+limit and monthly reset. That cap is provider-enforced: when it is exhausted the
+key returns 402 and stops. Requirements:
+
+- The key is used **only** for frontier models, and only on escalation — a case
+  where an Ollama-hosted model has demonstrably failed (repeated wrong answer,
+  citation miss, reasoning breakdown), not as the default route for hard-looking
+  prompts. Escalation triggers need to be written down, or the budget silently
+  becomes the default.
+- On 402, Lorenzo degrades to the local/Ollama model and says he did — he must not
+  error out on a collaborator because the frontier budget ran dry.
+- Scale honesty: at current frontier list prices, a long-context run (assumption:
+  ~100k input tokens, a few thousand out) costs on the order of tens of cents, so
+  $10 is a handful of runs per month — roughly 10–30 depending on context size.
+  That is an escalation budget, not a working budget. If Lorenzo needs more than
+  that regularly, the correct answer is a corpus/model fix, not a bigger cap.
+
+**Instance-side cap as well.** Hermes's own per-session/token limits get set on the
+Lorenzo instance so a runaway loop stops at the container before it reaches a
+provider cap. Provider caps are the backstop, not the control.
+
+**Attribution and reporting.** Per-key usage on both providers; the admin persona
+reconciles both weekly and logs the numbers with the research log. Jamie-facing
+reports do not need dollar figures, but Mark should be able to answer "what did
+Lorenzo cost this month" from the provider APIs rather than reconstruction.
+
+Open question: whether the $100 Ollama carve-out is a hard reallocation (reducing
+what Mark's own agents can spend) or a soft ceiling with a warning. Leaning soft
+until there is a month of real usage data — a hard split before measuring would be
+an arbitrary number with a policy wrapper.
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
