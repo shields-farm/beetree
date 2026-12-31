@@ -372,12 +372,14 @@ how their words are retained, or they stay out of the workspace and speak throug
 Mark's peer (losing per-person attribution). Do not let this default silently to
 "peers, because it is easier."
 
-**Disaster recovery dependency:** the stack's DR is layers 1–2 (daily in-cluster
-`honcho-backup`, daily off-node pull to the Studio and allanon, weekly restore-and-
-serve verification). Layer 3 — offsite — is not wired; every copy is in the same
-building. Lorenzo's memory therefore inherits that posture: two-machine, one-site.
-If research memory becomes valuable enough to lose sleep over, closing the offsite
-gap is the prerequisite, not adding a third agent.
+**Disaster recovery dependency:** the stack's DR is now three layers — daily
+in-cluster `honcho-backup`, daily off-node pull to the Studio and allanon with
+weekly restore-and-serve verification, and (as of 2026-12-31) a daily restic
+pipeline into iCloud Drive (`honcho-icloud-backup.sh`, repo
+`Backups/honcho-restic`, newest 14 dumps, client-side encryption, key in the
+Studio login keychain plus a password-manager copy on Mark). Lorenzo's memory
+inherits that posture; the residual risk is iCloud-account compromise of the
+ciphertext plus key custody, which is acceptable and noted in the runbook.
 
 ## Alternatives considered
 
