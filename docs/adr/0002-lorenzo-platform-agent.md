@@ -329,6 +329,56 @@ without a corresponding bump in research output. Then the gateway conversation i
 earned; the earlier analysis lives in this PR's history rather than in the current
 text.
 
+### 9. Memory: one BeetTree workspace, peers per agent, sessions as the sharing unit
+
+Lorenzo, Hoverfly and Admin use the existing self-hosted Honcho stack
+(`https://honcho.tail98610.ts.net`) rather than their own memory databases. The
+question is what "shared memory" should mean, because Honcho has two mechanisms
+and they are not interchangeable.
+
+**Design:**
+
+- **One new workspace, `beetree-research`**, or the existing `beetree` workspace
+  extended — decided at build time based on whether product-side memory should be
+  visible to the research agent (default: separate, for the same reason the
+  instances are separate).
+- **Peers inside it:** `mark`, `lorenzo`, `hoverfly`, `admin` as named peers, plus
+  collaborator peers only with consent (see the governance note below).
+- **Sharing happens in sessions, not by workspace membership.** A workspace is a
+  filing cabinet. Knowledge is shared when peers are in the *same session* — a
+  multi-peer session derives observations about every participant, and an agent
+  peer present in every session accumulates its model of each human across them.
+  Two agents in the same workspace but different sessions do NOT automatically
+  know each other's conversations. Design accordingly: one session per channel
+  thread or per research run, with the relevant peers in it.
+- **Agent peers are observers, not users.** An agent peer's own representation
+  stays empty; what it knows shows up as `observer=<agent>, observed=<person>`
+  collections plus its dialectic. Do not design around a "collective agent memory"
+  that does not exist.
+- **Scopes are for pull-on-request, not for sharing.** `scope.<name>` mirrors
+  member sessions and never speaks; using it requires a workspace/admin key and it
+  is a visibility boundary, not a learner. It is not the mechanism for making two
+  agents "share what they know."
+- **Contradictions are not adjudicated durably.** Honcho's conflict handling is
+  the model's judgment at answer time — good behaviour, no audit trail, no human
+  gate. That is exactly what the research log in §3 exists to compensate for; the
+  log, not the memory system, is the record of what was claimed and by whom.
+
+**Governance note (extends §5):** storing derived representations of Jamie, Brad
+and any other collaborator means keeping profile-shaped memory about third parties
+on Mark's infrastructure. That is a distinct question from "may Lorenzo read the
+data" and needs its own answer: either collaborators are peers with knowledge of
+how their words are retained, or they stay out of the workspace and speak through
+Mark's peer (losing per-person attribution). Do not let this default silently to
+"peers, because it is easier."
+
+**Disaster recovery dependency:** the stack's DR is layers 1–2 (daily in-cluster
+`honcho-backup`, daily off-node pull to the Studio and allanon, weekly restore-and-
+serve verification). Layer 3 — offsite — is not wired; every copy is in the same
+building. Lorenzo's memory therefore inherits that posture: two-machine, one-site.
+If research memory becomes valuable enough to lose sleep over, closing the offsite
+gap is the prerequisite, not adding a third agent.
+
 ## Alternatives considered
 
 - **One shared agent (Buzz everywhere).** Rejected: conflates customer-facing risk
