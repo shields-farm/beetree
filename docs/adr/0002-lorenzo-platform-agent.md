@@ -198,44 +198,45 @@ Fallback paths, in order, if the Studio container proves inadequate:
 settled; (b) a small VPS with the same container profile — a different cost and
 data-residency answer that needs Mark's explicit sign-off, not a default.
 
-### 7. Four roles: product Buzz, sandbox Buzz, Lorenzo, admin
+### 7. Four roles: Buzz, Hoverfly, Lorenzo, admin
 
 The split is four roles, not two:
 
 1. **Buzz (production)** — the product agent. Customer-facing, guarded, ships in
    the product. Its job is beekeepers, and it should stop being the thing the
    research channel pokes at.
-2. **Buzz (sandbox)** — a separate instance running the same product behavior
-   against a seeded/snapshot database (Mark's own hives, fixtures — never customer
-   data), used as the "what would the product say to this?" oracle and as the
-   target for prompt/model iteration before anything ships. Explicitly labeled
-   sandbox; it never represents itself as production and never answers as the
-   system of record.
+2. **Hoverfly** — a separate instance running the same product behavior (named for
+   the hoverfly, the bee mimic: looks like the product, is not the product, and
+   must never be mistaken for it) against a seeded/snapshot database (Mark's own
+   hives, fixtures — never customer data). It is the "what would the product say
+   to this?" oracle and the target for prompt/model iteration before anything
+   ships. Explicitly labeled as a sandbox; it never represents itself as
+   production and never answers as the system of record.
 3. **Lorenzo** — platform/research agent. #bee-ai-research front door. Own
    instance, own creds, no product or personal scope.
 4. **Admin persona** — lives on the main Hermes instance (Mac Studio), distinct
-   from all three. This is the operator: deploys Lorenzo and sandbox Buzz, rotates
+   from all three. This is the operator: deploys Lorenzo and Hoverfly, rotates
    tokens, reads logs, triggers research runs, curates the research log, decides
-   what graduates from sandbox toward production.
+   what graduates from Hoverfly toward production.
 
-Why a second Buzz rather than poking production:
+Why Hoverfly rather than poking production:
 
 - Iteration on the product agent currently costs production credibility — a bad
   prompt experiment is visible to whoever is in the channel at the time.
 - The research channel needs a *stable* reference for "what does the shipped
   product do with this question" that does not move every time someone edits a
-  prompt. A sandbox that gets pinned to a known revision, then diffed, gives that.
+  prompt. An instance pinned to a known revision, then diffed, gives that.
 - Production Buzz keeps customer data and customer trust. Research traffic through
   it is a data-hygiene problem waiting to happen.
 
 Rules that keep four agents from becoming noise:
 
-- **Addressed only.** In #bee-ai-research, sandbox Buzz answers when addressed as
-  sandbox Buzz; Lorenzo answers when addressed as Lorenzo. Neither volunteers
+- **Addressed only.** In #bee-ai-research, Hoverfly answers when addressed as
+  Hoverfly; Lorenzo answers when addressed as Lorenzo. Neither volunteers
   commentary on the other's answers. Two agents arguing in a channel Jamie reads
   is a failure mode, not a feature.
-- **Labels are load-bearing.** Sandbox Buzz's display name and its first line on
-  any answer must identify it as sandbox, non-production. If someone screenshots
+- **Labels are load-bearing.** Hoverfly's display name and its first line on any
+  answer must identify it as a sandbox, non-production. If someone screenshots
   it, the screenshot has to be honest.
 - **No customer data in the sandbox.** Seeded from Mark's hives and fixtures; a
   production DB copy is not "a sandbox", it's a leak with a label.
@@ -247,7 +248,7 @@ Why the admin persona is separate from all of them:
 - Admin capability is the highest-privilege thing in this design. Concentrating it
   inside the most internet-adjacent, channel-facing agents maximizes blast radius.
   Keeping it on the main instance, behind Mark's existing trust boundary, means a
-  compromise of Lorenzo's or sandbox Buzz's Slack identity yields zero admin
+  compromise of Lorenzo's or Hoverfly's Slack identity yields zero admin
   capability.
 - It keeps an honest audit trail: admin actions (deploys, token rotations, log
   prunes) originate from one known place.
@@ -256,16 +257,16 @@ Wiring: the main instance A2A-peers with Lorenzo over the tailnet, the same
 pattern already proven with the `tom` peer (claire's Mac mini, bearer auth, A2A
 trace via `a2a_call` / persisted contexts). Direction is asymmetric by design:
 
-- **Admin → Lorenzo / sandbox Buzz:** allowed. Task requests (run this analysis,
+- **Admin → Lorenzo / Hoverfly:** allowed. Task requests (run this analysis,
   fetch run artifact X, report health) with bearer auth, scoped allowlist of
   actions, every call logged on both sides.
-- **Lorenzo / sandbox Buzz → Admin:** never implicit. They cannot invoke admin
+- **Lorenzo / Hoverfly → Admin:** never implicit. They cannot invoke admin
   actions on the main instance; if they need something privileged they ask
   in-channel or via a request artifact, and the admin persona (or Mark) decides.
 
 What this is not: the admin persona is not exposed to Jamie or customers, and not
 a general remote-shell. It is the narrow operations plane for the BeeTree agent
-stack. If it grows past "operate Lorenzo, sandbox Buzz, and the research log,"
+stack. If it grows past "operate Lorenzo, Hoverfly, and the research log,"
 that's a smell to revisit, not a feature to build.
 
 Open sub-question: whether the admin persona is a separate named identity in
@@ -277,7 +278,7 @@ boundary already provides.
 
 ### 8. Cost controls: provider-level limits, no extra infrastructure
 
-Lorenzo and sandbox Buzz each hold their own provider credentials — a separate
+Lorenzo and Hoverfly each hold their own provider credentials — a separate
 Ollama API key and, for Lorenzo only, a separate OpenRouter key — in the
 instance's `.env` (gitignored, chmod 600). No keys in the repo, no keys in images.
 
@@ -294,7 +295,7 @@ instance's `.env` (gitignored, chmod 600). No keys in the repo, no keys in image
   is provider-enforced and hard: the key returns 402 when spent. Frontier models
   only, escalation only, and on 402 Lorenzo degrades to the Ollama model and says
   so — never errors at a collaborator because the frontier budget ran dry.
-- **Sandbox Buzz** gets the Ollama key only. No OpenRouter credential.
+- **Hoverfly** gets the Ollama key only. No OpenRouter credential.
 - **Instance-side Hermes caps** (per-session/token limits) so a runaway loop stops
   in the container rather than discovering the ceiling by spending it.
 
